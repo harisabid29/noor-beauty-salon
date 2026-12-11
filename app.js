@@ -1,263 +1,4 @@
-/* ==========================================================================
-   Noor Beauty Salon Chishtian — Service Catalog & WhatsApp Booking Logic
-   ========================================================================== */
-
-const SALON_CONFIG = {
-  name: 'Noor Beauty Salon Chishtian',
-  whatsappNumber: '923334009561', // +92 333 4009561
-  address: 'Ghani Akbar Town, Chishtian Sharif (62350), Punjab, Pakistan',
-};
-
-const CATEGORIES = [
-  { id: 'all', label: 'All Services' },
-  { id: 'bridal', label: 'Bridal & Party' },
-  { id: 'skin', label: 'Skin & HydraFacial' },
-  { id: 'hair', label: 'Hair Studio' },
-  { id: 'mehndi', label: 'Mehndi & Nails' },
-  { id: 'grooming', label: 'Grooming & Spa' },
-];
-
-/**
- * NOTE: All prices are estimated PKR ranges only (no fixed prices),
- * as final quotes depend on hair length, skin needs, makeup preference & season.
- */
-const SERVICES = [
-  // Bridal & Party
-  {
-    id: 'signature-bridal',
-    category: 'bridal',
-    categoryLabel: 'Bridal & Party',
-    name: 'Signature Barat / Walima Bridal',
-    desc: 'Makeup, hair, dupatta & jewelry setting',
-    image: 'assets/images/card-bridal-glam.webp',
-    min: 22000,
-    max: 45000,
-  },
-  {
-    id: 'nikkah-mayoun-bride',
-    category: 'bridal',
-    categoryLabel: 'Bridal & Party',
-    name: 'Nikkah / Mayoun / Engagement Look',
-    desc: 'Soft luminous glam & romantic hair',
-    image: 'assets/images/card-party-makeup.webp',
-    min: 12000,
-    max: 24000,
-  },
-  {
-    id: 'party-glam-makeup',
-    category: 'bridal',
-    categoryLabel: 'Bridal & Party',
-    name: 'Luxury Party Makeup & Hairstyling',
-    desc: 'HD party makeup with custom hairstyling',
-    image: 'assets/images/makeup-artistry.webp',
-    min: 4500,
-    max: 9500,
-  },
-  {
-    id: 'soft-day-makeup',
-    category: 'bridal',
-    categoryLabel: 'Bridal & Party',
-    name: 'Soft Natural / Event Makeup',
-    desc: 'Fresh, breathable glow for daytime events',
-    image: 'assets/images/card-party-makeup.webp',
-    min: 3000,
-    max: 6000,
-  },
-
-  // Skin & HydraFacial
-  {
-    id: 'hydrafacial-6in1',
-    category: 'skin',
-    categoryLabel: 'Skin & HydraFacial',
-    name: 'Signature 6-in-1 HydraFacial + LED',
-    desc: 'Aqua-peel cleanse, serum & LED glow',
-    image: 'assets/images/studio-angle-skincare.webp',
-    min: 4500,
-    max: 8500,
-  },
-  {
-    id: 'bridal-glow-facial',
-    category: 'skin',
-    categoryLabel: 'Skin & HydraFacial',
-    name: 'Bridal Brightening & Gold Facial',
-    desc: 'Radiance massage, brightening mask & hydration',
-    image: 'assets/images/hydrafacial-skincare.webp',
-    min: 3500,
-    max: 7000,
-  },
-  {
-    id: 'skin-polish-cleansing',
-    category: 'skin',
-    categoryLabel: 'Skin & HydraFacial',
-    name: 'Gentle Skin Polish & Deep Cleansing',
-    desc: 'Tone-evening polish with soothing aloe finish',
-    image: 'assets/images/studio-angle-skincare.webp',
-    min: 1500,
-    max: 3000,
-  },
-  {
-    id: 'derma-soothing-facial',
-    category: 'skin',
-    categoryLabel: 'Skin & HydraFacial',
-    name: 'Herbal / Sensitive Skin Facial',
-    desc: 'Calming botanical hydration for sensitive skin',
-    image: 'assets/images/hydrafacial-skincare.webp',
-    min: 2500,
-    max: 5000,
-  },
-
-  // Hair Studio
-  {
-    id: 'keratin-protein-treatment',
-    category: 'hair',
-    categoryLabel: 'Hair Studio',
-    name: 'Keratin / Protein Smoothing Treatment',
-    desc: 'Frizz-free silky shine & strand repair',
-    image: 'assets/images/card-hair-keratin.webp',
-    min: 8000,
-    max: 22000,
-  },
-  {
-    id: 'hair-color-highlights',
-    category: 'hair',
-    categoryLabel: 'Hair Studio',
-    name: 'Hair Dye, Balayage & Highlights',
-    desc: 'Custom color, balayage & gloss finish',
-    image: 'assets/images/hair-artistry.webp',
-    min: 4500,
-    max: 18000,
-  },
-  {
-    id: 'haircut-blowdry',
-    category: 'hair',
-    categoryLabel: 'Hair Studio',
-    name: 'Precision Haircut & Signature Blow-Dry',
-    desc: 'Tailored cut with voluminous salon blow-dry',
-    image: 'assets/images/card-hair-keratin.webp',
-    min: 1500,
-    max: 3500,
-  },
-  {
-    id: 'bridal-event-hairstyle',
-    category: 'hair',
-    categoryLabel: 'Hair Studio',
-    name: 'Sculptural Updo / Hollywood Waves',
-    desc: 'Long-hold event hair & ornament pinning',
-    image: 'assets/images/hair-artistry.webp',
-    min: 1800,
-    max: 4500,
-  },
-
-  // Mehndi & Nails
-  {
-    id: 'bridal-mehndi',
-    category: 'mehndi',
-    categoryLabel: 'Mehndi & Nails',
-    name: 'Intricate Bridal Mehndi (Hands & Feet)',
-    desc: 'Deep-stain organic henna for hands & feet',
-    image: 'assets/images/mehndi-nails.webp',
-    min: 5000,
-    max: 14000,
-  },
-  {
-    id: 'party-mehndi',
-    category: 'mehndi',
-    categoryLabel: 'Mehndi & Nails',
-    name: 'Festive & Party Mehndi',
-    desc: 'Arabic & floral henna for celebrations',
-    image: 'assets/images/mehndi-nails.webp',
-    min: 1000,
-    max: 3000,
-  },
-  {
-    id: 'luxury-mani-pedi',
-    category: 'mehndi',
-    categoryLabel: 'Mehndi & Nails',
-    name: 'Spa Manicure & Pedicure',
-    desc: 'Soak, exfoliating scrub, massage & polish',
-    image: 'assets/images/mehndi-nails.webp',
-    min: 2500,
-    max: 5000,
-  },
-
-  // Grooming & Spa
-  {
-    id: 'full-body-wax',
-    category: 'grooming',
-    categoryLabel: 'Grooming & Spa',
-    name: 'Hygienic Full / Half Body Waxing',
-    desc: 'Gentle Rica wax in private rooms',
-    image: 'assets/images/card-spa-grooming.webp',
-    min: 2500,
-    max: 6500,
-  },
-  {
-    id: 'brows-threading',
-    category: 'grooming',
-    categoryLabel: 'Grooming & Spa',
-    name: 'Precision Eyebrow Shaping & Face Threading',
-    desc: 'Clean brow sculpting & smooth threading',
-    image: 'assets/images/card-spa-grooming.webp',
-    min: 400,
-    max: 1200,
-  },
-  {
-    id: 'oil-head-massage',
-    category: 'grooming',
-    categoryLabel: 'Grooming & Spa',
-    name: 'Nourishing Hair Spa & Oil Massage',
-    desc: 'Warm scalp massage & steam mask',
-    image: 'assets/images/card-spa-grooming.webp',
-    min: 1500,
-    max: 3500,
-  },
-];
-
-const PACKAGES = [
-  {
-    id: 'pkg-pre-bridal',
-    tag: 'Pre-Wedding',
-    name: 'Pre-Bridal Glow Package',
-    image: 'assets/images/studio-angle-skincare.webp',
-    min: 11000,
-    max: 19000,
-    featured: false,
-    includes: [
-      '6-in-1 HydraFacial + LED',
-      'Body Polish & Waxing',
-      'Spa Mani-Pedi & Hair Spa',
-    ],
-  },
-  {
-    id: 'pkg-royal-bride',
-    tag: 'Most Requested',
-    name: 'Royal Barat + Walima Duo',
-    image: 'assets/images/card-bridal-glam.webp',
-    min: 40000,
-    max: 78000,
-    featured: true,
-    includes: [
-      'Barat & Walima Makeup',
-      'Hair & Dupatta Setting',
-      'Pre-Event Skin Prep',
-    ],
-  },
-  {
-    id: 'pkg-party-glow',
-    tag: 'Celebration',
-    name: 'Party Glam + Glow Combo',
-    image: 'assets/images/studio-angle-mirrors.webp',
-    min: 7500,
-    max: 14500,
-    featured: false,
-    includes: [
-      'HD Party Makeup',
-      'Blow-Dry or Styling',
-      'Brightening Skin Polish',
-    ],
-  },
-];
-
+/* Homepage logic. Service data lives in data.js (loaded first). */
 // Real Google Maps reviews (4.9 from 123 reviews, checked Dec 2026). Quoted verbatim; long ones trimmed with "…".
 const REVIEWS = [
   {
@@ -947,3 +688,37 @@ if (mobileMenuBtn && mobileNavDrawer) {
 }
 
 
+
+// hero angle slideshow: crossfade + progress bars (static for reduced motion)
+(() => {
+  const s = document.querySelectorAll('.hero-slide');
+  const photo = document.querySelector('.hero-main-photo');
+  if (s.length < 2 || !photo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const MS = 4500;
+  const bars = document.createElement('div');
+  bars.className = 'hero-bars';
+  bars.style.setProperty('--ms', MS + 'ms');
+  const btns = [...s].map((_, n) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Show studio angle ' + (n + 1));
+    b.innerHTML = '<i></i>';
+    b.onclick = () => { show(n); };
+    bars.append(b);
+    return b;
+  });
+  photo.append(bars);
+  let i = 0, t;
+  const show = (n) => {
+    clearInterval(t);
+    s[i].classList.remove('is-on');
+    btns[i].classList.remove('is-on');
+    btns.forEach((b, k) => b.classList.toggle('is-done', k < n));
+    i = n;
+    s[i].classList.add('is-on');
+    void btns[i].offsetWidth; // restart fill animation
+    btns[i].classList.add('is-on');
+    t = setInterval(() => !document.hidden && show((i + 1) % s.length), MS);
+  };
+  show(0);
+})();

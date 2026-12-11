@@ -6,8 +6,13 @@ Static, no-build site. Live: https://noor-beauty-salon-chishtian.vercel.app/ (Ve
 - `index.html`: homepage. Sections: hero, how-it-works, services, packages, gallery, ideas, sanctuary (studio tour), reviews, visit.
 - `about.html`, `mehndi-designs.html`, `makeup-looks.html`, `hair-work.html`: static sub-pages. Edit the HTML directly (the generator that made them is not in the repo).
 - `styles.css` (theme tokens, `data-theme`, Manrope + Inter), `subpages.css` (sub-page layout, gallery, lightbox).
-- `app.js`: homepage data (`SALON_CONFIG`, `CATEGORIES`, `SERVICES`, `PACKAGES`, `REVIEWS`) on top, then render, WhatsApp booking drawer, theme toggle, studio angles, mobile nav. Selection in localStorage `noor_salon_selected_ids_v1`.
+- `data.js`: `SALON_CONFIG`, `CATEGORIES`, `SERVICES`, `PACKAGES` (edit services/prices here). Each item has a short stable `code` (B1, H2, P1...) used in order links: never renumber or reuse.
+- `gallery-data.js`: gallery catalog + stable photo ids (`mbr3` = Mehndi, Bridal, #3). Update counts when adding gallery images; never renumber published ones.
+- `order.html`, `order.js`, `order.css`: 4-step order wizard (services, reference photos from the gallery, details, review) that builds a formatted WhatsApp message plus an order link `/order?o=<base64url JSON>`. No backend: the link is the record. Opening a link shows a read-only order view. Page is `noindex`.
+- `order-tray.js` (sub-pages): "Add to order" button on every gallery card and in the lightbox, bottom sheet to attach a photo to a service (or start one), floating order tray. Shares the `noor_order_draft_v1` draft with `order.js`.
+- `app.js`: homepage `REVIEWS`, render, WhatsApp booking drawer, theme toggle, studio angles, mobile nav. Selection in localStorage `noor_salon_selected_ids_v1`.
 - `subpage.js` (theme, menu, lightbox, WhatsApp share per design), `reveal.js` (scroll reveals, all pages).
+- `fx/home.css`, `fx/home.js` (homepage hover/scroll effects, one block per section), `fx/subpages.css`, `fx/subpages.js` (sub-page effects). Hover effects are mouse-only; touch gets tap/scroll equivalents; all respect reduced motion.
 - `favicon.svg`, `robots.txt`, `sitemap.xml`, `vercel.json`.
 - `assets/images/*.webp`: studio-angle-* and salon-* are real studio photos; the rest are AI imagery.
 - `assets/gallery/{mehndi,makeup,hair}/<category>/N.webp`: polished demo imagery for the idea galleries.
@@ -23,7 +28,7 @@ Static, no-build site. Live: https://noor-beauty-salon-chishtian.vercel.app/ (Ve
 - Respect `prefers-reduced-motion`.
 - Change visual design only in small, previewed steps. Owner prefers the current look over full redesigns.
 - Update buttons in place on toggle (keeps keyboard focus).
-- Edit services/prices only in `app.js` data blocks.
+- Edit services/prices only in `data.js`.
 - Do not publish the owner's name. Salon is ladies-only.
 - Internal links are root-relative clean URLs (`/hair-work`). Preview locally with `npx serve .` (honours `cleanUrls`). Live Server 404s on them.
 

@@ -33,6 +33,7 @@
 
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="subpages.css" />
+  <link rel="stylesheet" href="fx/home.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BeautySalon","name":"Noor Beauty Salon Chishtian","telephone":"+923334009561","url":"https://noor-beauty-salon-chishtian.vercel.app/","image":"https://noor-beauty-salon-chishtian.vercel.app/assets/images/salon-sign-wall.webp","address":{"@type":"PostalAddress","streetAddress":"Ghani Akbar Town","addressLocality":"Chishtian","postalCode":"62350","addressRegion":"Punjab","addressCountry":"PK"},"geo":{"@type":"GeoCoordinates","latitude":29.8019375,"longitude":72.8741875},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"22:00"},"sameAs":["https://www.instagram.com/noor_beauti_salon/","https://www.facebook.com/noorbeautysalonchishtian/"]}
   </script>
@@ -120,9 +121,7 @@
           <span class="bag-count" id="header-bag-count">0</span>
         </button>
 
-        <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-gold-sm" id="header-wa-btn">
-          WhatsApp
-        </a>
+        <a href="/order" class="btn-gold-sm">Order now</a>
 
         <!-- Mobile Menu Toggle -->
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -140,6 +139,7 @@
         <a href="/makeup-looks" class="mobile-nav-link"><span>Makeup Looks</span><span aria-hidden="true">→</span></a>
         <a href="/hair-work" class="mobile-nav-link"><span>Hair Work</span><span aria-hidden="true">→</span></a>
         <a href="/about" class="mobile-nav-link"><span>About Noor</span><span aria-hidden="true">→</span></a>
+        <a href="/order" class="mobile-nav-link"><span>Order online</span><span aria-hidden="true">→</span></a>
       </nav>
       <div class="mobile-nav-footer">
         <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-primary mobile-nav-wa">
@@ -156,7 +156,13 @@
         <!-- Layered Real Studio Visual (First Above-the-Fold on Mobile, Right Atelier Column on Desktop) -->
         <div class="hero-visual-stage">
           <div class="hero-main-photo">
-            <img src="assets/images/salon-sign-wall.webp" alt="Noor Beauty Salon Chishtian real studio with gold wall sign in Ghani Akbar Town" fetchpriority="high" />
+            <div class="hero-slide-wrap">
+            <img class="hero-slide is-on" src="assets/images/salon-sign-wall.webp" alt="Noor Beauty Salon Chishtian real studio with gold wall sign in Ghani Akbar Town" fetchpriority="high" />
+            <img class="hero-slide" src="assets/images/studio-angle-wide.webp" alt="" aria-hidden="true" loading="lazy" />
+            <img class="hero-slide" src="assets/images/studio-angle-mirrors.webp" alt="" aria-hidden="true" loading="lazy" />
+            <img class="hero-slide" src="assets/images/studio-angle-skincare.webp" alt="" aria-hidden="true" loading="lazy" />
+            <img class="hero-slide" src="assets/images/studio-angle-lounge.webp" alt="" aria-hidden="true" loading="lazy" />
+            </div>
             <div class="hero-photo-scrim" aria-hidden="true"></div>
             <div class="hero-photo-pill">
               <span class="pill-dot" aria-hidden="true"></span>
@@ -524,7 +530,7 @@
         <span class="brand-name">NOOR BEAUTY SALON</span>
         <span class="footer-loc">Ghani Akbar Town, Chishtian · +92 333 4009561</span>
       </div>
-      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Noor Beauty Salon Chishtian. All rights reserved.</p>
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Noor Beauty Salon Chishtian. All rights reserved. Developed by <a class="dev-credit" href="https://www.linkedin.com/in/mrismich/" target="_blank" rel="noopener">Muhammad Ismail</a></p>
     </div>
   </footer>
 
@@ -600,6 +606,7 @@
         </details>
       </div>
 
+      <a href="/order" class="btn-outline-gold drawer-order-link">Add reference photos &amp; order online →</a>
       <div class="drawer-footer">
         <button type="button" class="btn-clear-all" id="clear-all-btn">Clear</button>
         <button type="button" class="btn-copy-summary" id="copy-summary-btn">Copy Text</button>
@@ -613,7 +620,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="data.js"></script>
   <script src="app.js"></script>
   <script src="reveal.js"></script>
+  <script src="fx/home.js" defer></script>
+  <script src="/dev-card.js" defer></script>
 </body>
 </html>

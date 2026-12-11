@@ -5,7 +5,7 @@ Static, no-build landing site. Live: https://noor-beauty-salon-chishtian.vercel.
 ## Files
 - `index.html`: markup, meta. Sections: hero, how-it-works, services, packages, gallery, sanctuary (studio tour), reviews, visit.
 - `styles.css`: light/dark theme tokens (`data-theme`), Manrope + Inter.
-- `app.js`: data (`SALON_CONFIG`, `CATEGORIES`, `SERVICES`, `PACKAGES`, `REVIEWS`) on top, then render, WhatsApp booking drawer, theme brush-sweep toggle, studio angle switcher, mobile nav. Selection in localStorage `noor_salon_selected_ids_v1`.
+- `data.js`: services/packages data. `app.js`: `REVIEWS`, then render, WhatsApp booking drawer, theme brush-sweep toggle, studio angle switcher, mobile nav. Selection in localStorage `noor_salon_selected_ids_v1`.
 - `robots.txt`, `sitemap.xml`, `assets/images/*.webp` (studio-angle-*, salon-* are real photos; rest AI imagery).
 
 ## Rules
@@ -14,7 +14,7 @@ Static, no-build landing site. Live: https://noor-beauty-salon-chishtian.vercel.
 - Never invent reviews, ratings or claims. No client faces. Lookbook images are illustrative AI imagery; studio photos are real.
 - Respect `prefers-reduced-motion`. Change visual design only in small, previewed steps: owner prefers current look over full redesigns.
 - Update buttons in place on toggle (keeps keyboard focus).
-- Edit services/prices only in `app.js` data blocks.
+- Edit services/prices only in `data.js`.
 
 ## Workflow
 Caveman terse replies, ponytail laziest working change, graphify (`graphify-out/`) before cross-file questions.

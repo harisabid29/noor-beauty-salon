@@ -36,7 +36,7 @@
 
   // lightbox
   const items = [...document.querySelectorAll('.g-btn')];
-  const lb = $('lightbox'), img = $('lb-img'), cap = $('lb-cap'), wa = $('lb-wa');
+  const lb = $('lightbox'), img = $('lb-img'), cap = $('lb-cap'), wa = $('lb-wa'), ord = $('lb-order');
   let cur = 0;
   const show = (i) => {
     cur = (i + items.length) % items.length;
@@ -46,6 +46,8 @@
     cap.textContent = b.dataset.title;
     const msg = `Assalam o Alaikum Noor Beauty Salon, I like this ${b.dataset.kind} from your website: "${b.dataset.title}"\n${location.origin}${location.pathname}#${b.dataset.id}\nCan I book this? Please share availability and the estimated price.`;
     wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    const pid = typeof galleryIdFromAnchor === 'function' && galleryIdFromAnchor(b.dataset.id);
+    if (ord) ord.href = pid ? `/order?ref=${pid}` : '/order';
     history.replaceState(null, '', `#${b.dataset.id}`);
   };
   items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); document.body.style.overflow = 'hidden'; }));

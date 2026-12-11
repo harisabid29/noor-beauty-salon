@@ -22,6 +22,7 @@
   <script>(function(){try{var s=localStorage.getItem('noor_salon_theme_v1');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/subpages.css" />
+  <link rel="stylesheet" href="/fx/subpages.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "About Noor Beauty Salon", "url": "https://noor-beauty-salon-chishtian.vercel.app/about", "isPartOf": {"@type": "WebSite", "name": "Noor Beauty Salon Chishtian", "url": "https://noor-beauty-salon-chishtian.vercel.app/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://noor-beauty-salon-chishtian.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://noor-beauty-salon-chishtian.vercel.app/about"}]}]}</script>
 </head>
 <body class="subpage">
@@ -32,13 +33,14 @@
         <a href="/">Home</a><a href="/mehndi-designs">Mehndi</a><a href="/makeup-looks">Makeup</a><a href="/hair-work">Hair</a><a href="/about" aria-current="page">About</a></nav>
       <div class="header-actions">
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to Dark Mode"><svg class="theme-brush-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 3.5c-1.8 1.8-5.6 5.6-7.4 7.4" /><path d="M11 10.2 13.8 13" /><path d="M11.6 12.4c-2.6.4-4.7 2.2-5.4 4.8-.3 1.1-1.1 2-2.2 2.4 2.4 1 5.6.4 7.6-1.6 1.5-1.5 2-3.5 1.8-5.2" /></svg><span class="theme-toggle-label" id="theme-toggle-label">Dark</span></button>
-        <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-gold-sm">WhatsApp</a>
+        <a href="/order" class="btn-gold-sm">Order now</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer"><span class="menu-line"></span><span class="menu-line"></span></button>
       </div>
     </div>
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
       <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-        <a href="/" class="mobile-nav-link"><span>Home</span><span aria-hidden="true">→</span></a><a href="/mehndi-designs" class="mobile-nav-link"><span>Mehndi Designs</span><span aria-hidden="true">→</span></a><a href="/makeup-looks" class="mobile-nav-link"><span>Makeup Looks</span><span aria-hidden="true">→</span></a><a href="/hair-work" class="mobile-nav-link"><span>Hair Work</span><span aria-hidden="true">→</span></a><a href="/about" class="mobile-nav-link"><span>About Noor</span><span aria-hidden="true">→</span></a></nav>
+        <a href="/" class="mobile-nav-link"><span>Home</span><span aria-hidden="true">→</span></a><a href="/mehndi-designs" class="mobile-nav-link"><span>Mehndi Designs</span><span aria-hidden="true">→</span></a><a href="/makeup-looks" class="mobile-nav-link"><span>Makeup Looks</span><span aria-hidden="true">→</span></a><a href="/hair-work" class="mobile-nav-link"><span>Hair Work</span><span aria-hidden="true">→</span></a><a href="/about" class="mobile-nav-link"><span>About Noor</span><span aria-hidden="true">→</span></a>
+        <a href="/order" class="mobile-nav-link"><span>Order online</span><span aria-hidden="true">→</span></a></nav>
       <div class="mobile-nav-footer"><a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-primary mobile-nav-wa">Book on WhatsApp · +92 333 4009561</a></div>
     </div>
   </header>
@@ -80,16 +82,21 @@
     <div class="container footer-inner">
       <div class="footer-brand"><span class="brand-name">NOOR BEAUTY SALON</span><span class="footer-loc">Ghani Akbar Town, Chishtian · +92 333 4009561 · Every day 8 AM – 10 PM</span>
         <nav class="footer-links" aria-label="Footer"><a href="/">Home</a><a href="/mehndi-designs">Mehndi Designs</a><a href="/makeup-looks">Makeup Looks</a><a href="/hair-work">Hair Work</a><a href="/about">About</a></nav></div>
-      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Noor Beauty Salon Chishtian. All rights reserved.</p>
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Noor Beauty Salon Chishtian. All rights reserved. Developed by <a class="dev-credit" href="https://www.linkedin.com/in/mrismich/" target="_blank" rel="noopener">Muhammad Ismail</a></p>
     </div>
   </footer>
   <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
     <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&#8592;</button>
-    <figure class="lb-fig"><img id="lb-img" alt="" /><figcaption><span id="lb-cap"></span><a id="lb-wa" class="btn-primary" target="_blank" rel="noopener noreferrer" href="#">Book this look on WhatsApp</a></figcaption></figure>
+    <figure class="lb-fig"><img id="lb-img" alt="" /><figcaption><span id="lb-cap"></span><a id="lb-order" class="btn-primary" href="/order">Add to my order</a><a id="lb-wa" class="btn-outline-gold" target="_blank" rel="noopener noreferrer" href="#">Book this look on WhatsApp</a></figcaption></figure>
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">&#8594;</button>
   </dialog>
+  <script src="/data.js"></script>
+  <script src="/gallery-data.js"></script>
   <script src="/subpage.js"></script>
+  <script src="/order-tray.js"></script>
   <script src="/reveal.js"></script>
+  <script src="/fx/subpages.js" defer></script>
+  <script src="/dev-card.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+/* Sub-page micro-interactions. Uses individual `translate`/`scale` props so reveal.js transforms never conflict. */
+body.subpage .g-btn { position: relative; isolation: isolate; transition: scale .2s var(--ease), box-shadow .4s var(--ease); }
+body.subpage .g-btn:active { scale: .975; }
+body.subpage .g-btn::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; border-radius: inherit; transition: opacity .45s var(--ease);
+  background: radial-gradient(120% 90% at 50% 45%, transparent 48%, rgba(120, 82, 20, .5) 100%); box-shadow: inset 0 0 0 1.5px rgba(230, 192, 123, .7); }
+body.subpage .g-btn::before { content: "+ View"; position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; opacity: 0; padding: 7px 14px; border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, .94); color: #1C1917; font: 600 12px/1 var(--font-sans); letter-spacing: .04em; white-space: nowrap; box-shadow: 0 6px 18px rgba(20, 14, 6, .3);
+  translate: calc(var(--mx, 50%) - 50%) calc(var(--my, 50%) - 50%); scale: .85; transition: opacity .25s var(--ease), scale .3s var(--ease); }
+body.subpage .g-item figcaption { transition: translate .35s var(--ease), color .3s; }
+body.subpage .g-item:has(.g-btn:focus-visible) figcaption { translate: 0 -2px; color: var(--ink-primary); }
+body.subpage .g-btn:focus-visible::after { opacity: 1; }
+body.subpage .g-btn:focus-visible::before { opacity: 1; scale: 1; --mx: calc(100% - 44px); --my: calc(100% - 28px); }
+
+/* chip sliding indicator */
+body.subpage .chip-inner { position: relative; }
+body.subpage .chip-ink { position: absolute; left: 0; top: 10px; bottom: 10px; width: 100px; border-radius: var(--radius-pill); background: var(--ink-primary); transform-origin: 0 50%; pointer-events: none; opacity: 0; transition: transform .45s var(--ease), opacity .3s; }
+body.subpage.chip-ink-on .chip-ink { opacity: 1; }
+body.subpage.chip-ink-on .chip { position: relative; z-index: 1; }
+body.subpage.chip-ink-on .chip.active { background: transparent; border-color: transparent; }
+
+/* CTA shimmer + about cards */
+body.subpage main .btn-primary, body.subpage main .btn-outline-gold { position: relative; overflow: hidden; isolation: isolate; }
+body.subpage main .btn-primary::after, body.subpage main .btn-outline-gold::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1; pointer-events: none; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); translate: -140% 0; skew: -18deg; }
+body.subpage main .btn-primary:active, body.subpage main .btn-outline-gold:active { scale: .97; }
+body.subpage .about-points li, body.subpage .explore-card, body.subpage .sub-cta-card { transition: translate .4s var(--ease), box-shadow .4s var(--ease), border-color .3s; }
+body.subpage .about-points li:active, body.subpage .explore-card:active { scale: .985; }
+body.subpage .sub-hero h1, body.subpage .sub-hero .section-lead { will-change: translate; translate: 0 calc(var(--py, 0) * var(--k, 1) * 1px); }
+body.subpage .sub-hero .section-lead { --k: .5; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.subpage .g-btn:hover::after { opacity: 1; }
+  body.subpage .g-btn:hover::before { opacity: 1; scale: 1; }
+  body.subpage .g-btn:hover { box-shadow: var(--card-hover-shadow); }
+  body.subpage .g-item:hover figcaption { translate: 0 -2px; color: var(--ink-primary); }
+  body.subpage .chip:hover { translate: 0 -1px; }
+  body.subpage main .btn-primary:hover::after, body.subpage main .btn-outline-gold:hover::after { translate: 380% 0; transition: translate .8s var(--ease); }
+  body.subpage .about-points li:hover { translate: 4px 0; border-color: var(--gold-main); box-shadow: var(--card-hover-shadow); }
+  body.subpage .explore-card:hover { translate: 0 -4px; box-shadow: var(--card-hover-shadow); }
+  body.subpage .sub-cta-card:hover { box-shadow: var(--card-hover-shadow); }
+}
+/* touch: no hover, so show a standing "enlarge" cue */
+@media (hover: none), (pointer: coarse) {
+  body.subpage .g-btn::before { content: "+"; opacity: .92; scale: 1; padding: 0; width: 30px; height: 30px; display: grid; place-items: center; font-size: 18px; --mx: calc(100% - 40px); --my: calc(100% - 40px); }
+  body.subpage .g-btn:active::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.subpage .g-btn, body.subpage .g-btn::before, body.subpage .g-btn::after, body.subpage .g-item figcaption, body.subpage .chip-ink, body.subpage .about-points li, body.subpage .explore-card { transition: none !important; }
+  body.subpage .sub-hero h1, body.subpage .sub-hero .section-lead { translate: none; will-change: auto; }
+  body.subpage main .btn-primary::after, body.subpage main .btn-outline-gold::after { display: none; }
+}
