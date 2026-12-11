@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://noor-beauty-salon-chishtian.vercel.app/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://noor-beauty-salon-chishtian.vercel.app/</loc></url>
+  <url><loc>https://noor-beauty-salon-chishtian.vercel.app/mehndi-designs</loc></url>
+  <url><loc>https://noor-beauty-salon-chishtian.vercel.app/makeup-looks</loc></url>
+  <url><loc>https://noor-beauty-salon-chishtian.vercel.app/hair-work</loc></url>
+  <url><loc>https://noor-beauty-salon-chishtian.vercel.app/about</loc></url>
+</urlset>

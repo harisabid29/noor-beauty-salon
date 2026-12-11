@@ -18,3 +18,8 @@ Static, no-build landing site. Live: https://noor-beauty-salon-chishtian.vercel.
 
 ## Workflow
 Caveman terse replies, ponytail laziest working change, graphify (`graphify-out/`) before cross-file questions.
+
+## Pages (added)
+- `about.html`, `mehndi-designs.html`, `makeup-looks.html`, `hair-work.html`: generated static pages (clean URLs via vercel.json). Shared: `subpages.css`, `subpage.js` (theme, menu, lightbox, WhatsApp share of a design), `reveal.js` (scroll reveals, also on the homepage).
+- `assets/gallery/**`: DEMO inspiration images collected from web search (mehndi, makeup). Owner will obtain licences separately. Replace or clear before relying on them commercially. `assets/images/real-*.webp` are edited photos from the salon's own Google Maps listing (hair from behind, no faces).
+- Salon hours (Google listing): every day 8 AM to 10 PM. Google rating 4.9 from 123 reviews (checked Dec 2026).

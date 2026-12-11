@@ -343,18 +343,16 @@ h1, h2, h3 {
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  height: 42px;
   flex-shrink: 0;
-  border-radius: 50%;
-  border: 1.2px solid var(--gold-main);
   display: grid;
   place-items: center;
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--gold-deep);
-  background: var(--bg-pure);
+  color: var(--ink-primary);
+}
+
+.brand-mark svg {
+  height: 100%;
+  width: auto;
 }
 
 .brand-text {
