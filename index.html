@@ -81,7 +81,7 @@
         <span class="brand-mark" aria-hidden="true">N</span>
         <span class="brand-text">
           <span class="brand-name">NOOR</span>
-          <span class="brand-sub">Beauty Salon · Chishtian</span>
+          <span class="brand-sub">Beauty Salon</span>
         </span>
       </a>
 
@@ -97,7 +97,7 @@
       <div class="header-actions">
         <!-- Light/Dark Theme Toggle with Fluffy Makeup Brush -->
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Brush touch-up: switch Light / Dark theme">
-          <svg class="theme-brush-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="theme-brush-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19.5 3.5c-1.8 1.8-5.6 5.6-7.4 7.4" />
             <path d="M11 10.2 13.8 13" />
             <path d="M11.6 12.4c-2.6.4-4.7 2.2-5.4 4.8-.3 1.1-1.1 2-2.2 2.4 2.4 1 5.6.4 7.6-1.6 1.5-1.5 2-3.5 1.8-5.2" />
@@ -107,6 +107,11 @@
         </button>
 
         <button type="button" class="header-bag-btn" id="header-bag-btn" aria-label="View selected services">
+          <svg class="bag-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
           <span class="bag-label">My List</span>
           <span class="bag-count" id="header-bag-count">0</span>
         </button>
@@ -114,60 +119,100 @@
         <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20inquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-gold-sm" id="header-wa-btn">
           WhatsApp
         </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#services" class="mobile-nav-link"><span>Services Menu</span><span aria-hidden="true">→</span></a>
+        <a href="#packages" class="mobile-nav-link"><span>Bridal Packages</span><span aria-hidden="true">→</span></a>
+        <a href="#gallery" class="mobile-nav-link"><span>The Noor Aesthetic</span><span aria-hidden="true">→</span></a>
+        <a href="#sanctuary" class="mobile-nav-link"><span>Inside Our Studio</span><span aria-hidden="true">→</span></a>
+        <a href="#reviews" class="mobile-nav-link"><span>Client Reviews</span><span aria-hidden="true">→</span></a>
+        <a href="#visit" class="mobile-nav-link"><span>Visit &amp; Hours</span><span aria-hidden="true">→</span></a>
+      </nav>
+      <div class="mobile-nav-footer">
+        <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-primary mobile-nav-wa">
+          Book on WhatsApp · +92 333 4009561
+        </a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Editorial Hero Featuring Noor Beauty Salon Title & Real Salon Photo Up Top -->
+    <!-- Editorial Visual-First Hero -->
     <section class="hero-showcase" aria-label="Hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <!-- Ladies-Only & Hygiene Trust Badge -->
-          <div class="trust-badges-row" aria-label="Salon trust highlights">
-            <span class="trust-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-              100% Ladies-Only Sanctuary
-            </span>
-            <span class="trust-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 4.6L19 9.5l-4.2 3.1 1.3 5-4.1-2.8-4.1 2.8 1.3-5L5 9.5l5.1-1.9L12 3z"/></svg>
-              Sterilized Hygiene &amp; Original Brands
-            </span>
+        <!-- Layered Real Studio Visual (First Above-the-Fold on Mobile, Right Atelier Column on Desktop) -->
+        <div class="hero-visual-stage">
+          <div class="hero-main-photo">
+            <img src="assets/images/salon-sign-wall.webp" alt="Noor Beauty Salon Chishtian real studio with gold wall sign in Ghani Akbar Town" fetchpriority="high" />
+            <div class="hero-photo-scrim" aria-hidden="true"></div>
+            <div class="hero-photo-pill">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>100% Ladies-Only · Chishtian</span>
+            </div>
+            <div class="hero-photo-footer">
+              <span class="hero-photo-loc">Ghani Akbar Town, Chishtian</span>
+              <span class="hero-photo-meta">Private Styling · 6-in-1 HydraFacial &amp; LED</span>
+            </div>
           </div>
 
-          <p class="eyebrow">Ghani Akbar Town · Chishtian</p>
+          <!-- Editorial Floating Detail Card (Desktop Atelier Depth) -->
+          <div class="hero-inset-card" aria-hidden="true">
+            <img src="assets/images/card-bridal-glam.webp" alt="" loading="eager" />
+            <div class="hero-inset-copy">
+              <span class="inset-kicker">Signature Look</span>
+              <span class="inset-title">Bridal &amp; Glow Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp High-Impact Editorial Copy -->
+        <div class="hero-copy">
+          <div class="hero-kicker-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Ladies-Only Sanctuary · Sterilized Hygiene</span>
+          </div>
+
           <h1 class="hero-title">
             Noor Beauty Salon
             <span class="hero-title-accent">Bridal, Skin &amp; Hair Artistry.</span>
           </h1>
 
-          <!-- Welcoming Glow Line -->
           <p class="glow-line">
             Step into calm, leave with your signature Noor glow.
           </p>
 
-          <p class="hero-subtitle">
-            Welcome to our private ladies-only studio in Chishtian — where clinical HydraFacial care, luminous bridal makeup, and bespoke hair artistry come together. Tap your desired services and confirm seamlessly on WhatsApp.
-          </p>
-
           <div class="hero-cta-group">
             <a href="#services" class="btn-primary" id="hero-select-services-btn">
-              Select Your Services
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              Select Services
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-outline-gold" id="hero-direct-wa-btn">
-              Direct WhatsApp
+              WhatsApp
             </a>
           </div>
-        </div>
 
-        <!-- Real Uploaded Salon Wall-Sign Photo Featured Prominently Up Top -->
-        <div class="hero-studio-frame">
-          <div class="studio-photo-card">
-            <img src="assets/images/salon-sign-wall.webp" alt="Noor Beauty Salon Chishtian real studio with gold wall sign in Ghani Akbar Town" fetchpriority="high" />
-            <div class="studio-photo-caption">
-              <span class="studio-cap-kicker">Noor Beauty Salon · Ghani Akbar Town, Chishtian</span>
-              <span class="studio-cap-detail">Private Styling Stations · Dedicated Wash Basin · 6-in-1 HydraFacial &amp; LED Suite</span>
+          <div class="hero-highlights" aria-label="Studio highlights">
+            <div class="hero-highlight-item">
+              <strong>100% Private</strong>
+              <span>Ladies-only studio</span>
+            </div>
+            <div class="hero-highlight-item">
+              <strong>6-in-1 Skin Lab</strong>
+              <span>HydraFacial &amp; LED</span>
+            </div>
+            <div class="hero-highlight-item">
+              <strong>Original Brands</strong>
+              <span>Sterilized tools</span>
             </div>
           </div>
         </div>

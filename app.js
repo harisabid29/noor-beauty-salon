@@ -885,4 +885,51 @@ if (sanctuaryMainImg && studioAngleBtns.length > 0) {
   });
 }
 
+/* ==========================================================================
+   Mobile Navigation Drawer Toggle
+   ========================================================================== */
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+
+if (mobileMenuBtn && mobileNavDrawer) {
+  const closeMobileNav = () => {
+    mobileNavDrawer.hidden = true;
+    mobileMenuBtn.classList.remove('is-open');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+  };
+
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = !mobileNavDrawer.hidden;
+    if (isOpen) {
+      closeMobileNav();
+    } else {
+      mobileNavDrawer.hidden = false;
+      mobileMenuBtn.classList.add('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileMenuBtn.setAttribute('aria-label', 'Close navigation menu');
+    }
+  });
+
+  mobileNavDrawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileNavDrawer.hidden) {
+      closeMobileNav();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (
+      !mobileNavDrawer.hidden &&
+      !mobileNavDrawer.contains(event.target) &&
+      !mobileMenuBtn.contains(event.target)
+    ) {
+      closeMobileNav();
+    }
+  });
+}
+
 
