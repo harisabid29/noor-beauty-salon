@@ -64,16 +64,23 @@
 
   /* ---------- state ---------- */
   const clean = (o) => ({ ...fromPayload([1, o.id, o.name, o.phone, o.date, o.time, o.area, o.notes, (o.items || []).map((i) => [i.code, (i.refs || []).join('.'), i.note || ''])]) });
-  let st = (() => {
+  const loadDraft = () => {
     const d = read(DRAFT, null);
     let s = d ? clean(d) : { id: '', name: '', phone: '', date: '', time: '', area: '', notes: '', items: [] };
-    if (!s.items.length) { // carry over the homepage "My List"
+    s.phone = ''; s.area = ''; // in-studio only; WhatsApp provides customer phone
+    if (!d) { // carry over the homepage "My List" when no draft exists yet
       s.items = read(BAG, []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean).map((i) => ({ code: i.code, refs: [], note: '' }));
     }
     return s;
-  })();
+  };
+  let st = loadDraft();
   const UI = 'noor_order_ui_v1';
-  const save = () => { write(DRAFT, st); write(BAG, st.items.map((i) => byCode[i.code].id)); };
+  const save = () => {
+    write(DRAFT, st);
+    write(BAG, st.items.map((i) => byCode[i.code].id));
+    if (!st.items.length) try { localStorage.removeItem(UI); } catch {}
+    dispatchEvent(new Event('noor:order-change'));
+  };
   const saved = () => validRefs(read(SAVED, []));
   const pushSaved = (id) => { if (galleryPhoto(id)) write(SAVED, [id, ...saved().filter((x) => x !== id)].slice(0, 24)); };
   const item = (code) => st.items.find((i) => i.code === code);
@@ -140,8 +147,6 @@
     if (step === 2 && !st.items.length) return fail('Pick at least one service to continue.');
     if (step === 4) {
       if (!st.name.trim()) { $('[name=name]').focus(); return fail('Please add your name so we know who to reply to.'); }
-      const digits = (st.phone || '').replace(/\D/g, '');
-      if (st.phone && (digits.length < 10 || digits.length > 13)) { $('[name=phone]').focus(); return fail('That phone number looks incomplete. Leave it empty or enter 10 to 13 digits.'); }
       if (st.date && st.date < $('[name=date]').min) { $('[name=date]').focus(); return fail('That date is in the past. Pick today or later.'); }
     }
     const seq = activeSteps(), nextStep = seq[Math.min(seq.length - 1, seq.indexOf(step) + 1)];
@@ -290,7 +295,7 @@
   sel.append(new Option('Any time', ''));
   for (let H = 8; H <= 21; H++) sel.append(new Option(timeLabel(`${String(H).padStart(2, '0')}:00`), `${String(H).padStart(2, '0')}:00`));
   const dt = $('[name=date]'); const now = new Date(); dt.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  ['date', 'time', 'area', 'name', 'phone', 'notes'].forEach((k) => { const el = $(`[name=${k}]`); el.value = st[k] || ''; el.addEventListener('input', () => { st[k] = el.value; save(); }); });
+  ['date', 'time', 'name', 'notes'].forEach((k) => { const el = $(`[name=${k}]`); el.value = st[k] || ''; el.addEventListener('input', () => { st[k] = el.value; save(); }); });
 
   /* step 5: review */
   const thumbRow = (refs, linked) => { const row = h('div', 'o-thumbs sm'); refs.forEach((r) => { const p = galleryPhoto(r), f = h('figure', 'o-thumb'), im = h('img'); im.src = p.src; im.alt = p.label; im.loading = 'lazy'; f.append(im, h('figcaption', '', p.badge || p.display)); if (linked) { const a = h('a'); a.href = p.url; a.title = p.label; a.append(f); row.append(a); } else row.append(f); }); return row; };
@@ -298,7 +303,7 @@
     if (!st.id) st.id = newId(); save();
     const box = $('#o-review'); box.textContent = '';
     const meta = h('div', 'o-card');
-    [['Order', st.id], ['Name', st.name], ['Phone', st.phone], ['When', [dateLabel(st.date), timeLabel(st.time)].filter(Boolean).join(' · ')], ['Where', st.area], ['Notes', st.notes]].filter((r) => r[1]).forEach(([k, v]) => { const r = h('div', 'o-kv'); r.append(h('span', '', k), h('b', '', v)); meta.append(r); });
+    [['Order', st.id], ['Name', st.name], ['When', [dateLabel(st.date), timeLabel(st.time)].filter(Boolean).join(' · ')], ['Notes', st.notes]].filter((r) => r[1]).forEach(([k, v]) => { const r = h('div', 'o-kv'); r.append(h('span', '', k), h('b', '', v)); meta.append(r); });
     box.append(meta);
     st.items.forEach((i, n) => { const it = byCode[i.code], c = h('div', 'o-card'); const top = h('div', 'o-kv'); top.append(h('b', '', `${n + 1}. ${it.name}`), h('span', 'o-code', it.code)); c.append(top, h('p', 'o-est', `Est. ${range(it.min, it.max)}`)); if (i.refs.length) c.append(thumbRow(i.refs)); if (i.note) c.append(h('p', 'o-note', `Note: ${i.note}`)); box.append(c); });
     const msg = message(st);
@@ -330,14 +335,14 @@
       const acts = h('div', 'o-h-acts');
       const open = h('a', 'btn-outline-gold', 'Open'); open.href = `/order?o=${e.o}`;
       const again = h('button', 'btn-outline-gold', 'Order again'); again.type = 'button';
-      again.onclick = () => { st = { ...fromPayload(dec(e.o)), id: '' }; save(); syncCats(); renderCats(); renderList(); totalBar(); $('#o-history').open = false; goto(1); toast('Loaded. Change anything, then send.'); };
+      again.onclick = () => { st = { ...fromPayload(dec(e.o)), id: '', phone: '', area: '' }; save(); syncCats(); renderCats(); renderList(); totalBar(); $('#o-history').open = false; goto(1); toast('Loaded. Change anything, then send.'); };
       const del = h('button', 'o-h-del', 'Remove'); del.type = 'button'; del.onclick = () => { write(HIST, orders().filter((x) => x.id !== e.id)); renderHistory(); };
       acts.append(open, again, del);
       li.append(top, h('p', 'o-note', `${names} · ${e.photos} photo${e.photos === 1 ? '' : 's'}`), acts); ul.append(li);
     });
   };
   $('#o-hist-clear').onclick = () => { if (confirm('Remove all previous orders from this device?')) { write(HIST, []); renderHistory(); } };
-  $('#o-new').onclick = () => { st = { id: '', name: st.name, phone: st.phone, date: '', time: '', area: '', notes: '', items: [] }; save(); ['date', 'time', 'area', 'notes'].forEach((k) => { $(`[name=${k}]`).value = ''; }); syncCats(); renderCats(); renderList(); totalBar(); goto(1); toast('Started a new order.'); };
+  $('#o-new').onclick = () => { st = { id: '', name: st.name, phone: '', date: '', time: '', area: '', notes: '', items: [] }; save(); ['date', 'time', 'notes'].forEach((k) => { $(`[name=${k}]`).value = ''; }); syncCats(); renderCats(); renderList(); totalBar(); goto(1); toast('Started a new order.'); };
 
   /* ---------- order-link viewer (what we open from WhatsApp) ---------- */
   const view = $('#order-view');
@@ -380,10 +385,24 @@
   if (q.has('o') && !incoming) toast('That order link could not be read.');
   if (incoming) renderView(incoming);
   else {
+    const syncWizard = () => {
+      st = loadDraft();
+      syncCats();
+      renderCats();
+      renderList();
+      renderHistory();
+      if (step === 3) renderRefs();
+      if (step === 5) renderReview();
+      syncStepper();
+      totalBar();
+      if (!st.items.length && step > 1) goto(1, true, true);
+    };
     renderCats(); renderList(); renderHistory(); history.replaceState({ s: 1 }, '');
     const ui = read(UI, null); // resume where she left off
     if (ui && st.items.length) { (ui.c || []).forEach((c) => catList.some((x) => x[0] === c) && catSel.add(c)); renderCats(); renderList(); }
     goto(ui && st.items.length ? Math.min(ui.s || 1, 4) : 1, true, true);
     if (q.get('ref') && st.items.length && hasVisual()) goto(3);
+    addEventListener('pageshow', (e) => { if (e.persisted) syncWizard(); });
+    addEventListener('storage', syncWizard);
   }
 })();

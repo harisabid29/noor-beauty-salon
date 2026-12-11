@@ -34,6 +34,41 @@
 
   const yr = $('footer-year'); if (yr) yr.textContent = new Date().getFullYear();
 
+  // consistent header "My List" button across all pages
+  (() => {
+    const actions = document.querySelector('.header-actions'), ordLink = actions?.querySelector('.btn-gold-sm');
+    if (!actions || $('header-bag-btn')) return;
+    const bag = document.createElement('a');
+    bag.href = '/order';
+    bag.className = 'header-bag-btn';
+    bag.id = 'header-bag-btn';
+    bag.setAttribute('aria-label', 'View selected services');
+    bag.hidden = true;
+    bag.innerHTML = '<svg class="bag-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="bag-label">My List</span><span class="bag-count" id="header-bag-count">0</span>';
+    if (location.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/order' && !new URLSearchParams(location.search).has('o')) {
+      bag.addEventListener('click', (e) => { e.preventDefault(); $('order')?.scrollIntoView({ behavior: 'smooth' }); });
+    }
+    if (ordLink) actions.insertBefore(bag, ordLink); else actions.prepend(bag);
+    const cntEl = $('header-bag-count');
+    const getCount = () => {
+      try {
+        const d = JSON.parse(localStorage.getItem('noor_order_draft_v1'));
+        if (d && Array.isArray(d.items)) return d.items.length;
+        const b = JSON.parse(localStorage.getItem('noor_salon_selected_ids_v1'));
+        return Array.isArray(b) ? b.length : 0;
+      } catch { return 0; }
+    };
+    const syncBag = () => {
+      const c = getCount();
+      cntEl.textContent = String(c);
+      bag.hidden = !c;
+    };
+    addEventListener('noor:order-change', syncBag);
+    addEventListener('storage', syncBag);
+    addEventListener('pageshow', syncBag);
+    syncBag();
+  })();
+
   // lightbox
   const items = [...document.querySelectorAll('.g-btn')];
   const lb = $('lightbox'), img = $('lb-img'), cap = $('lb-cap'), wa = $('lb-wa'), ord = $('lb-order');

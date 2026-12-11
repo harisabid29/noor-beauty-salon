@@ -37,6 +37,8 @@ const REVIEWS = [
    State Management
    ========================================================================== */
 const STORAGE_KEY = 'noor_salon_selected_ids_v1';
+const DRAFT_KEY = 'noor_order_draft_v1';
+const ORDER_UI_KEY = 'noor_order_ui_v1';
 
 let state = {
   activeCategory: 'all',
@@ -47,9 +49,16 @@ let state = {
 function loadSelectedIds() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (raw !== null) {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    }
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (draft && Array.isArray(draft.items)) {
+      const all = getAllSelectableItems();
+      return draft.items.map((i) => all.find((x) => x.code === i.code)?.id).filter(Boolean);
+    }
+    return [];
   } catch {
     return [];
   }
@@ -58,9 +67,22 @@ function loadSelectedIds() {
 function saveSelectedIds() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state.selectedIds));
+    const all = getAllSelectableItems();
+    const byId = Object.fromEntries(all.map((item) => [item.id, item]));
+    const selectedCodes = state.selectedIds.map((id) => byId[id]?.code).filter(Boolean);
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
+    if (!draft || typeof draft !== 'object') {
+      draft = { id: '', name: '', phone: '', date: '', time: '', area: '', notes: '', items: [] };
+    }
+    const prevByCode = Object.fromEntries((draft.items || []).map((i) => [i.code, i]));
+    draft.items = selectedCodes.map((code) => prevByCode[code] || { code, refs: [], note: '' });
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    if (!selectedCodes.length) localStorage.removeItem(ORDER_UI_KEY);
   } catch {
     // ignore storage errors in private browsing
   }
+  window.dispatchEvent(new Event('noor:order-change'));
 }
 
 function getAllSelectableItems() {
@@ -68,6 +90,7 @@ function getAllSelectableItems() {
     ...SERVICES,
     ...PACKAGES.map((pkg) => ({
       id: pkg.id,
+      code: pkg.code,
       category: 'bridal',
       categoryLabel: pkg.tag,
       name: pkg.name,
@@ -547,6 +570,15 @@ renderServices();
 renderPackages();
 renderReviews();
 updateSelectionUI();
+
+function syncFromStorage() {
+  state.selectedIds = loadSelectedIds();
+  renderServices();
+  renderPackages();
+  updateSelectionUI();
+}
+window.addEventListener('storage', syncFromStorage);
+window.addEventListener('pageshow', syncFromStorage);
 
 /* ==========================================================================
    Light / Dark Theme Toggle with Makeup Brush & Subtle Glitter Sweep

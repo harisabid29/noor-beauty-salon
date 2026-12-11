@@ -10,8 +10,15 @@
   const BAG = '<path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/>';
   const PHONE = '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>';
   const on = (h) => (h === '/' ? p === '/' : p === h) ? ' aria-current="page"' : '';
-  let n = 0;
-  try { n = (JSON.parse(localStorage.getItem('noor_order_draft_v1')).items || []).length; } catch (e) { /* no draft */ }
+  const readCount = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem('noor_order_draft_v1'));
+      if (d && Array.isArray(d.items)) return d.items.length;
+      const b = JSON.parse(localStorage.getItem('noor_salon_selected_ids_v1'));
+      return Array.isArray(b) ? b.length : 0;
+    } catch { return 0; }
+  };
+  let n = readCount();
   const nav = document.createElement('nav');
   nav.className = 'tabbar'; nav.setAttribute('aria-label', 'Quick actions');
   nav.innerHTML = `
@@ -29,9 +36,19 @@
     nav.inert = !open;
     if (save) try { localStorage.setItem(KEY, open ? 'open' : 'closed'); } catch (e) { /* private mode */ }
   };
+  const syncBadge = () => {
+    const c = readCount(), slot = nav.querySelector('.tb-order i');
+    if (!slot) return;
+    let b = slot.querySelector('b');
+    if (c > 0) { if (!b) { b = document.createElement('b'); slot.append(b); } b.textContent = String(c); }
+    else if (b) b.remove();
+  };
   document.body.classList.add('has-tabbar');
   document.body.append(nav, edge);
   let open = true; try { open = localStorage.getItem(KEY) !== 'closed'; } catch (e) { /* default open */ }
   set(open, false);
   edge.onclick = () => set(document.body.classList.contains('tb-closed'), true);
+  addEventListener('noor:order-change', syncBadge);
+  addEventListener('storage', syncBadge);
+  addEventListener('pageshow', syncBadge);
 })();

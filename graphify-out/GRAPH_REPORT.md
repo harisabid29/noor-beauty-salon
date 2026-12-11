@@ -1,17 +1,17 @@
 # Graph Report - noor-beauty-salon  (2026-12-11)
 
 ## Corpus Check
-- 22 files · ~47,465 words
+- 22 files · ~47,914 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
 
 ## Summary
-- 112 nodes · 120 edges · 18 communities (9 shown, 9 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.67)
+- 113 nodes · 127 edges · 18 communities (9 shown, 9 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `22f3cafb`
+- Built from commit: `a9667219`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,16 +29,16 @@
 - scrolltop.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `formatRange()` - 6 edges
-2. `updateSelectionUI()` - 6 edges
+1. `updateSelectionUI()` - 7 edges
+2. `formatRange()` - 6 edges
 3. `toggleSelection()` - 5 edges
-4. `Noor Beauty Salon (Chishtian)` - 4 edges
-5. `launch()` - 4 edges
-6. `buildWhatsAppMessage()` - 4 edges
-7. `getSelectedItems()` - 4 edges
-8. `Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules` - 3 edges
-9. `place()` - 3 edges
-10. `hop()` - 3 edges
+4. `syncFromStorage()` - 5 edges
+5. `getAllSelectableItems()` - 4 edges
+6. `getSelectedItems()` - 4 edges
+7. `renderServices()` - 4 edges
+8. `renderPackages()` - 4 edges
+9. `buildWhatsAppMessage()` - 4 edges
+10. `Noor Beauty Salon (Chishtian)` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -58,7 +58,7 @@ Nodes (4): Files, Noor Beauty Salon (Chishtian), Rules, Workflow
 
 ### Community 2 - "formatRange"
 Cohesion: 0.23
-Nodes (12): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), openDrawer(), renderPackages(), renderServices() (+4 more)
+Nodes (14): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), loadSelectedIds(), openDrawer(), renderPackages() (+6 more)
 
 ### Community 3 - "Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules"
 Cohesion: 0.50
@@ -93,6 +93,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `updateSelectionUI()` connect `formatRange` to `app.js`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
 - **Why does `formatRange()` connect `formatRange` to `app.js`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._

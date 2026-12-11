@@ -19,7 +19,7 @@
 .o-cats, .pp-tabs, .pp-cats { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; }
 .o-cats::-webkit-scrollbar, .pp-tabs::-webkit-scrollbar, .pp-cats::-webkit-scrollbar { display: none; }
 .o-chip { flex: none; padding: 8px 16px; border-radius: var(--radius-pill); border: 1px solid var(--gold-card-border); background: var(--card-bg); font-size: 13px; font-weight: 500; color: var(--ink-secondary); transition: background-color .2s, color .2s, border-color .2s; }
-.o-chip.on { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--card-bg); }
+.o-chip.on { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-canvas); }
 
 .o-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; }
 .o-row { width: 100%; display: grid; position: relative; grid-template-columns: 76px 1fr auto; grid-template-areas: "i b c" "i e e"; gap: 2px 12px; align-items: center; text-align: left; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--gold-card-border); background: var(--card-bg); transition: border-color .2s, background-color .2s, box-shadow .2s; }
@@ -48,7 +48,7 @@
 .o-thumbs.sm .o-thumb { width: 68px; }
 .o-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; background: var(--bg-champagne); }
 .o-thumb figcaption { font-size: 10.5px; color: var(--ink-muted); text-align: center; margin-top: 3px; letter-spacing: .03em; }
-.o-thumb button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-primary); color: var(--card-bg); font-size: 14px; line-height: 1; }
+.o-thumb button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink-primary); color: var(--bg-canvas); font-size: 14px; line-height: 1; }
 .o-thumbs a { display: block; }
 .o-add { justify-self: start; }
 

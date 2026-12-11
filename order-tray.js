@@ -14,12 +14,20 @@
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
   const get = () => {
-    const d = read(DRAFT, null) || {};
-    d.items = (d.items || []).filter((i) => by[i.code]).map((i) => ({ code: i.code, refs: (i.refs || []).filter((r) => galleryPhoto(r)), note: i.note || '' }));
-    if (!d.items.length) d.items = read(BAG, []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean).map((i) => ({ code: i.code, refs: [], note: '' }));
-    return d;
+    const raw = read(DRAFT, null);
+    if (raw && typeof raw === 'object') {
+      raw.items = (raw.items || []).filter((i) => by[i.code]).map((i) => ({ code: i.code, refs: (i.refs || []).filter((r) => galleryPhoto(r)), note: i.note || '' }));
+      return raw;
+    }
+    return { items: read(BAG, []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean).map((i) => ({ code: i.code, refs: [], note: '' })) };
   };
-  const put = (d) => { write(DRAFT, d); write(BAG, d.items.map((i) => by[i.code].id)); refresh(); };
+  const put = (d) => {
+    write(DRAFT, d);
+    write(BAG, d.items.map((i) => by[i.code].id));
+    if (!d.items.length) try { localStorage.removeItem('noor_order_ui_v1'); } catch {}
+    dispatchEvent(new Event('noor:order-change'));
+    refresh();
+  };
   const holders = (d, pid) => d.items.filter((i) => i.refs.includes(pid));
   const photoCount = (d) => d.items.reduce((n, i) => n + i.refs.length, 0);
 
@@ -113,5 +121,6 @@
     if (dlg.open) renderSheet();
   }
   addEventListener('storage', refresh);
+  addEventListener('pageshow', refresh);
   refresh();
 })();
