@@ -14,10 +14,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/images/salon-interior-real.webp" />
 
-  <!-- Fonts -->
+  <!-- Fonts: Clean, Modern & Professional -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     (function () {
@@ -138,7 +138,7 @@
           <p class="eyebrow">Ghani Akbar Town · Chishtian</p>
           <h1 class="hero-title">
             Noor Beauty Salon
-            <span class="hero-title-accent"><em>Bridal, Skin &amp; Hair Artistry.</em></span>
+            <span class="hero-title-accent">Bridal, Skin &amp; Hair Artistry.</span>
           </h1>
 
           <!-- Welcoming Glow Line -->
@@ -302,11 +302,32 @@
       </div>
     </section>
 
-    <!-- Edge-to-Edge Split: The Sanctuary -->
+    <!-- Edge-to-Edge Split: The Sanctuary (Multi-Angle Enhanced Studio Tour) -->
     <section class="sanctuary-section" id="sanctuary" aria-labelledby="sanctuary-heading">
       <div class="sanctuary-split">
-        <div class="sanctuary-image-wrap">
-          <img src="assets/images/salon-interior-real.webp" alt="Inside Noor Beauty Salon in Ghani Akbar Town Chishtian" loading="lazy" />
+        <div class="sanctuary-gallery-col">
+          <div class="sanctuary-image-wrap">
+            <img id="sanctuary-main-img" src="assets/images/studio-angle-wide.webp" alt="Noor Beauty Salon Chishtian — Main Studio Overview" loading="lazy" />
+            <span class="sanctuary-angle-badge" id="sanctuary-angle-label">Studio Overview · Wide Angle</span>
+          </div>
+          <div class="studio-angle-thumbs" role="tablist" aria-label="Studio interior camera angles">
+            <button type="button" class="studio-angle-btn is-active" data-src="assets/images/studio-angle-wide.webp" data-label="Studio Overview · Wide Angle" data-alt="Noor Beauty Salon Chishtian — Main Studio Overview" aria-selected="true">
+              <img src="assets/images/studio-angle-wide.webp" alt="Wide studio view" loading="lazy" />
+              <span>Overview</span>
+            </button>
+            <button type="button" class="studio-angle-btn" data-src="assets/images/studio-angle-mirrors.webp" data-label="Styling Stations · Arched Mirrors" data-alt="Noor Beauty Salon Chishtian — Styling Mirrors and Chairs" aria-selected="false">
+              <img src="assets/images/studio-angle-mirrors.webp" alt="Styling mirrors angle" loading="lazy" />
+              <span>Mirrors</span>
+            </button>
+            <button type="button" class="studio-angle-btn" data-src="assets/images/studio-angle-skincare.webp" data-label="HydraFacial &amp; Hair Wash Sanctuary" data-alt="Noor Beauty Salon Chishtian — HydraFacial and Wash Station" aria-selected="false">
+              <img src="assets/images/studio-angle-skincare.webp" alt="HydraFacial and wash station angle" loading="lazy" />
+              <span>Skin &amp; Wash</span>
+            </button>
+            <button type="button" class="studio-angle-btn" data-src="assets/images/studio-angle-lounge.webp" data-label="Client Lounge &amp; Styling Suite" data-alt="Noor Beauty Salon Chishtian — Client Waiting Lounge View" aria-selected="false">
+              <img src="assets/images/studio-angle-lounge.webp" alt="Client lounge perspective" loading="lazy" />
+              <span>Lounge View</span>
+            </button>
+          </div>
         </div>
         <div class="sanctuary-body">
           <p class="eyebrow">Why Noor Beauty Salon</p>

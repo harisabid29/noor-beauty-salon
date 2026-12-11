@@ -836,3 +836,37 @@ if (themeToggleBtn) {
   themeToggleBtn.addEventListener('click', toggleThemeWithBrushSweep);
 }
 
+/* ==========================================================================
+   Multi-Angle Studio Showcase Switcher
+   ========================================================================== */
+const sanctuaryMainImg = document.getElementById('sanctuary-main-img');
+const sanctuaryAngleLabel = document.getElementById('sanctuary-angle-label');
+const studioAngleBtns = document.querySelectorAll('.studio-angle-btn');
+
+if (sanctuaryMainImg && studioAngleBtns.length > 0) {
+  studioAngleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextSrc = btn.getAttribute('data-src');
+      const nextLabel = btn.getAttribute('data-label');
+      const nextAlt = btn.getAttribute('data-alt');
+      if (!nextSrc) return;
+
+      studioAngleBtns.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      sanctuaryMainImg.style.opacity = '0.6';
+      sanctuaryMainImg.src = nextSrc;
+      if (nextAlt) sanctuaryMainImg.alt = nextAlt;
+      if (sanctuaryAngleLabel && nextLabel) sanctuaryAngleLabel.textContent = nextLabel;
+      requestAnimationFrame(() => {
+        sanctuaryMainImg.style.opacity = '1';
+      });
+    });
+  });
+}
+
+
