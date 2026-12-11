@@ -40,6 +40,7 @@
     const pages = [['/mehndi-designs', 'Mehndi designs', '/assets/gallery/mehndi/bridal/1.webp', 'Bridal, Arabic, simple, back-hand, feet'],
       ['/makeup-looks', 'Makeup looks', '/assets/gallery/makeup/barat/1.webp', 'Barat, walima, mehndi night, nikkah, party'],
       ['/hair-work', 'Hair ideas', '/assets/gallery/hair/colour/1.webp', 'Colour, keratin, cuts, curls, bridal'],
+      ['/brow-shapes', 'Eyebrow shapes', '/assets/gallery/brows/shapes/1.webp', 'Soft arch, high arch, straight, rounded & feathered'],
       ['/about', 'About our studio', '/assets/images/studio-angle-wide.webp', 'Ladies-only, private, in Ghani Akbar Town'],
       ['/#services', 'Services and prices', '/assets/images/card-bridal-glam.webp', 'Estimated ranges, confirmed on WhatsApp']]
       .filter((p) => p[0] !== path);

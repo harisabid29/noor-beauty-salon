@@ -16,7 +16,7 @@
   nav.className = 'tabbar'; nav.setAttribute('aria-label', 'Quick actions');
   nav.innerHTML = `
     <a href="/"${on('/')}>${ic(HOME)}<span>Home</span></a>
-    <a href="/makeup-looks"${on('/makeup-looks') || on('/mehndi-designs') || on('/hair-work')}>${ic(LOOKS)}<span>Looks</span></a>
+    <a href="/makeup-looks"${on('/makeup-looks') || on('/mehndi-designs') || on('/hair-work') || on('/brow-shapes')}>${ic(LOOKS)}<span>Looks</span></a>
     <a href="/order" class="tb-order"${on('/order')}><i>${ic(BAG)}${n ? `<b>${n}</b>` : ''}</i><span>Order</span></a>
     <a href="${WA}" target="_blank" rel="noopener noreferrer">${brand(WAP)}<span>WhatsApp</span></a>
     <a href="tel:+923334009561">${ic(PHONE)}<span>Call</span></a>`;

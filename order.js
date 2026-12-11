@@ -1,5 +1,5 @@
 /* Order wizard + order-link viewer. No backend: the whole order lives in the link (?o=...).
-   Short ids: order NR-XXXX, service code (B1, H2, P1 ... from data.js), photo id (mbr3 ... from gallery-data.js). */
+   Short ids: order NR-XXXX, service code (B1, H2, P1 ... from data.js), photo id (mbr3, bsh1 ... from gallery-data.js). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,10 +7,13 @@
   const HIST = 'noor_order_history_v1', DRAFT = 'noor_order_draft_v1', SAVED = 'noor_order_saved_v1', BAG = 'noor_salon_selected_ids_v1';
   const MAX_REFS = 4, STEPS = 5, MAX_ITEMS = 12;
   const ITEMS = [
-    ...SERVICES.map((s) => ({ code: s.code, name: s.name, desc: s.desc, min: s.min, max: s.max, img: s.image, cat: s.category, catLabel: s.categoryLabel, id: s.id })),
-    ...PACKAGES.map((p) => ({ code: p.code, name: p.name, desc: p.tag, min: p.min, max: p.max, img: p.image, cat: 'packages', catLabel: 'Packages', id: p.id })),
+    ...SERVICES.map((s) => ({ code: s.code, name: s.name, desc: s.desc, min: s.min, max: s.max, img: s.image, cat: s.category, catLabel: s.categoryLabel, id: s.id, refs: s.refs || null, refCat: s.refCat || 0, noteHint: s.noteHint || '' })),
+    ...PACKAGES.map((p) => ({ code: p.code, name: p.name, desc: p.tag, min: p.min, max: p.max, img: p.image, cat: 'packages', catLabel: 'Packages', id: p.id, refs: p.refs || null, refCat: p.refCat || 0, noteHint: p.noteHint || '' })),
   ];
   const byCode = Object.fromEntries(ITEMS.map((i) => [i.code, i]));
+  const canRef = (it) => Array.isArray(it?.refs) && it.refs.length > 0;
+  const hasVisual = () => st.items.some((i) => canRef(byCode[i.code]));
+  const activeSteps = () => (hasVisual() ? [1, 2, 3, 4, 5] : [1, 2, 4, 5]);
   const pkr = (n) => n.toLocaleString('en-PK');
   const range = (a, b) => `PKR ${pkr(a)} – ${pkr(b)}`;
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -36,6 +39,7 @@
   const timeLabel = (t) => { if (!t) return ''; const [H, M] = t.split(':').map(Number); return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
   const waNumber = (p) => { const d = (p || '').replace(/\D/g, ''); return d.startsWith('0') ? '92' + d.slice(1) : d; };
   const totals = (o) => o.items.reduce((t, i) => ({ min: t.min + byCode[i.code].min, max: t.max + byCode[i.code].max }), { min: 0, max: 0 });
+  const refText = (r) => { const p = galleryPhoto(r); return p.group.g === 'b' ? `${p.label} [${p.display}]` : p.display; };
 
   const message = (o) => {
     const L = [`*New order ${o.id}*`, 'Noor Beauty Salon · online order', ''];
@@ -46,7 +50,9 @@
     o.items.forEach((i, n) => {
       const it = byCode[i.code];
       L.push('', `*${n + 1}. ${it.name}* [${it.code}]`, `Est. ${range(it.min, it.max)}`);
-      L.push(i.refs.length ? `Reference photos: ${i.refs.map((r) => galleryPhoto(r).display).join(', ')}` : 'Reference photos: none');
+      if (canRef(it) || i.refs.length) {
+        L.push(i.refs.length ? `Reference photos: ${i.refs.map(refText).join(', ')}` : 'Reference photos: none');
+      }
       if (i.note) L.push(`Note: ${i.note}`);
     });
     const t = totals(o);
@@ -75,15 +81,21 @@
   /* ---------- steps ---------- */
   const form = $('#order');
   let step = 1;
+  const syncStepper = () => {
+    const seq = activeSteps(), pos = Math.max(0, seq.indexOf(step)), bar = $('.o-bar'), bars = $$('.o-bar i');
+    bar.style.gridTemplateColumns = `repeat(${seq.length}, 1fr)`;
+    bars.forEach((b, i) => { b.hidden = i >= seq.length; b.classList.toggle('on', i <= pos); });
+    $('.o-stepn').textContent = `Step ${pos + 1} of ${seq.length}`;
+  };
   const goto = (n, quiet, nopush) => {
     n = Math.max(1, Math.min(STEPS, n));
     if (n >= 3 && !st.items.length) n = catSel.size ? 2 : 1; // edge: arrived without services
     if (n >= 2 && !catSel.size) n = 1;
+    if (n === 3 && !hasVisual()) n = 4; // skip photo references cleanly when no chosen service uses visual refs
     if (!nopush && n !== step) history.pushState({ s: n }, '');
     step = n; write(UI, { s: n, c: [...catSel] });
     $$('.o-step').forEach((s) => { s.hidden = +s.dataset.step !== n; });
-    $$('.o-bar i').forEach((b, i) => b.classList.toggle('on', i < n));
-    $('.o-stepn').textContent = `Step ${n} of ${STEPS}`;
+    syncStepper();
     $('[data-prev]').disabled = n === 1;
     $('[data-next]').hidden = n === STEPS;
     $('.o-err').hidden = true;
@@ -101,7 +113,15 @@
     side.textContent = '';
     if (!st.items.length) { side.hidden = true; return; }
     side.hidden = false; const t = totals(st);
-    const ul = h('ul'); st.items.forEach((i) => { const li = h('li'); li.append(h('span', '', byCode[i.code].name), h('small', '', i.refs.length ? `${i.refs.length} photo${i.refs.length > 1 ? 's' : ''}` : 'no photos')); ul.append(li); });
+    const ul = h('ul');
+    st.items.forEach((i) => {
+      const it = byCode[i.code], li = h('li');
+      const sub = canRef(it)
+        ? (i.refs.length ? `${i.refs.length} photo${i.refs.length > 1 ? 's' : ''}` : 'no photos')
+        : (i.note ? 'Note added' : range(it.min, it.max));
+      li.append(h('span', '', it.name), h('small', '', sub));
+      ul.append(li);
+    });
     side.append(h('h3', '', 'Your order'), ul, h('p', 'o-side-total', `Est. ${range(t.min, t.max)}`), h('small', '', 'Final price confirmed on WhatsApp'));
   };
   const totalBar = () => {
@@ -109,7 +129,11 @@
     const t = totals(st);
     $('#o-total').textContent = step === 1 && catSel.size && !st.items.length ? `${catSel.size} categor${catSel.size > 1 ? 'ies' : 'y'} selected` : st.items.length ? `${st.items.length} selected · Est. ${range(t.min, t.max)}` : 'Nothing selected yet';
   };
-  $('[data-prev]').onclick = () => (history.state && history.state.s === step && step > 1 ? history.back() : goto(step - 1));
+  $('[data-prev]').onclick = () => {
+    const seq = activeSteps(), prevStep = seq[Math.max(0, seq.indexOf(step) - 1)];
+    if (history.state && history.state.s === step && step > 1) history.back();
+    else goto(prevStep);
+  };
   addEventListener('popstate', (e) => goto((e.state && e.state.s) || 1, true, true));
   $('[data-next]').onclick = () => {
     if (step === 1 && !catSel.size) return fail('Pick at least one category to continue.');
@@ -120,13 +144,13 @@
       if (st.phone && (digits.length < 10 || digits.length > 13)) { $('[name=phone]').focus(); return fail('That phone number looks incomplete. Leave it empty or enter 10 to 13 digits.'); }
       if (st.date && st.date < $('[name=date]').min) { $('[name=date]').focus(); return fail('That date is in the past. Pick today or later.'); }
     }
-    goto(step + 1);
+    const seq = activeSteps(), nextStep = seq[Math.min(seq.length - 1, seq.indexOf(step) + 1)];
+    goto(nextStep);
   };
   form.addEventListener('submit', (e) => e.preventDefault());
 
   /* step 1: pick high-level categories first, then services inside them */
-  const catImg = { bridal: 'card-bridal-glam', hair: 'card-hair-keratin', skin: 'hydrafacial-skincare', mehndi: 'mehndi-nails', nails: 'card-party-makeup', threading: 'makeup-artistry', waxing: 'card-spa-grooming', packages: 'hero-bridal' };
-  const catList = [...CATEGORIES.filter((c) => c.id !== 'all').map((c) => [c.id, c.label]), ['packages', 'Bridal Packages']].map(([id, l]) => [id, l, `assets/images/${catImg[id] || 'card-bridal-glam'}.webp`]);
+  const catList = [...CATEGORIES.filter((c) => c.id !== 'all').map((c) => [c.id, c.label]), ['packages', 'Bridal Packages']].map(([id, l]) => [id, l, CATEGORY_IMAGES[id] || 'assets/images/card-bridal-glam.webp']);
   const catSel = new Set(st.items.map((i) => byCode[i.code].cat));
   const syncCats = () => { catSel.clear(); st.items.forEach((i) => catSel.add(byCode[i.code].cat)); };
   const inCat = (id) => ITEMS.filter((i) => i.cat === id);
@@ -155,7 +179,7 @@
   });
   const renderList = () => {
     const ul = $('#o-list'); ul.textContent = '';
-    
+
     catList.filter(([id]) => catSel.has(id)).forEach(([id, label]) => {
       const g = h('li', 'o-group'), hd = h('h3', '', label), sub = h('small', '', `${picked(id)} of ${inCat(id).length} selected`); sub.dataset.for = id; hd.append(sub);
       const inner = h('ul', 'o-rows'); g.append(hd, inner);
@@ -178,53 +202,73 @@
     const on = ix < 0; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); // update in place: keeps focus
     const sm = $(`small[data-for="${c}"]`); if (sm) sm.textContent = `${picked(c)} of ${inCat(c).length} selected`;
     const t = $(`.o-tile[data-cat="${c}"] .o-badge`); if (t) { t.textContent = picked(c) || '✓'; t.hidden = false; }
-    save(); totalBar(); $('.o-err').hidden = true;
+    save(); syncStepper(); totalBar(); $('.o-err').hidden = true;
     if (on) nudge(b, $('#o-list'));
   });
 
-  /* step 2: reference photos per item */
+  /* step 3: reference photos per item (visual services only; non-visual items get note input only) */
   const renderRefs = () => {
     const box = $('#o-refs'); box.textContent = '';
     st.items.forEach((i) => {
-      const it = byCode[i.code], card = h('article', 'o-ref');
+      const it = byCode[i.code], card = h('article', 'o-ref'), visual = canRef(it);
       const top = h('header', 'o-ref-top'); top.append(h('b', '', it.name), h('span', 'o-code', it.code));
-      const thumbs = h('div', 'o-thumbs');
-      i.refs.forEach((r) => {
-        const p = galleryPhoto(r), t = h('figure', 'o-thumb'), im = h('img'); im.src = p.src; im.alt = p.label; im.loading = 'lazy';
-        const x = h('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', `Remove ${p.label}`); x.onclick = () => { i.refs = i.refs.filter((v) => v !== r); save(); renderRefs(); $(`[data-add="${i.code}"]`)?.focus(); };
-        t.append(im, h('figcaption', '', p.display), x); thumbs.append(t);
-      });
-      const add = h('button', 'btn-outline-gold o-add', i.refs.length ? `Add or change photos (${i.refs.length}/${MAX_REFS})` : 'Add photos from gallery'); add.type = 'button'; add.dataset.add = i.code; add.onclick = () => openPicker(i.code);
+      card.append(top);
+      if (visual) {
+        const thumbs = h('div', 'o-thumbs');
+        i.refs.forEach((r) => {
+          const p = galleryPhoto(r), t = h('figure', 'o-thumb'), im = h('img'); im.src = p.src; im.alt = p.label; im.loading = 'lazy';
+          const x = h('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', `Remove ${p.label}`); x.onclick = () => { i.refs = i.refs.filter((v) => v !== r); save(); renderRefs(); renderSide(); $(`[data-add="${i.code}"]`)?.focus(); };
+          t.append(im, h('figcaption', '', p.badge || p.display), x); thumbs.append(t);
+        });
+        const isBrow = it.refs.length === 1 && it.refs[0] === 'b';
+        const btnLabel = isBrow
+          ? (i.refs.length ? `Change brow shape (${i.refs.length}/${MAX_REFS})` : 'Choose brow shape (optional)')
+          : (i.refs.length ? `Add or change photos (${i.refs.length}/${MAX_REFS})` : 'Add photos from gallery');
+        const add = h('button', 'btn-outline-gold o-add', btnLabel); add.type = 'button'; add.dataset.add = i.code; add.onclick = () => openPicker(i.code);
+        card.append(thumbs, add);
+      } else {
+        card.append(h('span', 'o-nophoto', 'No photos needed'));
+      }
       const note = h('label', 'o-field'); note.append(h('span', '', 'Note for this service (optional)'));
-      const inp = h('input'); inp.maxLength = 200; inp.value = i.note || ''; inp.placeholder = 'e.g. soft glam, red lip'; inp.oninput = () => { i.note = inp.value; save(); }; note.append(inp);
-      card.append(top, thumbs, add, note); box.append(card);
+      const inp = h('input'); inp.maxLength = 200; inp.value = i.note || ''; inp.placeholder = it.noteHint || 'Optional note for our artist'; inp.oninput = () => { i.note = inp.value; save(); renderSide(); }; note.append(inp);
+      card.append(note); box.append(card);
     });
   };
 
   /* photo picker */
   const dlg = $('#o-picker');
   let pk = { code: '', tab: 'k', cat: 0 };
-  const suggest = { mehndi: 'm', hair: 'h' };
   const openPicker = (code) => {
-    const it = byCode[code]; pk = { code, tab: suggest[it.cat] || 'k', cat: 0 };
+    const it = byCode[code];
+    if (!canRef(it)) return;
+    pk = { code, tab: it.refs[0], cat: it.refCat || 0 };
     $('#pp-title').textContent = it.name; renderPicker(); dlg.showModal(); document.body.style.overflow = 'hidden';
   };
   const renderPicker = () => {
-    const tabs = $('#pp-tabs'), cats = $('#pp-cats'), grid = $('#pp-grid'), cur = item(pk.code);
+    const tabs = $('#pp-tabs'), cats = $('#pp-cats'), grid = $('#pp-grid'), cur = item(pk.code), it = byCode[pk.code];
     tabs.textContent = ''; cats.textContent = ''; grid.textContent = '';
-    const sv = saved();
-    const tabDefs = [...GALLERY.map((g) => [g.g, g.label]), ...(sv.length ? [['saved', `Saved (${sv.length})`]] : [])];
+    const allowed = it.refs || [];
+    const sv = saved().filter((id) => allowed.includes(id[0]));
+    const allowedGroups = GALLERY.filter((g) => allowed.includes(g.g));
+    const tabDefs = [...allowedGroups.map((g) => [g.g, g.label]), ...(sv.length ? [['saved', `Saved (${sv.length})`]] : [])];
+    tabs.hidden = tabDefs.length <= 1;
     tabDefs.forEach(([k, l]) => { const b = h('button', 'o-chip' + (pk.tab === k ? ' on' : ''), l); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', pk.tab === k); b.onclick = () => { pk.tab = k; pk.cat = 0; renderPicker(); }; tabs.append(b); });
     let ids = [];
-    if (pk.tab === 'saved') ids = sv;
-    else {
-      const g = GALLERY.find((x) => x.g === pk.tab);
-      g.cats.forEach((c, ci) => { const b = h('button', 'o-chip' + (pk.cat === ci ? ' on' : ''), c[2]); b.type = 'button'; b.onclick = () => { pk.cat = ci; renderPicker(); }; cats.append(b); });
-      const c = g.cats[pk.cat]; ids = Array.from({ length: c[3] }, (_, n) => `${g.g}${c[0]}${n + 1}`);
+    if (pk.tab === 'saved') {
+      cats.hidden = true;
+      ids = sv;
+    } else {
+      const g = GALLERY.find((x) => x.g === pk.tab) || allowedGroups[0];
+      pk.tab = g.g;
+      cats.hidden = g.cats.length <= 1;
+      const catIdx = Math.min(pk.cat, g.cats.length - 1);
+      pk.cat = catIdx;
+      g.cats.forEach((c, ci) => { const b = h('button', 'o-chip' + (catIdx === ci ? ' on' : ''), c[2]); b.type = 'button'; b.onclick = () => { pk.cat = ci; renderPicker(); }; cats.append(b); });
+      const c = g.cats[catIdx]; ids = Array.from({ length: c[3] }, (_, n) => `${g.g}${c[0]}${n + 1}`);
     }
     ids.forEach((id) => {
       const p = galleryPhoto(id), on = cur.refs.includes(id), b = h('button', 'pp' + (on ? ' on' : '')); b.type = 'button'; b.dataset.id = id; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', p.label);
-      const im = h('img'); im.src = p.src; im.alt = ''; im.loading = 'lazy'; b.append(im, h('span', 'pp-id', p.display)); grid.append(b);
+      const im = h('img'); im.src = p.src; im.alt = ''; im.loading = 'lazy'; b.append(im, h('span', 'pp-id', p.group.g === 'b' ? p.label : p.display)); grid.append(b);
     });
     $('#pp-count').textContent = `${cur.refs.length} of ${MAX_REFS} selected`;
   };
@@ -238,18 +282,18 @@
   });
   const closePicker = () => dlg.close();
   $('#pp-done').onclick = closePicker; $('#pp-ok').onclick = closePicker;
-  dlg.addEventListener('close', () => { document.body.style.overflow = ''; renderRefs(); $(`[data-add="${pk.code}"]`)?.focus(); });
+  dlg.addEventListener('close', () => { document.body.style.overflow = ''; renderRefs(); renderSide(); $(`[data-add="${pk.code}"]`)?.focus(); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) closePicker(); });
 
-  /* step 3: details */
+  /* step 4: details */
   const sel = $('[name=time]');
   sel.append(new Option('Any time', ''));
   for (let H = 8; H <= 21; H++) sel.append(new Option(timeLabel(`${String(H).padStart(2, '0')}:00`), `${String(H).padStart(2, '0')}:00`));
   const dt = $('[name=date]'); const now = new Date(); dt.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   ['date', 'time', 'area', 'name', 'phone', 'notes'].forEach((k) => { const el = $(`[name=${k}]`); el.value = st[k] || ''; el.addEventListener('input', () => { st[k] = el.value; save(); }); });
 
-  /* step 4: review */
-  const thumbRow = (refs, linked) => { const row = h('div', 'o-thumbs sm'); refs.forEach((r) => { const p = galleryPhoto(r), f = h('figure', 'o-thumb'), im = h('img'); im.src = p.src; im.alt = p.label; im.loading = 'lazy'; f.append(im, h('figcaption', '', p.display)); if (linked) { const a = h('a'); a.href = p.url; a.title = p.label; a.append(f); row.append(a); } else row.append(f); }); return row; };
+  /* step 5: review */
+  const thumbRow = (refs, linked) => { const row = h('div', 'o-thumbs sm'); refs.forEach((r) => { const p = galleryPhoto(r), f = h('figure', 'o-thumb'), im = h('img'); im.src = p.src; im.alt = p.label; im.loading = 'lazy'; f.append(im, h('figcaption', '', p.badge || p.display)); if (linked) { const a = h('a'); a.href = p.url; a.title = p.label; a.append(f); row.append(a); } else row.append(f); }); return row; };
   const renderReview = () => {
     if (!st.id) st.id = newId(); save();
     const box = $('#o-review'); box.textContent = '';
@@ -307,7 +351,15 @@
     [['Phone', o.phone], ['Where', o.area], ['Notes', o.notes]].filter((r) => r[1]).forEach(([k, v]) => { const r = h('div', 'o-kv'); r.append(h('span', '', k), h('b', '', v)); meta.append(r); });
     view.append(head);
     if (meta.children.length) view.append(meta);
-    o.items.forEach((i, n) => { const it = byCode[i.code], c = h('div', 'o-card'); const top = h('div', 'o-kv'); top.append(h('b', '', `${n + 1}. ${it.name}`), h('span', 'o-code', it.code)); c.append(top, h('p', 'o-est', `Est. ${range(it.min, it.max)}`)); if (i.refs.length) c.append(thumbRow(i.refs, true)); else c.append(h('p', 'o-note', 'No reference photos')); if (i.note) c.append(h('p', 'o-note', `Note: ${i.note}`)); view.append(c); });
+    o.items.forEach((i, n) => {
+      const it = byCode[i.code], c = h('div', 'o-card'), top = h('div', 'o-kv');
+      top.append(h('b', '', `${n + 1}. ${it.name}`), h('span', 'o-code', it.code));
+      c.append(top, h('p', 'o-est', `Est. ${range(it.min, it.max)}`));
+      if (i.refs.length) c.append(thumbRow(i.refs, true));
+      else if (canRef(it)) c.append(h('p', 'o-note', 'No reference photos'));
+      if (i.note) c.append(h('p', 'o-note', `Note: ${i.note}`));
+      view.append(c);
+    });
     const t = totals(o), tot = h('div', 'o-card o-sum'); tot.append(h('span', '', 'Estimate total (to be confirmed)'), h('b', '', range(t.min, t.max))); view.append(tot);
     const act = h('div', 'o-actions');
     if (o.phone) {
@@ -323,7 +375,7 @@
   /* ---------- boot ---------- */
   const q = new URLSearchParams(location.search);
   const incoming = q.get('o') ? fromPayload(dec(q.get('o'))) : null;
-  if (q.get('ref')) { pushSaved(q.get('ref')); toast('Look saved. Add it to a service in step 2.'); }
+  if (q.get('ref')) { pushSaved(q.get('ref')); toast('Look saved. Add it to a service in step 3.'); }
   if (q.has('ref') || (q.has('o') && !incoming)) history.replaceState(null, '', '/order');
   if (q.has('o') && !incoming) toast('That order link could not be read.');
   if (incoming) renderView(incoming);
@@ -332,6 +384,6 @@
     const ui = read(UI, null); // resume where she left off
     if (ui && st.items.length) { (ui.c || []).forEach((c) => catList.some((x) => x[0] === c) && catSel.add(c)); renderCats(); renderList(); }
     goto(ui && st.items.length ? Math.min(ui.s || 1, 4) : 1, true, true);
-    if (q.get('ref') && st.items.length) goto(3);
+    if (q.get('ref') && st.items.length && hasVisual()) goto(3);
   }
 })();
