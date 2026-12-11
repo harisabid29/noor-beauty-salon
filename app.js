@@ -258,25 +258,37 @@ const PACKAGES = [
   },
 ];
 
-// Clean editorial testimonials (easily editable by the salon owner)
+// Real Google Maps reviews (4.9 from 123 reviews, checked Dec 2026). Quoted verbatim; long ones trimmed with "…".
 const REVIEWS = [
   {
     stars: '★★★★★',
-    text: '“My Barat makeup stayed flawless from evening till midnight without feeling heavy at all. The studio is spotless, calm, and completely private.”',
-    author: 'Ayesha R.',
-    service: 'Bridal Makeup · Chishtian',
+    text: '“Noor Beauty Salon is exceptional! From the warm welcome to the relaxing ambiance, every detail is perfect. I had a manicure and haircut, both fantastic. Plus, their affordable prices make luxury accessible.”',
+    author: 'Nabeela K.',
+    service: 'Google review · Manicure & haircut',
   },
   {
     stars: '★★★★★',
-    text: '“Best HydraFacial in Chishtian! My skin looked noticeably brighter and calmer right after the LED session. Booking on WhatsApp was so smooth.”',
-    author: 'Hina M.',
-    service: '6-in-1 HydraFacial',
+    text: '“I came from bwp for here treatment Karetin rebounding. I m so much happy and satisfied with your work 100%. Your work is awesome. U increased my confidence level 🙂”',
+    author: 'Khanzaryab B.',
+    service: 'Google review · Keratin rebonding',
   },
   {
     stars: '★★★★★',
-    text: '“Booked party makeup and hair styling for three of us. Polite staff, authentic products, and zero rush — everyone loved our looks.”',
-    author: 'Sana T.',
-    service: 'Party Glam & Hair',
+    text: '“I recently had the pleasure of visiting Noor parlor for a hair rebounding treatment, and I must say it was an incredible experience from start to finish. The staff greeted me with warmth and professionalism.”',
+    author: 'Sunmbal N.',
+    service: 'Google review · Hair rebonding',
+  },
+  {
+    stars: '★★★★★',
+    text: '“My visit was wonderful. Amazing services and very friendly and helpful staf. They did great job on everything. Overall great choice and definitely a competitive price. Super worth it.”',
+    author: 'Nadia C.',
+    service: 'Google review',
+  },
+  {
+    stars: '★★★★★',
+    text: '“bestest saloon in chishtian having very good services with a good behaviour staff🤗🤗 highly recomanded”',
+    author: 'Soni C.',
+    service: 'Google review',
   },
 ];
 
