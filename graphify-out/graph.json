@@ -112,6 +112,78 @@
       "id": "order_tray_refresh"
     },
     {
+      "label": "hide()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_hide",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "hide()"
+    },
+    {
+      "label": "hop()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L100",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_hop",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "hop()"
+    },
+    {
+      "label": "launch()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_launch",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "launch()"
+    },
+    {
+      "label": "show()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_show",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "show()"
+    },
+    {
+      "label": "sim()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_sim",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "sim()"
+    },
+    {
+      "label": "sparks()",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L60",
+      "_callable": true,
+      "_origin": "ast",
+      "id": "scrolltop_sparks",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "sparks()"
+    },
+    {
       "label": "buildWhatsAppMessage()",
       "file_type": "code",
       "source_file": "app.js",
@@ -821,10 +893,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "agents",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "agents.md",
-      "id": "agents"
+      "norm_label": "agents.md"
     },
     {
       "label": "Files",
@@ -833,10 +905,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L5",
       "_origin": "ast",
+      "id": "agents_files",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "files",
-      "id": "agents_files"
+      "norm_label": "files"
     },
     {
       "label": "Noor Beauty Salon (Chishtian)",
@@ -845,34 +917,34 @@
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "agents_noor_beauty_salon_chishtian",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "noor beauty salon (chishtian)",
-      "id": "agents_noor_beauty_salon_chishtian"
+      "norm_label": "noor beauty salon (chishtian)"
     },
     {
       "label": "Rules",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "AGENTS.md",
-      "source_location": "L20",
+      "source_location": "L22",
       "_origin": "ast",
+      "id": "agents_rules",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "rules",
-      "id": "agents_rules"
+      "norm_label": "rules"
     },
     {
       "label": "Workflow",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "AGENTS.md",
-      "source_location": "L35",
+      "source_location": "L37",
       "_origin": "ast",
+      "id": "agents_workflow",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "workflow",
-      "id": "agents_workflow"
+      "norm_label": "workflow"
     },
     {
       "label": "data.js",
@@ -1001,10 +1073,32 @@
       "source_file": "order.js",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "order",
       "community": 15,
       "community_name": "order.js",
-      "norm_label": "order.js",
-      "id": "order"
+      "norm_label": "order.js"
+    },
+    {
+      "label": "scrolltop.js",
+      "file_type": "code",
+      "source_file": "scrolltop.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "scrolltop",
+      "community": 16,
+      "community_name": "scrolltop.js",
+      "norm_label": "scrolltop.js"
+    },
+    {
+      "label": "tabbar.js",
+      "file_type": "code",
+      "source_file": "tabbar.js",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "tabbar",
+      "community": 17,
+      "community_name": "tabbar.js",
+      "norm_label": "tabbar.js"
     },
     {
       "label": "CLAUDE.md",
@@ -1165,10 +1259,10 @@
       "source_file": "reveal.js",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "reveal",
       "community": 7,
       "community_name": "reveal.js",
-      "norm_label": "reveal.js",
-      "id": "reveal"
+      "norm_label": "reveal.js"
     },
     {
       "label": "subpage.js",
@@ -1423,37 +1517,97 @@
       "target": "fx_home_measure"
     },
     {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop_hop",
+      "target": "scrolltop_launch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop_hop",
+      "target": "scrolltop_sim",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop_launch",
+      "target": "scrolltop_sparks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop_launch",
+      "target": "scrolltop_show",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop_show",
+      "target": "scrolltop_sim",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "agents",
-      "target": "agents_noor_beauty_salon_chishtian"
+      "target": "agents_noor_beauty_salon_chishtian",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_rules"
+      "target": "agents_rules",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L35",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_workflow"
+      "target": "agents_workflow",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -1462,9 +1616,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
-      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_files"
+      "target": "agents_files",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -2349,6 +2503,72 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_hop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_sim",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_show",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_hide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_sparks",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scrolltop.js",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "scrolltop",
+      "target": "scrolltop_launch",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "vercel.json",
       "source_location": "L2",
       "weight": 1.0,
@@ -2417,5 +2637,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "cf6bd6ebfdfa588b4f50700ce088e3687ea743b6"
+  "built_at_commit": "24b809485046cab0bad5358f1dfb574d2a68d83f"
 }
