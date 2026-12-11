@@ -21,26 +21,16 @@
     }
     return { items: read(BAG, []).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean).map((i) => ({ code: i.code, refs: [], note: '' })) };
   };
+  let putting = false;
   const put = (d) => {
     write(DRAFT, d);
     write(BAG, d.items.map((i) => by[i.code].id));
     if (!d.items.length) try { localStorage.removeItem('noor_order_ui_v1'); } catch {}
-    dispatchEvent(new Event('noor:order-change'));
+    putting = true;
+    try { dispatchEvent(new Event('noor:order-change')); } finally { putting = false; }
     refresh();
   };
   const holders = (d, pid) => d.items.filter((i) => i.refs.includes(pid));
-  const photoCount = (d) => d.items.reduce((n, i) => n + i.refs.length, 0);
-
-  /* ---------- tray ---------- */
-  const tray = h('a', 'o-tray'); tray.href = '/order'; tray.hidden = true;
-  document.body.append(tray);
-  const renderTray = () => {
-    const d = get(), p = photoCount(d);
-    tray.hidden = !d.items.length;
-    tray.textContent = '';
-    const txt = h('span', 'o-tray-txt'); txt.append(h('b', '', 'Your order'), h('small', '', `${d.items.length} service${d.items.length === 1 ? '' : 's'} · ${p} photo${p === 1 ? '' : 's'}`));
-    tray.append(txt, h('span', 'o-tray-go', 'Review →'));
-  };
 
   /* ---------- toast (top layer so it shows above the lightbox) ---------- */
   const toast = h('div', 'o-toast2'); toast.setAttribute('popover', 'manual'); toast.setAttribute('role', 'status'); document.body.append(toast);
@@ -115,11 +105,11 @@
     new MutationObserver(() => refresh()).observe(lbo, { attributes: true, attributeFilter: ['href'] });
   }
   function refresh() {
-    renderTray();
     document.querySelectorAll('.g-order').forEach((b) => label(b, b.dataset.pid));
     if (lbo && lbPid()) { const mine = holders(get(), lbPid()); lbo.textContent = mine.length ? '✓ In your order' : '+ Add to my order'; }
     if (dlg.open) renderSheet();
   }
+  addEventListener('noor:order-change', () => { if (!putting) refresh(); });
   addEventListener('storage', refresh);
   addEventListener('pageshow', refresh);
   refresh();

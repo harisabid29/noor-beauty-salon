@@ -75,11 +75,13 @@
   };
   let st = loadDraft();
   const UI = 'noor_order_ui_v1';
+  let saving = false;
   const save = () => {
     write(DRAFT, st);
     write(BAG, st.items.map((i) => byCode[i.code].id));
     if (!st.items.length) try { localStorage.removeItem(UI); } catch {}
-    dispatchEvent(new Event('noor:order-change'));
+    saving = true;
+    try { dispatchEvent(new Event('noor:order-change')); } finally { saving = false; }
   };
   const saved = () => validRefs(read(SAVED, []));
   const pushSaved = (id) => { if (galleryPhoto(id)) write(SAVED, [id, ...saved().filter((x) => x !== id)].slice(0, 24)); };
@@ -347,6 +349,8 @@
   /* ---------- order-link viewer (what we open from WhatsApp) ---------- */
   const view = $('#order-view');
   const renderView = (o) => {
+    document.body.classList.add('order-view-mode');
+    side.hidden = true;
     document.title = `Order ${o.id} | Noor Beauty Salon`;
     view.textContent = '';
     const head = h('header', 'order-head'); head.append(h('p', 'eyebrow', `Order ${o.id}`), h('h1', '', o.name || 'Order'));
@@ -366,14 +370,14 @@
       view.append(c);
     });
     const t = totals(o), tot = h('div', 'o-card o-sum'); tot.append(h('span', '', 'Estimate total (to be confirmed)'), h('b', '', range(t.min, t.max))); view.append(tot);
+    view.append(h('p', 'o-fine', 'Read-only order summary. Final quote and slot are confirmed on WhatsApp.'));
     const act = h('div', 'o-actions');
     if (o.phone) {
       const wa = h('a', 'btn-primary', `Reply to ${o.name || 'customer'} on WhatsApp`); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
       wa.href = `https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(`Assalam o Alaikum ${o.name}, this is Noor Beauty Salon. Thank you for your order ${o.id}. `)}`; act.append(wa);
     }
-    const edit = h('button', 'btn-outline-gold', 'Edit this order'); edit.type = 'button'; edit.onclick = () => { st = { ...o }; save(); location.href = '/order'; };
-    const fresh = h('a', 'btn-outline-gold', 'Start a new order'); fresh.href = '/order'; fresh.onclick = () => { write(DRAFT, null); write('noor_order_ui_v1', null); };
-    act.append(edit, fresh); view.append(act);
+    const fresh = h('a', o.phone ? 'btn-outline-gold' : 'btn-primary', 'Start a new order'); fresh.href = '/order'; fresh.onclick = () => { try { localStorage.removeItem(DRAFT); localStorage.removeItem(UI); localStorage.removeItem(BAG); } catch {} };
+    act.append(fresh); view.append(act);
     $('#order-form-view').hidden = true; view.hidden = false;
   };
 
@@ -387,6 +391,7 @@
   else {
     const syncWizard = () => {
       st = loadDraft();
+      ['date', 'time', 'name', 'notes'].forEach((k) => { const el = $(`[name=${k}]`); if (el && document.activeElement !== el) el.value = st[k] || ''; });
       syncCats();
       renderCats();
       renderList();
@@ -402,6 +407,7 @@
     if (ui && st.items.length) { (ui.c || []).forEach((c) => catList.some((x) => x[0] === c) && catSel.add(c)); renderCats(); renderList(); }
     goto(ui && st.items.length ? Math.min(ui.s || 1, 4) : 1, true, true);
     if (q.get('ref') && st.items.length && hasVisual()) goto(3);
+    addEventListener('noor:order-change', () => { if (!saving) syncWizard(); });
     addEventListener('pageshow', (e) => { if (e.persisted) syncWizard(); });
     addEventListener('storage', syncWizard);
   }

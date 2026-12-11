@@ -36,76 +36,21 @@ const REVIEWS = [
 /* ==========================================================================
    State Management
    ========================================================================== */
-const STORAGE_KEY = 'noor_salon_selected_ids_v1';
-const DRAFT_KEY = 'noor_order_draft_v1';
-const ORDER_UI_KEY = 'noor_order_ui_v1';
+function loadSelectedIds() {
+  if (window.NoorOrder) return window.NoorOrder.getSelectedIds();
+  try {
+    const parsed = JSON.parse(localStorage.getItem('noor_salon_selected_ids_v1') || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 let state = {
   activeCategory: 'all',
   searchQuery: '',
   selectedIds: loadSelectedIds(),
 };
-
-function loadSelectedIds() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw !== null) {
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
-    }
-    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    if (draft && Array.isArray(draft.items)) {
-      const all = getAllSelectableItems();
-      return draft.items.map((i) => all.find((x) => x.code === i.code)?.id).filter(Boolean);
-    }
-    return [];
-  } catch {
-    return [];
-  }
-}
-
-function saveSelectedIds() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.selectedIds));
-    const all = getAllSelectableItems();
-    const byId = Object.fromEntries(all.map((item) => [item.id, item]));
-    const selectedCodes = state.selectedIds.map((id) => byId[id]?.code).filter(Boolean);
-    let draft = null;
-    try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch {}
-    if (!draft || typeof draft !== 'object') {
-      draft = { id: '', name: '', phone: '', date: '', time: '', area: '', notes: '', items: [] };
-    }
-    const prevByCode = Object.fromEntries((draft.items || []).map((i) => [i.code, i]));
-    draft.items = selectedCodes.map((code) => prevByCode[code] || { code, refs: [], note: '' });
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-    if (!selectedCodes.length) localStorage.removeItem(ORDER_UI_KEY);
-  } catch {
-    // ignore storage errors in private browsing
-  }
-  window.dispatchEvent(new Event('noor:order-change'));
-}
-
-function getAllSelectableItems() {
-  return [
-    ...SERVICES,
-    ...PACKAGES.map((pkg) => ({
-      id: pkg.id,
-      code: pkg.code,
-      category: 'bridal',
-      categoryLabel: pkg.tag,
-      name: pkg.name,
-      min: pkg.min,
-      max: pkg.max,
-    })),
-  ];
-}
-
-function getSelectedItems() {
-  const all = getAllSelectableItems();
-  return state.selectedIds
-    .map((id) => all.find((item) => item.id === id))
-    .filter(Boolean);
-}
 
 function formatPKR(amount) {
   return 'PKR ' + Number(amount).toLocaleString('en-PK');
@@ -124,31 +69,6 @@ const searchInputEl = document.getElementById('service-search');
 const servicesGridEl = document.getElementById('services-grid');
 const packagesGridEl = document.getElementById('packages-grid');
 const reviewsGridEl = document.getElementById('reviews-grid');
-
-const headerBagBtn = document.getElementById('header-bag-btn');
-const headerBagCount = document.getElementById('header-bag-count');
-
-const selectionDock = document.getElementById('selection-dock');
-const dockCountEl = document.getElementById('dock-count');
-const dockRangeEl = document.getElementById('dock-range');
-const openDrawerBtn = document.getElementById('open-drawer-btn');
-
-const bookingDrawer = document.getElementById('booking-drawer');
-const closeDrawerBtn = document.getElementById('close-drawer-btn');
-const drawerSelectedList = document.getElementById('drawer-selected-list');
-const drawerEstimateBox = document.getElementById('drawer-estimate-box');
-const drawerTotalRange = document.getElementById('drawer-total-range');
-
-const clientNameInput = document.getElementById('client-name');
-const clientDateInput = document.getElementById('client-date');
-const clientTimeSelect = document.getElementById('client-time');
-const clientNotesInput = document.getElementById('client-notes');
-const waPreviewText = document.getElementById('wa-preview-text');
-
-const clearAllBtn = document.getElementById('clear-all-btn');
-const copySummaryBtn = document.getElementById('copy-summary-btn');
-const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
-const toastEl = document.getElementById('toast');
 
 /* ==========================================================================
    Rendering Functions
@@ -298,149 +218,20 @@ function renderReviews() {
   requestAnimationFrame(fit); addEventListener('resize', fit);
 }
 
-function updateSelectionUI() {
-  const items = getSelectedItems();
-  const count = items.length;
-  const totalMin = items.reduce((sum, item) => sum + item.min, 0);
-  const totalMax = items.reduce((sum, item) => sum + item.max, 0);
-
-  // Header counter
-  headerBagCount.textContent = String(count);
-  headerBagBtn.hidden = !count; // appears once something is saved
-
-  // Floating dock
-  if (count > 0) {
-    selectionDock.hidden = false;
-    dockCountEl.textContent = `${count} ${count === 1 ? 'Service' : 'Services'} Selected`;
-    dockRangeEl.textContent = `Est. ${formatRange(totalMin, totalMax)}`;
-  } else {
-    selectionDock.hidden = true;
-  }
-
-  // Drawer contents
-  if (count === 0) {
-    drawerSelectedList.innerHTML = `
-      <div class="drawer-empty">
-        You haven't selected any services yet. Tap any service from the menu — or send a general inquiry on WhatsApp.
-      </div>
-    `;
-    drawerEstimateBox.hidden = true;
-  } else {
-    drawerEstimateBox.hidden = false;
-    drawerTotalRange.textContent = `Est. ${formatRange(totalMin, totalMax)}`;
-    drawerSelectedList.innerHTML = items
-      .map(
-        (item) => `
-          <div class="selected-chip">
-            <div>
-              <div class="selected-chip-title">${item.name}</div>
-              <div class="selected-chip-range">Est. ${formatRange(item.min, item.max)}</div>
-            </div>
-            <button
-              type="button"
-              class="chip-remove-btn"
-              data-remove-id="${item.id}"
-              aria-label="Remove ${item.name}"
-            >
-              &times;
-            </button>
-          </div>
-        `
-      )
-      .join('');
-  }
-
-  updateWhatsAppLink();
-}
-
-function buildWhatsAppMessage() {
-  const items = getSelectedItems();
-  const totalMin = items.reduce((sum, item) => sum + item.min, 0);
-  const totalMax = items.reduce((sum, item) => sum + item.max, 0);
-
-  const name = clientNameInput.value.trim();
-  const date = clientDateInput.value;
-  const time = clientTimeSelect.value;
-  const notes = clientNotesInput.value.trim();
-
-  const lines = [
-    `Assalam o Alaikum ${SALON_CONFIG.name} ✨`,
-    '',
-    'I would like to inquire & book an appointment with the following details:',
-  ];
-
-  if (items.length > 0) {
-    lines.push('');
-    lines.push('*Selected Services:*');
-    items.forEach((item, index) => {
-      lines.push(`${index + 1}. ${item.name} (Est. ${formatRange(item.min, item.max)})`);
-    });
-    lines.push('');
-    lines.push(`*Estimated Range:* ${formatRange(totalMin, totalMax)}`);
-  } else {
-    lines.push('');
-    lines.push('*Inquiry:* General Appointment / Consultation');
-  }
-
-  if (name || date || time || notes) {
-    lines.push('');
-    lines.push('*Booking Details:*');
-    if (name) lines.push(`• Name: ${name}`);
-    if (date) lines.push(`• Preferred Date: ${date}`);
-    if (time) lines.push(`• Preferred Time: ${time}`);
-    if (notes) lines.push(`• Notes: ${notes}`);
-  }
-
-  lines.push('');
-  lines.push('Please share your exact quote and available slot. Thank you!');
-
-  return lines.join('\n');
-}
-
-function updateWhatsAppLink() {
-  const message = buildWhatsAppMessage();
-  waPreviewText.textContent = message;
-  const encoded = encodeURIComponent(message);
-  sendWhatsappBtn.href = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encoded}`;
-}
-
 /* ==========================================================================
    Interactions & Events
    ========================================================================== */
 function toggleSelection(id) {
-  const exists = state.selectedIds.includes(id);
-  if (exists) {
-    state.selectedIds = state.selectedIds.filter((item) => item !== id);
-  } else {
-    state.selectedIds = [...state.selectedIds, id];
+  if (window.NoorOrder) {
+    window.NoorOrder.toggleById(id);
+    return;
   }
-  saveSelectedIds();
+  const exists = state.selectedIds.includes(id);
+  state.selectedIds = exists
+    ? state.selectedIds.filter((item) => item !== id)
+    : [...state.selectedIds, id];
   renderServices();
   renderPackages();
-  updateSelectionUI();
-}
-
-function openDrawer() {
-  bookingDrawer.hidden = false;
-  document.body.style.overflow = 'hidden';
-  document.body.classList.add('drawer-open');
-  updateSelectionUI();
-}
-
-function closeDrawer() {
-  bookingDrawer.hidden = true;
-  document.body.style.overflow = '';
-  document.body.classList.remove('drawer-open');
-}
-
-let toastTimer = null;
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toastEl.hidden = true;
-  }, 2100);
 }
 
 // Mobile filter button: toggles the category chips under the sticky search bar
@@ -498,55 +289,6 @@ packagesGridEl.addEventListener('click', (event) => {
   toggleSelection(btn.dataset.packageId);
 });
 
-// Drawer controls
-headerBagBtn.addEventListener('click', openDrawer);
-openDrawerBtn.addEventListener('click', openDrawer);
-closeDrawerBtn.addEventListener('click', closeDrawer);
-
-bookingDrawer.addEventListener('click', (event) => {
-  if (event.target === bookingDrawer) closeDrawer();
-});
-
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !bookingDrawer.hidden) {
-    closeDrawer();
-  }
-});
-
-// Remove individual chip inside drawer
-drawerSelectedList.addEventListener('click', (event) => {
-  const btn = event.target.closest('.chip-remove-btn');
-  if (!btn) return;
-  toggleSelection(btn.dataset.removeId);
-});
-
-// Clear all selections
-clearAllBtn.addEventListener('click', () => {
-  state.selectedIds = [];
-  saveSelectedIds();
-  renderServices();
-  renderPackages();
-  updateSelectionUI();
-  showToast('Selection cleared');
-});
-
-// Copy summary fallback
-copySummaryBtn.addEventListener('click', async () => {
-  const text = buildWhatsAppMessage();
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast('Booking summary copied!');
-  } catch {
-    showToast('Could not copy — tap Send on WhatsApp');
-  }
-});
-
-// Live update preview on form changes
-[clientNameInput, clientDateInput, clientTimeSelect, clientNotesInput].forEach((el) => {
-  el.addEventListener('input', updateWhatsAppLink);
-  el.addEventListener('change', updateWhatsAppLink);
-});
-
 // Header scroll styling
 window.addEventListener(
   'scroll',
@@ -556,10 +298,7 @@ window.addEventListener(
   { passive: true }
 );
 
-// Set minimum date to today for date picker
-(function initDateMin() {
-  const today = new Date().toISOString().split('T')[0];
-  clientDateInput.min = today;
+(function initFooterYear() {
   const yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
@@ -569,14 +308,13 @@ renderCategoryTabs();
 renderServices();
 renderPackages();
 renderReviews();
-updateSelectionUI();
 
 function syncFromStorage() {
   state.selectedIds = loadSelectedIds();
   renderServices();
   renderPackages();
-  updateSelectionUI();
 }
+window.addEventListener('noor:order-change', syncFromStorage);
 window.addEventListener('storage', syncFromStorage);
 window.addEventListener('pageshow', syncFromStorage);
 

@@ -24,7 +24,7 @@
   nav.innerHTML = `
     <a href="/"${on('/')}>${ic(HOME)}<span>Home</span></a>
     <a href="/makeup-looks"${on('/makeup-looks') || on('/mehndi-designs') || on('/hair-work') || on('/brow-shapes')}>${ic(LOOKS)}<span>Looks</span></a>
-    <a href="/order" class="tb-order"${on('/order')}><i>${ic(BAG)}${n ? `<b>${n}</b>` : ''}</i><span>Order</span></a>
+    <a href="/order" class="tb-order"${on('/order')}><i>${ic(BAG)}${n ? `<b>${n}</b>` : ''}</i><span>${n ? 'My Order' : 'Order'}</span></a>
     <a href="${WA}" target="_blank" rel="noopener noreferrer">${brand(WAP)}<span>WhatsApp</span></a>
     <a href="tel:+923334009561">${ic(PHONE)}<span>Call</span></a>`;
   const edge = document.createElement('button');
@@ -36,12 +36,21 @@
     nav.inert = !open;
     if (save) try { localStorage.setItem(KEY, open ? 'open' : 'closed'); } catch (e) { /* private mode */ }
   };
+  const ordTab = nav.querySelector('.tb-order');
+  const ordLabel = ordTab?.querySelector('span');
+  ordTab?.addEventListener('click', (e) => {
+    if (readCount() > 0 && window.NoorOrder && p !== '/order') {
+      e.preventDefault();
+      window.NoorOrder.openModal();
+    }
+  });
   const syncBadge = () => {
     const c = readCount(), slot = nav.querySelector('.tb-order i');
     if (!slot) return;
     let b = slot.querySelector('b');
     if (c > 0) { if (!b) { b = document.createElement('b'); slot.append(b); } b.textContent = String(c); }
     else if (b) b.remove();
+    if (ordLabel) ordLabel.textContent = c > 0 ? 'My Order' : 'Order';
   };
   document.body.classList.add('has-tabbar');
   document.body.append(nav, edge);

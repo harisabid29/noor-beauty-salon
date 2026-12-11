@@ -1,17 +1,17 @@
 # Graph Report - noor-beauty-salon  (2026-12-11)
 
 ## Corpus Check
-- 22 files · ~47,914 words
+- 23 files · ~49,915 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
 
 ## Summary
-- 113 nodes · 127 edges · 18 communities (9 shown, 9 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
+- 89 nodes · 90 edges · 19 communities (9 shown, 10 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a9667219`
+- Built from commit: `24b08df9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,18 +27,19 @@
 - data.js
 - gallery-data.js
 - scrolltop.js
+- order-ui.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `updateSelectionUI()` - 7 edges
-2. `formatRange()` - 6 edges
-3. `toggleSelection()` - 5 edges
-4. `syncFromStorage()` - 5 edges
-5. `getAllSelectableItems()` - 4 edges
-6. `getSelectedItems()` - 4 edges
-7. `renderServices()` - 4 edges
-8. `renderPackages()` - 4 edges
-9. `buildWhatsAppMessage()` - 4 edges
-10. `Noor Beauty Salon (Chishtian)` - 4 edges
+1. `formatRange()` - 4 edges
+2. `renderServices()` - 4 edges
+3. `renderPackages()` - 4 edges
+4. `syncFromStorage()` - 4 edges
+5. `Noor Beauty Salon (Chishtian)` - 4 edges
+6. `launch()` - 4 edges
+7. `toggleSelection()` - 3 edges
+8. `toggleThemeWithBrushSweep()` - 3 edges
+9. `hop()` - 3 edges
+10. `show()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -46,19 +47,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (18 total, 9 thin omitted)
+## Communities (19 total, 10 thin omitted)
 
 ### Community 0 - "app.js"
-Cohesion: 0.04
-Nodes (40): bookingDrawer, brushOverlay, categoryTabsEl, clearAllBtn, clientDateInput, clientNameInput, clientNotesInput, clientTimeSelect (+32 more)
+Cohesion: 0.08
+Nodes (20): brushOverlay, categoryTabsEl, filterBtnEl, filterDotEl, headerEl, mobileMenuBtn, mobileNavDrawer, packagesGridEl (+12 more)
 
 ### Community 1 - "Noor Beauty Salon (Chishtian)"
 Cohesion: 0.40
 Nodes (4): Files, Noor Beauty Salon (Chishtian), Rules, Workflow
 
 ### Community 2 - "formatRange"
-Cohesion: 0.23
-Nodes (14): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), loadSelectedIds(), openDrawer(), renderPackages() (+6 more)
+Cohesion: 0.38
+Nodes (7): formatPKR(), formatRange(), loadSelectedIds(), renderPackages(), renderServices(), syncFromStorage(), toggleSelection()
 
 ### Community 3 - "Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules"
 Cohesion: 0.50
@@ -85,14 +86,10 @@ Cohesion: 0.52
 Nodes (5): hop(), launch(), show(), sim(), sparks()
 
 ## Knowledge Gaps
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `updateSelectionUI()` connect `formatRange` to `app.js`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
-- **Why does `formatRange()` connect `formatRange` to `app.js`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
