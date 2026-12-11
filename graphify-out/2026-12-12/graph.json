@@ -7,7 +7,7 @@
       "label": "closeDrawer()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L396",
+      "source_location": "L397",
       "_callable": true,
       "_origin": "ast",
       "id": "app_closedrawer",
@@ -58,10 +58,10 @@
       "source_location": "L27",
       "_callable": true,
       "_origin": "ast",
-      "id": "gallery_data_galleryidfromanchor",
       "community": 11,
       "community_name": "gallery-data.js",
-      "norm_label": "galleryidfromanchor()"
+      "norm_label": "galleryidfromanchor()",
+      "id": "gallery_data_galleryidfromanchor"
     },
     {
       "label": "galleryPhoto()",
@@ -70,10 +70,10 @@
       "source_location": "L10",
       "_callable": true,
       "_origin": "ast",
-      "id": "gallery_data_galleryphoto",
       "community": 11,
       "community_name": "gallery-data.js",
-      "norm_label": "galleryphoto()"
+      "norm_label": "galleryphoto()",
+      "id": "gallery_data_galleryphoto"
     },
     {
       "label": "refresh()",
@@ -82,16 +82,16 @@
       "source_location": "L105",
       "_callable": true,
       "_origin": "ast",
-      "id": "order_tray_refresh",
       "community": 12,
       "community_name": "order-tray.js",
-      "norm_label": "refresh()"
+      "norm_label": "refresh()",
+      "id": "order_tray_refresh"
     },
     {
       "label": "buildWhatsAppMessage()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L320",
+      "source_location": "L321",
       "_callable": true,
       "_origin": "ast",
       "id": "app_buildwhatsappmessage",
@@ -151,7 +151,7 @@
       "label": "openDrawer()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L389",
+      "source_location": "L390",
       "_callable": true,
       "_origin": "ast",
       "id": "app_opendrawer",
@@ -199,7 +199,7 @@
       "label": "showToast()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L403",
+      "source_location": "L404",
       "_callable": true,
       "_origin": "ast",
       "id": "app_showtoast",
@@ -211,7 +211,7 @@
       "label": "toggleSelection()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L374",
+      "source_location": "L375",
       "_callable": true,
       "_origin": "ast",
       "id": "app_toggleselection",
@@ -235,7 +235,7 @@
       "label": "updateWhatsAppLink()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L364",
+      "source_location": "L365",
       "_callable": true,
       "_origin": "ast",
       "id": "app_updatewhatsapplink",
@@ -247,7 +247,7 @@
       "label": "spawnGlitterParticles()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L544",
+      "source_location": "L545",
       "_callable": true,
       "_origin": "ast",
       "id": "app_spawnglitterparticles",
@@ -259,7 +259,7 @@
       "label": "syncThemeUI()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L532",
+      "source_location": "L533",
       "_callable": true,
       "_origin": "ast",
       "id": "app_syncthemeui",
@@ -271,7 +271,7 @@
       "label": "toggleThemeWithBrushSweep()",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L571",
+      "source_location": "L572",
       "_callable": true,
       "_origin": "ast",
       "id": "app_togglethemewithbrushsweep",
@@ -286,10 +286,10 @@
       "source_location": "L157",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_activetab",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "activetab()"
+      "norm_label": "activetab()",
+      "id": "fx_home_activetab"
     },
     {
       "label": "load()",
@@ -298,10 +298,10 @@
       "source_location": "L298",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_load",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "load()"
+      "norm_label": "load()",
+      "id": "fx_home_load"
     },
     {
       "label": "measure()",
@@ -310,10 +310,10 @@
       "source_location": "L158",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_measure",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "measure()"
+      "norm_label": "measure()",
+      "id": "fx_home_measure"
     },
     {
       "label": "note()",
@@ -322,10 +322,10 @@
       "source_location": "L135",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_note",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "note()"
+      "norm_label": "note()",
+      "id": "fx_home_note"
     },
     {
       "label": "paint()",
@@ -334,10 +334,10 @@
       "source_location": "L395",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_paint",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "paint()"
+      "norm_label": "paint()",
+      "id": "fx_home_paint"
     },
     {
       "label": "place()",
@@ -346,10 +346,10 @@
       "source_location": "L159",
       "_callable": true,
       "_origin": "ast",
-      "id": "fx_home_place",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "place()"
+      "norm_label": "place()",
+      "id": "fx_home_place"
     },
     {
       "label": "app.js",
@@ -377,7 +377,7 @@
       "label": "brushOverlay",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L528",
+      "source_location": "L529",
       "_origin": "ast",
       "id": "app_brushoverlay",
       "community": 0,
@@ -564,7 +564,7 @@
       "label": "mobileMenuBtn",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L646",
+      "source_location": "L647",
       "_origin": "ast",
       "id": "app_mobilemenubtn",
       "community": 0,
@@ -575,7 +575,7 @@
       "label": "mobileNavDrawer",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L647",
+      "source_location": "L648",
       "_origin": "ast",
       "id": "app_mobilenavdrawer",
       "community": 0,
@@ -630,7 +630,7 @@
       "label": "sanctuaryAngleLabel",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L614",
+      "source_location": "L615",
       "_origin": "ast",
       "id": "app_sanctuaryanglelabel",
       "community": 0,
@@ -641,7 +641,7 @@
       "label": "sanctuaryMainImg",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L613",
+      "source_location": "L614",
       "_origin": "ast",
       "id": "app_sanctuarymainimg",
       "community": 0,
@@ -707,7 +707,7 @@
       "label": "studioAngleBtns",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L615",
+      "source_location": "L616",
       "_origin": "ast",
       "id": "app_studioanglebtns",
       "community": 0,
@@ -718,7 +718,7 @@
       "label": "sweepSparkles",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L529",
+      "source_location": "L530",
       "_origin": "ast",
       "id": "app_sweepsparkles",
       "community": 0,
@@ -729,7 +729,7 @@
       "label": "themeColorMeta",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L530",
+      "source_location": "L531",
       "_origin": "ast",
       "id": "app_themecolormeta",
       "community": 0,
@@ -740,7 +740,7 @@
       "label": "themeToggleBtn",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L526",
+      "source_location": "L527",
       "_origin": "ast",
       "id": "app_themetogglebtn",
       "community": 0,
@@ -751,7 +751,7 @@
       "label": "themeToggleLabel",
       "file_type": "code",
       "source_file": "app.js",
-      "source_location": "L527",
+      "source_location": "L528",
       "_origin": "ast",
       "id": "app_themetogglelabel",
       "community": 0,
@@ -787,10 +787,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "agents",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "agents.md"
+      "norm_label": "agents.md",
+      "id": "agents"
     },
     {
       "label": "Files",
@@ -799,10 +799,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "agents_files",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "files"
+      "norm_label": "files",
+      "id": "agents_files"
     },
     {
       "label": "Noor Beauty Salon (Chishtian)",
@@ -811,10 +811,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "agents_noor_beauty_salon_chishtian",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "noor beauty salon (chishtian)"
+      "norm_label": "noor beauty salon (chishtian)",
+      "id": "agents_noor_beauty_salon_chishtian"
     },
     {
       "label": "Rules",
@@ -823,10 +823,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L20",
       "_origin": "ast",
-      "id": "agents_rules",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "rules"
+      "norm_label": "rules",
+      "id": "agents_rules"
     },
     {
       "label": "Workflow",
@@ -835,10 +835,10 @@
       "source_file": "AGENTS.md",
       "source_location": "L35",
       "_origin": "ast",
-      "id": "agents_workflow",
       "community": 1,
       "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "workflow"
+      "norm_label": "workflow",
+      "id": "agents_workflow"
     },
     {
       "label": "data.js",
@@ -846,10 +846,10 @@
       "source_file": "data.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "data",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "data.js"
+      "norm_label": "data.js",
+      "id": "data"
     },
     {
       "label": "CATEGORIES",
@@ -857,10 +857,10 @@
       "source_file": "data.js",
       "source_location": "L12",
       "_origin": "ast",
-      "id": "data_categories",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "categories"
+      "norm_label": "categories",
+      "id": "data_categories"
     },
     {
       "label": "PACKAGES",
@@ -868,10 +868,10 @@
       "source_file": "data.js",
       "source_location": "L370",
       "_origin": "ast",
-      "id": "data_packages",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "packages"
+      "norm_label": "packages",
+      "id": "data_packages"
     },
     {
       "label": "SALON_CONFIG",
@@ -879,10 +879,10 @@
       "source_file": "data.js",
       "source_location": "L6",
       "_origin": "ast",
-      "id": "data_salon_config",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "salon_config"
+      "norm_label": "salon_config",
+      "id": "data_salon_config"
     },
     {
       "label": "SERVICES",
@@ -890,10 +890,10 @@
       "source_file": "data.js",
       "source_location": "L27",
       "_origin": "ast",
-      "id": "data_services",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "services"
+      "norm_label": "services",
+      "id": "data_services"
     },
     {
       "label": "NOTE: All prices are estimated PKR ranges only (no fixed prices),",
@@ -901,10 +901,10 @@
       "source_file": "data.js",
       "source_location": "L24",
       "_origin": "ast",
-      "id": "data_rationale_24",
       "community": 10,
       "community_name": "data.js",
-      "norm_label": "note: all prices are estimated pkr ranges only (no fixed prices),"
+      "norm_label": "note: all prices are estimated pkr ranges only (no fixed prices),",
+      "id": "data_rationale_24"
     },
     {
       "label": "gallery-data.js",
@@ -912,10 +912,10 @@
       "source_file": "gallery-data.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "gallery_data",
       "community": 11,
       "community_name": "gallery-data.js",
-      "norm_label": "gallery-data.js"
+      "norm_label": "gallery-data.js",
+      "id": "gallery_data"
     },
     {
       "label": "GALLERY",
@@ -923,10 +923,10 @@
       "source_file": "gallery-data.js",
       "source_location": "L3",
       "_origin": "ast",
-      "id": "gallery_data_gallery",
       "community": 11,
       "community_name": "gallery-data.js",
-      "norm_label": "gallery"
+      "norm_label": "gallery",
+      "id": "gallery_data_gallery"
     },
     {
       "label": "order-tray.js",
@@ -934,10 +934,10 @@
       "source_file": "order-tray.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "order_tray",
       "community": 12,
       "community_name": "order-tray.js",
-      "norm_label": "order-tray.js"
+      "norm_label": "order-tray.js",
+      "id": "order_tray"
     },
     {
       "label": "dev-card.js",
@@ -945,10 +945,10 @@
       "source_file": "dev-card.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "dev_card",
       "community": 13,
       "community_name": "dev-card.js",
-      "norm_label": "dev-card.js"
+      "norm_label": "dev-card.js",
+      "id": "dev_card"
     },
     {
       "label": "subpages.js",
@@ -956,10 +956,10 @@
       "source_file": "fx/subpages.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "fx_subpages",
       "community": 14,
       "community_name": "subpages.js",
-      "norm_label": "subpages.js"
+      "norm_label": "subpages.js",
+      "id": "fx_subpages"
     },
     {
       "label": "order.js",
@@ -967,10 +967,10 @@
       "source_file": "order.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "order",
       "community": 15,
       "community_name": "order.js",
-      "norm_label": "order.js"
+      "norm_label": "order.js",
+      "id": "order"
     },
     {
       "label": "CLAUDE.md",
@@ -979,10 +979,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "claude",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "claude.md"
+      "norm_label": "claude.md",
+      "id": "claude"
     },
     {
       "label": "Files",
@@ -991,10 +991,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "claude_files",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "files"
+      "norm_label": "files",
+      "id": "claude_files"
     },
     {
       "label": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
@@ -1003,10 +1003,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "noor beauty salon (chishtian) \u2014 see agents.md for shared rules"
+      "norm_label": "noor beauty salon (chishtian) \u2014 see agents.md for shared rules",
+      "id": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules"
     },
     {
       "label": "Pages",
@@ -1015,10 +1015,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L22",
       "_origin": "ast",
-      "id": "claude_pages",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "pages"
+      "norm_label": "pages",
+      "id": "claude_pages"
     },
     {
       "label": "Rules",
@@ -1027,10 +1027,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "claude_rules",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "rules"
+      "norm_label": "rules",
+      "id": "claude_rules"
     },
     {
       "label": "Workflow",
@@ -1039,10 +1039,10 @@
       "source_file": "CLAUDE.md",
       "source_location": "L19",
       "_origin": "ast",
-      "id": "claude_workflow",
       "community": 3,
       "community_name": "Noor Beauty Salon (Chishtian) \u2014 see AGENTS.md for shared rules",
-      "norm_label": "workflow"
+      "norm_label": "workflow",
+      "id": "claude_workflow"
     },
     {
       "label": "vercel.json",
@@ -1142,10 +1142,10 @@
       "source_file": "subpage.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "subpage",
       "community": 8,
       "community_name": "subpage.js",
-      "norm_label": "subpage.js"
+      "norm_label": "subpage.js",
+      "id": "subpage"
     },
     {
       "label": "home.js",
@@ -1153,10 +1153,10 @@
       "source_file": "fx/home.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "fx_home",
       "community": 9,
       "community_name": "home.js",
-      "norm_label": "home.js"
+      "norm_label": "home.js",
+      "id": "fx_home"
     }
   ],
   "links": [
@@ -1165,7 +1165,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L321",
+      "source_location": "L322",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_buildwhatsappmessage",
@@ -1177,7 +1177,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L340",
+      "source_location": "L341",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_buildwhatsappmessage",
@@ -1213,7 +1213,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L393",
+      "source_location": "L394",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_opendrawer",
@@ -1249,7 +1249,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L378",
+      "source_location": "L379",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_toggleselection",
@@ -1261,7 +1261,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L383",
+      "source_location": "L384",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_toggleselection",
@@ -1273,7 +1273,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L384",
+      "source_location": "L385",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_toggleselection",
@@ -1285,7 +1285,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L385",
+      "source_location": "L386",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_toggleselection",
@@ -1297,7 +1297,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L386",
+      "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_toggleselection",
@@ -1309,7 +1309,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L580",
+      "source_location": "L581",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_togglethemewithbrushsweep",
@@ -1321,7 +1321,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L586",
+      "source_location": "L587",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_togglethemewithbrushsweep",
@@ -1345,7 +1345,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L279",
+      "source_location": "L280",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_updateselectionui",
@@ -1357,7 +1357,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L317",
+      "source_location": "L318",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_updateselectionui",
@@ -1369,7 +1369,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L365",
+      "source_location": "L366",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_updatewhatsapplink",
@@ -1384,9 +1384,9 @@
       "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home_place",
-      "target": "fx_home_activetab",
-      "confidence_score": 1.0
+      "target": "fx_home_activetab"
     },
     {
       "relation": "calls",
@@ -1396,9 +1396,9 @@
       "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home_place",
-      "target": "fx_home_measure",
-      "confidence_score": 1.0
+      "target": "fx_home_measure"
     },
     {
       "relation": "contains",
@@ -1407,9 +1407,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "agents",
-      "target": "agents_noor_beauty_salon_chishtian",
-      "confidence_score": 1.0
+      "target": "agents_noor_beauty_salon_chishtian"
     },
     {
       "relation": "contains",
@@ -1418,9 +1418,9 @@
       "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_rules",
-      "confidence_score": 1.0
+      "target": "agents_rules"
     },
     {
       "relation": "contains",
@@ -1429,9 +1429,9 @@
       "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_workflow",
-      "confidence_score": 1.0
+      "target": "agents_workflow"
     },
     {
       "relation": "contains",
@@ -1440,9 +1440,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_files",
-      "confidence_score": 1.0
+      "target": "agents_files"
     },
     {
       "relation": "contains",
@@ -1778,7 +1778,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L320",
+      "source_location": "L321",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1789,7 +1789,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L364",
+      "source_location": "L365",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1800,7 +1800,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L374",
+      "source_location": "L375",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1811,7 +1811,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L403",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1844,7 +1844,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L526",
+      "source_location": "L527",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1855,7 +1855,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L527",
+      "source_location": "L528",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1866,7 +1866,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L528",
+      "source_location": "L529",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1877,7 +1877,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L529",
+      "source_location": "L530",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1888,7 +1888,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L530",
+      "source_location": "L531",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1899,7 +1899,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L532",
+      "source_location": "L533",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1910,7 +1910,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L544",
+      "source_location": "L545",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1932,7 +1932,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L613",
+      "source_location": "L614",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1943,7 +1943,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L614",
+      "source_location": "L615",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1954,7 +1954,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L615",
+      "source_location": "L616",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1965,7 +1965,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L646",
+      "source_location": "L647",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -1976,7 +1976,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app.js",
-      "source_location": "L647",
+      "source_location": "L648",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app",
@@ -2056,9 +2056,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "claude",
-      "target": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
-      "confidence_score": 1.0
+      "target": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules"
     },
     {
       "relation": "contains",
@@ -2067,9 +2067,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
-      "target": "claude_rules",
-      "confidence_score": 1.0
+      "target": "claude_rules"
     },
     {
       "relation": "contains",
@@ -2078,9 +2078,9 @@
       "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
-      "target": "claude_workflow",
-      "confidence_score": 1.0
+      "target": "claude_workflow"
     },
     {
       "relation": "contains",
@@ -2089,9 +2089,9 @@
       "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
-      "target": "claude_pages",
-      "confidence_score": 1.0
+      "target": "claude_pages"
     },
     {
       "relation": "contains",
@@ -2100,9 +2100,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "claude_noor_beauty_salon_chishtian_see_agents_md_for_shared_rules",
-      "target": "claude_files",
-      "confidence_score": 1.0
+      "target": "claude_files"
     },
     {
       "relation": "contains",
@@ -2111,9 +2111,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "data",
-      "target": "data_categories",
-      "confidence_score": 1.0
+      "target": "data_categories"
     },
     {
       "relation": "contains",
@@ -2122,9 +2122,9 @@
       "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "data",
-      "target": "data_services",
-      "confidence_score": 1.0
+      "target": "data_services"
     },
     {
       "relation": "contains",
@@ -2133,9 +2133,9 @@
       "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "data",
-      "target": "data_packages",
-      "confidence_score": 1.0
+      "target": "data_packages"
     },
     {
       "relation": "contains",
@@ -2144,9 +2144,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "data",
-      "target": "data_salon_config",
-      "confidence_score": 1.0
+      "target": "data_salon_config"
     },
     {
       "relation": "contains",
@@ -2155,9 +2155,9 @@
       "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_note",
-      "confidence_score": 1.0
+      "target": "fx_home_note"
     },
     {
       "relation": "contains",
@@ -2166,9 +2166,9 @@
       "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_activetab",
-      "confidence_score": 1.0
+      "target": "fx_home_activetab"
     },
     {
       "relation": "contains",
@@ -2177,9 +2177,9 @@
       "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_measure",
-      "confidence_score": 1.0
+      "target": "fx_home_measure"
     },
     {
       "relation": "contains",
@@ -2188,9 +2188,9 @@
       "source_location": "L298",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_load",
-      "confidence_score": 1.0
+      "target": "fx_home_load"
     },
     {
       "relation": "contains",
@@ -2199,9 +2199,9 @@
       "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_paint",
-      "confidence_score": 1.0
+      "target": "fx_home_paint"
     },
     {
       "relation": "contains",
@@ -2210,9 +2210,9 @@
       "source_location": "L418",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "fx_home",
-      "target": "fx_home_place",
-      "confidence_score": 1.0
+      "target": "fx_home_place"
     },
     {
       "relation": "contains",
@@ -2221,9 +2221,9 @@
       "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "gallery_data",
-      "target": "gallery_data_galleryphoto",
-      "confidence_score": 1.0
+      "target": "gallery_data_galleryphoto"
     },
     {
       "relation": "contains",
@@ -2232,9 +2232,9 @@
       "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "gallery_data",
-      "target": "gallery_data_galleryidfromanchor",
-      "confidence_score": 1.0
+      "target": "gallery_data_galleryidfromanchor"
     },
     {
       "relation": "contains",
@@ -2243,9 +2243,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "gallery_data",
-      "target": "gallery_data_gallery",
-      "confidence_score": 1.0
+      "target": "gallery_data_gallery"
     },
     {
       "relation": "contains",
@@ -2254,9 +2254,9 @@
       "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "order_tray",
-      "target": "order_tray_refresh",
-      "confidence_score": 1.0
+      "target": "order_tray_refresh"
     },
     {
       "relation": "contains",
@@ -2320,15 +2320,15 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "data_rationale_24",
-      "target": "data",
-      "confidence_score": 1.0
+      "target": "data"
     },
     {
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "app.js",
-      "source_location": "L450",
+      "source_location": "L451",
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
@@ -2340,7 +2340,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "app.js",
-      "source_location": "L452",
+      "source_location": "L453",
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
@@ -2352,7 +2352,7 @@
       "relation": "indirect_call",
       "confidence": "INFERRED",
       "source_file": "app.js",
-      "source_location": "L607",
+      "source_location": "L608",
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
@@ -2362,5 +2362,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "9292165e0ffa7b87bfb1cc1d9499b4f8f6236661"
+  "built_at_commit": "f12882fce3082218a49c0deec7ab9a78c40952b7"
 }

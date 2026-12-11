@@ -173,3 +173,6 @@ body:not(.subpage) .to-top { bottom: 92px; }
 .att .o-code { font-weight: 700; padding: 3px 8px; border-radius: var(--radius-pill); background: var(--gold-tint); color: var(--gold-deep); }
 .att-foot { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; padding: 18px; }
 .att-foot a, .att-foot button { justify-content: center; text-align: center; }
+
+.section-rail { transition: opacity .3s; }
+.section-rail.rail-away { opacity: 0; pointer-events: none; }

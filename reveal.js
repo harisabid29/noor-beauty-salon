@@ -30,6 +30,8 @@
     setActive('top');
     const so = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
     secs.slice(1).forEach(([id]) => { const s = document.getElementById(id); if (s) so.observe(s); });
+    const gal = document.getElementById('gallery'); // full-bleed section: step aside while it is on screen
+    if (gal) new IntersectionObserver((es) => rail.classList.toggle('rail-away', es[0].isIntersecting), { threshold: 0.25 }).observe(gal);
     new IntersectionObserver((es) => { if (es[0].isIntersecting) setActive('top'); }, { rootMargin: '0px 0px -60% 0px' }).observe(document.querySelector('.hero-showcase') || document.body);
   }
 

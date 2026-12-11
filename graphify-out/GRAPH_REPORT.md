@@ -1,16 +1,16 @@
 # Graph Report - noor-beauty-salon  (2026-12-12)
 
 ## Corpus Check
-- 14 files · ~589,634 words
+- 14 files · ~589,826 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 101 nodes · 107 edges · 16 communities (14 shown, 2 thin omitted)
+- 104 nodes · 109 edges · 16 communities (14 shown, 2 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f12882fc`
+- Built from commit: `cf6bd6eb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,7 +29,7 @@
 ## God Nodes (most connected - your core abstractions)
 1. `formatRange()` - 6 edges
 2. `updateSelectionUI()` - 6 edges
-3. `toggleSelection()` - 6 edges
+3. `toggleSelection()` - 5 edges
 4. `Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules` - 5 edges
 5. `getSelectedItems()` - 4 edges
 6. `buildWhatsAppMessage()` - 4 edges
@@ -47,16 +47,16 @@
 ## Communities (16 total, 2 thin omitted)
 
 ### Community 0 - "app.js"
-Cohesion: 0.05
-Nodes (38): bookingDrawer, brushOverlay, categoryTabsEl, clearAllBtn, clientDateInput, clientNameInput, clientNotesInput, clientTimeSelect (+30 more)
+Cohesion: 0.04
+Nodes (40): bookingDrawer, brushOverlay, categoryTabsEl, clearAllBtn, clientDateInput, clientNameInput, clientNotesInput, clientTimeSelect (+32 more)
 
 ### Community 1 - "Noor Beauty Salon (Chishtian)"
 Cohesion: 0.40
 Nodes (4): Files, Noor Beauty Salon (Chishtian), Rules, Workflow
 
 ### Community 2 - "formatRange"
-Cohesion: 0.21
-Nodes (13): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), openDrawer(), renderPackages(), renderServices() (+5 more)
+Cohesion: 0.23
+Nodes (12): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), openDrawer(), renderPackages(), renderServices() (+4 more)
 
 ### Community 3 - "Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules"
 Cohesion: 0.33
@@ -79,16 +79,16 @@ Cohesion: 0.33
 Nodes (5): CATEGORIES, PACKAGES, NOTE: All prices are estimated PKR ranges only (no fixed prices),, SALON_CONFIG, SERVICES
 
 ## Knowledge Gaps
-- **54 isolated node(s):** `REVIEWS`, `state`, `headerEl`, `categoryTabsEl`, `searchInputEl` (+49 more)
+- **56 isolated node(s):** `REVIEWS`, `state`, `headerEl`, `categoryTabsEl`, `searchInputEl` (+51 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `toggleSelection()` connect `formatRange` to `app.js`?**
+- **Why does `formatRange()` connect `formatRange` to `app.js`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
 - **What connects `REVIEWS`, `state`, `headerEl` to the rest of the system?**
-  _54 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _56 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._

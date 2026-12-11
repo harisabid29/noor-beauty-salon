@@ -10,6 +10,8 @@ Static, no-build site. Live: https://noor-beauty-salon-chishtian.vercel.app/ (Ve
 - `gallery-data.js`: gallery catalog + stable photo ids (`mbr3` = Mehndi, Bridal, #3). Update counts when adding gallery images; never renumber published ones.
 - `order.html`, `order.js`, `order.css`: 4-step order wizard (services, reference photos from the gallery, details, review) that builds a formatted WhatsApp message plus an order link `/order?o=<base64url JSON>`. No backend: the link is the record. Opening a link shows a read-only order view. Page is `noindex`.
 - `order-tray.js` (sub-pages): "Add to order" button on every gallery card and in the lightbox, bottom sheet to attach a photo to a service (or start one), floating order tray. Shares the `noor_order_draft_v1` draft with `order.js`.
+- `tabbar.js` + `tabbar.css` (all 5 pages, not `/order`): mobile-only (<900px) bottom tab bar (Home, Looks, Order, WhatsApp, Call) with an edge handle to hide it; open/closed state in `noor_tabbar_v1`. Floating UI (selection dock, to-top, order tray) offsets itself via `--tb`.
+- `/order` UI state (current step + chosen categories) persists in `noor_order_ui_v1`; wide screens (>=1240px) show a running summary aside.
 - `app.js`: homepage `REVIEWS`, render, WhatsApp booking drawer, theme toggle, studio angles, mobile nav. Selection in localStorage `noor_salon_selected_ids_v1`.
 - `subpage.js` (theme, menu, lightbox, WhatsApp share per design), `reveal.js` (scroll reveals, all pages).
 - `fx/home.css`, `fx/home.js` (homepage hover/scroll effects, one block per section), `fx/subpages.css`, `fx/subpages.js` (sub-page effects). Hover effects are mouse-only; touch gets tap/scroll equivalents; all respect reduced motion.

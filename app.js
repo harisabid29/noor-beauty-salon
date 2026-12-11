@@ -751,3 +751,10 @@ if (mobileMenuBtn && mobileNavDrawer) {
   };
   show(0);
 })();
+
+// Service card hover: image extends down under the title+subtitle block (styles.css --ext = body top padding + text + 10px)
+document.addEventListener('mouseover', (e) => {
+  const c = e.target.closest && e.target.closest('#services .service-card');
+  const copy = c && c.querySelector('.service-card-copy');
+  if (copy) c.style.setProperty('--ext', copy.offsetHeight + 22 + 'px');
+});

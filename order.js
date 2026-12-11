@@ -96,7 +96,16 @@
     scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 90), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const fail = (msg) => { const e = $('.o-err'); e.textContent = msg; e.hidden = false; };
+  const side = h('aside', 'o-side'); side.setAttribute('aria-label', 'Your order so far'); document.body.append(side);
+  const renderSide = () => { // wide screens only (CSS): running summary next to the form
+    side.textContent = '';
+    if (!st.items.length) { side.hidden = true; return; }
+    side.hidden = false; const t = totals(st);
+    const ul = h('ul'); st.items.forEach((i) => { const li = h('li'); li.append(h('span', '', byCode[i.code].name), h('small', '', i.refs.length ? `${i.refs.length} photo${i.refs.length > 1 ? 's' : ''}` : 'no photos')); ul.append(li); });
+    side.append(h('h3', '', 'Your order'), ul, h('p', 'o-side-total', `Est. ${range(t.min, t.max)}`), h('small', '', 'Final price confirmed on WhatsApp'));
+  };
   const totalBar = () => {
+    renderSide();
     const t = totals(st);
     $('#o-total').textContent = step === 1 && catSel.size && !st.items.length ? `${catSel.size} categor${catSel.size > 1 ? 'ies' : 'y'} selected` : st.items.length ? `${st.items.length} selected · Est. ${range(t.min, t.max)}` : 'Nothing selected yet';
   };
