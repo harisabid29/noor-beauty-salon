@@ -1,7 +1,7 @@
 # Graph Report - noor-beauty-salon  (2026-12-12)
 
 ## Corpus Check
-- 14 files · ~589,625 words
+- 14 files · ~589,634 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9292165e`
+- Built from commit: `f12882fc`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,9 +31,9 @@
 2. `updateSelectionUI()` - 6 edges
 3. `toggleSelection()` - 6 edges
 4. `Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules` - 5 edges
-5. `Noor Beauty Salon (Chishtian)` - 4 edges
-6. `getSelectedItems()` - 4 edges
-7. `buildWhatsAppMessage()` - 4 edges
+5. `getSelectedItems()` - 4 edges
+6. `buildWhatsAppMessage()` - 4 edges
+7. `Noor Beauty Salon (Chishtian)` - 4 edges
 8. `renderServices()` - 3 edges
 9. `renderPackages()` - 3 edges
 10. `updateWhatsAppLink()` - 3 edges
@@ -79,7 +79,7 @@ Cohesion: 0.33
 Nodes (5): CATEGORIES, PACKAGES, NOTE: All prices are estimated PKR ranges only (no fixed prices),, SALON_CONFIG, SERVICES
 
 ## Knowledge Gaps
-- **54 isolated node(s):** `Files`, `Rules`, `Workflow`, `Files`, `Rules` (+49 more)
+- **54 isolated node(s):** `REVIEWS`, `state`, `headerEl`, `categoryTabsEl`, `searchInputEl` (+49 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -88,7 +88,7 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `toggleSelection()` connect `formatRange` to `app.js`?**
   _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **What connects `Files`, `Rules`, `Workflow` to the rest of the system?**
+- **What connects `REVIEWS`, `state`, `headerEl` to the rest of the system?**
   _54 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app.js` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._

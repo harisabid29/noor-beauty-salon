@@ -395,3 +395,7 @@
 
 /* Mobile carousel: off-screen cards must show as a peek, not wait for the vertical reveal */
 @media (max-width: 719px) { .gallery-card.rv { opacity: 1; transform: none; } }
+
+/* breathing room between the hours text and the open/closed pill */
+.fx-open { margin: 8px 0 0 14px; }
+@media (max-width: 480px) { .fx-open { margin-left: 0; } }
