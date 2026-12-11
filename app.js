@@ -28,40 +28,40 @@ const SERVICES = [
     category: 'bridal',
     categoryLabel: 'Bridal & Party',
     name: 'Signature Barat / Walima Bridal',
-    desc: 'Complete luxury bridal makeup, hair styling, dupatta & jewelry setting, lashes, and skin prep.',
+    desc: 'Makeup, hair, dupatta & jewelry setting',
+    image: 'assets/images/card-bridal-glam.webp',
     min: 22000,
     max: 45000,
-    meta: 'Seasonal & Custom',
   },
   {
     id: 'nikkah-mayoun-bride',
     category: 'bridal',
     categoryLabel: 'Bridal & Party',
     name: 'Nikkah / Mayoun / Engagement Look',
-    desc: 'Soft luminous glam with fresh-skin finish, delicate eye artistry, and romantic hair styling.',
+    desc: 'Soft luminous glam & romantic hair',
+    image: 'assets/images/card-party-makeup.webp',
     min: 12000,
     max: 24000,
-    meta: 'Soft Glam',
   },
   {
     id: 'party-glam-makeup',
     category: 'bridal',
     categoryLabel: 'Bridal & Party',
     name: 'Luxury Party Makeup & Hairstyling',
-    desc: 'Long-wear HD party makeup tailored to your outfit, paired with blow-dry, curls, or sleek updo.',
+    desc: 'HD party makeup with custom hairstyling',
+    image: 'assets/images/makeup-artistry.webp',
     min: 4500,
     max: 9500,
-    meta: 'Popular Choice',
   },
   {
     id: 'soft-day-makeup',
     category: 'bridal',
     categoryLabel: 'Bridal & Party',
     name: 'Soft Natural / Event Makeup',
-    desc: 'Breathable, radiant complexion with refined eye definition — ideal for daytime & family gatherings.',
+    desc: 'Fresh, breathable glow for daytime events',
+    image: 'assets/images/card-party-makeup.webp',
     min: 3000,
     max: 6000,
-    meta: 'Makeup Only',
   },
 
   // Skin & HydraFacial
@@ -70,40 +70,40 @@ const SERVICES = [
     category: 'skin',
     categoryLabel: 'Skin & HydraFacial',
     name: 'Signature 6-in-1 HydraFacial + LED',
-    desc: 'Deep pore aqua-peel cleansing, ultrasonic exfoliation, serum infusion & LED light therapy glow.',
+    desc: 'Aqua-peel cleanse, serum & LED glow',
+    image: 'assets/images/studio-angle-skincare.webp',
     min: 4500,
     max: 8500,
-    meta: 'In-Studio Machine',
   },
   {
     id: 'bridal-glow-facial',
     category: 'skin',
     categoryLabel: 'Skin & HydraFacial',
     name: 'Bridal Brightening & Gold Facial',
-    desc: 'Intensive radiance facial with relaxing massage, brightening mask, and deep hydration before events.',
+    desc: 'Radiance massage, brightening mask & hydration',
+    image: 'assets/images/hydrafacial-skincare.webp',
     min: 3500,
     max: 7000,
-    meta: 'Pre-Event Glow',
   },
   {
     id: 'skin-polish-cleansing',
     category: 'skin',
     categoryLabel: 'Skin & HydraFacial',
     name: 'Gentle Skin Polish & Deep Cleansing',
-    desc: 'Instant tone-evening skin polish with soothing aloe and hydrating cream finish for face & neck.',
+    desc: 'Tone-evening polish with soothing aloe finish',
+    image: 'assets/images/studio-angle-skincare.webp',
     min: 1500,
     max: 3000,
-    meta: 'Quick Refresh',
   },
   {
     id: 'derma-soothing-facial',
     category: 'skin',
     categoryLabel: 'Skin & HydraFacial',
     name: 'Herbal / Sensitive Skin Facial',
-    desc: 'Calming botanical treatment designed to hydrate, de-stress, and restore barrier radiance.',
+    desc: 'Calming botanical hydration for sensitive skin',
+    image: 'assets/images/hydrafacial-skincare.webp',
     min: 2500,
     max: 5000,
-    meta: 'Gentle Care',
   },
 
   // Hair Studio
@@ -112,40 +112,40 @@ const SERVICES = [
     category: 'hair',
     categoryLabel: 'Hair Studio',
     name: 'Keratin / Protein Smoothing Treatment',
-    desc: 'Frizz-free silky shine and deep strand repair. Estimate depends on hair length and volume.',
+    desc: 'Frizz-free silky shine & strand repair',
+    image: 'assets/images/card-hair-keratin.webp',
     min: 8000,
     max: 22000,
-    meta: 'By Hair Length',
   },
   {
     id: 'hair-color-highlights',
     category: 'hair',
     categoryLabel: 'Hair Studio',
     name: 'Hair Dye, Balayage & Highlights',
-    desc: 'Custom root touch-ups, rich dimensional color, or soft sun-kissed streaks with gloss finish.',
+    desc: 'Custom color, balayage & gloss finish',
+    image: 'assets/images/hair-artistry.webp',
     min: 4500,
     max: 18000,
-    meta: 'By Length & Shade',
   },
   {
     id: 'haircut-blowdry',
     category: 'hair',
     categoryLabel: 'Hair Studio',
     name: 'Precision Haircut & Signature Blow-Dry',
-    desc: 'Face-framing layers, trim, or complete restyle finished with a voluminous salon blow-dry.',
+    desc: 'Tailored cut with voluminous salon blow-dry',
+    image: 'assets/images/card-hair-keratin.webp',
     min: 1500,
     max: 3500,
-    meta: 'Wash Included',
   },
   {
     id: 'bridal-event-hairstyle',
     category: 'hair',
     categoryLabel: 'Hair Studio',
     name: 'Sculptural Updo / Hollywood Waves',
-    desc: 'Long-lasting bridal or party hairstyling including pinning for jhoomar, matha patti, or fresh flowers.',
+    desc: 'Long-hold event hair & ornament pinning',
+    image: 'assets/images/hair-artistry.webp',
     min: 1800,
     max: 4500,
-    meta: 'Event Styling',
   },
 
   // Mehndi & Nails
@@ -154,30 +154,30 @@ const SERVICES = [
     category: 'mehndi',
     categoryLabel: 'Mehndi & Nails',
     name: 'Intricate Bridal Mehndi (Hands & Feet)',
-    desc: 'Fine, deep-staining organic henna artistry in classic Pakistani or modern minimalist filigree.',
+    desc: 'Deep-stain organic henna for hands & feet',
+    image: 'assets/images/mehndi-nails.webp',
     min: 5000,
     max: 14000,
-    meta: 'Organic Henna',
   },
   {
     id: 'party-mehndi',
     category: 'mehndi',
     categoryLabel: 'Mehndi & Nails',
     name: 'Festive & Party Mehndi',
-    desc: 'Elegant Arabic, floral, or minimalist wrist-to-finger henna designs for Eid and celebrations.',
+    desc: 'Arabic & floral henna for celebrations',
+    image: 'assets/images/mehndi-nails.webp',
     min: 1000,
     max: 3000,
-    meta: 'Per Hand / Pair',
   },
   {
     id: 'luxury-mani-pedi',
     category: 'mehndi',
     categoryLabel: 'Mehndi & Nails',
     name: 'Spa Manicure & Pedicure',
-    desc: 'Warm aromatic soak, cuticle care, exfoliating scrub, relaxing massage, and glossy polish finish.',
+    desc: 'Soak, exfoliating scrub, massage & polish',
+    image: 'assets/images/mehndi-nails.webp',
     min: 2500,
     max: 5000,
-    meta: 'Hands & Feet',
   },
 
   // Grooming & Spa
@@ -186,74 +186,74 @@ const SERVICES = [
     category: 'grooming',
     categoryLabel: 'Grooming & Spa',
     name: 'Hygienic Full / Half Body Waxing',
-    desc: 'Gentle Rica or sugar wax in a private, sanitized room with soothing post-wax lotion.',
+    desc: 'Gentle Rica wax in private rooms',
+    image: 'assets/images/card-spa-grooming.webp',
     min: 2500,
     max: 6500,
-    meta: 'Rica / Gentle Wax',
   },
   {
     id: 'brows-threading',
     category: 'grooming',
     categoryLabel: 'Grooming & Spa',
     name: 'Precision Eyebrow Shaping & Face Threading',
-    desc: 'Clean, flattering brow sculpting and smooth facial threading with cooling gel.',
+    desc: 'Clean brow sculpting & smooth threading',
+    image: 'assets/images/card-spa-grooming.webp',
     min: 400,
     max: 1200,
-    meta: 'Walk-in / Slot',
   },
   {
     id: 'oil-head-massage',
     category: 'grooming',
     categoryLabel: 'Grooming & Spa',
     name: 'Nourishing Hair Spa & Oil Massage',
-    desc: 'Deep scalp therapy, steam mask, and nourishing wash to revive dry or stressed hair.',
+    desc: 'Warm scalp massage & steam mask',
+    image: 'assets/images/card-spa-grooming.webp',
     min: 1500,
     max: 3500,
-    meta: 'Relaxing Ritual',
   },
 ];
 
 const PACKAGES = [
   {
     id: 'pkg-pre-bridal',
-    tag: 'Pre-Wedding Ritual',
+    tag: 'Pre-Wedding',
     name: 'Pre-Bridal Glow Package',
+    image: 'assets/images/studio-angle-skincare.webp',
     min: 11000,
     max: 19000,
     featured: false,
     includes: [
-      '6-in-1 HydraFacial + LED Therapy',
-      'Full Body Polish & Gentle Waxing',
-      'Spa Manicure & Pedicure',
-      'Nourishing Hair Spa & Trim',
+      '6-in-1 HydraFacial + LED',
+      'Body Polish & Waxing',
+      'Spa Mani-Pedi & Hair Spa',
     ],
   },
   {
     id: 'pkg-royal-bride',
     tag: 'Most Requested',
     name: 'Royal Barat + Walima Duo',
+    image: 'assets/images/card-bridal-glam.webp',
     min: 40000,
     max: 78000,
     featured: true,
     includes: [
-      'Signature Barat Bridal Makeup & Hairstyling',
-      'Soft Luminous Walima Bridal Look',
-      'Dupatta, Jewelry & Lash Styling Both Days',
-      'Complimentary Pre-Event Skin Prep Consultation',
+      'Barat & Walima Makeup',
+      'Hair & Dupatta Setting',
+      'Pre-Event Skin Prep',
     ],
   },
   {
     id: 'pkg-party-glow',
-    tag: 'Celebration Ready',
+    tag: 'Celebration',
     name: 'Party Glam + Glow Combo',
+    image: 'assets/images/studio-angle-mirrors.webp',
     min: 7500,
     max: 14500,
     featured: false,
     includes: [
-      'HD Party Makeup & Hairstyling',
-      'Instant Brightening Skin Polish',
-      'Eyebrow Shaping & Nail Polish',
-      'Ideal for Sisters of the Bride & Guests',
+      'HD Party Makeup',
+      'Blow-Dry or Styling',
+      'Brightening Skin Polish',
     ],
   },
 ];
@@ -427,21 +427,27 @@ function renderServices() {
           role="button"
           aria-pressed="${isSelected}"
         >
-          <div class="service-card-top">
-            <div>
-              <span class="service-cat-label">${service.categoryLabel}</span>
+          <div class="service-card-media">
+            <img
+              src="${service.image}"
+              alt="${service.name}"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="service-card-body">
+            <div class="service-card-copy">
               <h3 class="service-name">${service.name}</h3>
               <p class="service-desc">${service.desc}</p>
             </div>
-            <span class="service-toggle-btn" aria-hidden="true">
-              ${isSelected ? '✓ Added' : '+ Add'}
-            </span>
-          </div>
-          <div class="service-card-bottom">
-            <div class="service-range">
-              <span>Est.</span>${formatRange(service.min, service.max)}
+            <div class="service-card-bottom">
+              <div class="service-range">
+                <span>Est.</span>${formatRange(service.min, service.max)}
+              </div>
+              <span class="service-toggle-btn" aria-hidden="true">
+                ${isSelected ? '✓ Added' : '+ Add'}
+              </span>
             </div>
-            <span class="service-meta">${service.meta}</span>
           </div>
         </article>
       `;
@@ -454,22 +460,32 @@ function renderPackages() {
     const isSelected = state.selectedIds.includes(pkg.id);
     return `
       <article class="package-card ${pkg.featured ? 'featured' : ''} ${isSelected ? 'selected' : ''}">
-        <div>
-          <span class="package-tag">${pkg.tag}</span>
-          <h3>${pkg.name}</h3>
-          <p class="package-range">Est. ${formatRange(pkg.min, pkg.max)}</p>
-          <ul class="package-includes">
-            ${pkg.includes.map((line) => `<li>${line}</li>`).join('')}
-          </ul>
+        <div class="package-card-media">
+          <img
+            src="${pkg.image}"
+            alt="${pkg.name}"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="package-badge">${pkg.tag}</span>
         </div>
-        <button
-          type="button"
-          class="btn-package-select"
-          data-package-id="${pkg.id}"
-          aria-pressed="${isSelected}"
-        >
-          ${isSelected ? '✓ Added to WhatsApp List' : '+ Select Package'}
-        </button>
+        <div class="package-card-body">
+          <div class="package-card-head">
+            <h3>${pkg.name}</h3>
+            <p class="package-range"><span>Est.</span>${formatRange(pkg.min, pkg.max)}</p>
+          </div>
+          <ul class="package-pills" aria-label="Package includes">
+            ${pkg.includes.map((pill) => `<li class="package-pill">${pill}</li>`).join('')}
+          </ul>
+          <button
+            type="button"
+            class="btn-package-select"
+            data-package-id="${pkg.id}"
+            aria-pressed="${isSelected}"
+          >
+            ${isSelected ? '✓ Selected' : '+ Select Package'}
+          </button>
+        </div>
       </article>
     `;
   }).join('');
