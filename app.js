@@ -251,6 +251,7 @@ function renderReviews() {
         <div>
           <div class="review-stars" aria-label="5 out of 5 stars">${review.stars}</div>
           <p class="review-text">${review.text}</p>
+          <button type="button" class="review-more" aria-expanded="false">Read more</button>
         </div>
         <div class="review-author">
           <strong>${review.author}</strong>
@@ -260,7 +261,18 @@ function renderReviews() {
     `
   ).join('');
   // Second copy (aria-hidden) makes the marquee loop seamless.
+  reviewsGridEl.onclick = (e) => {
+    const b = e.target.closest('.review-more'); if (!b) return;
+    const open = b.closest('.review-card').classList.toggle('open');
+    b.textContent = open ? 'Show less' : 'Read more'; b.setAttribute('aria-expanded', String(open));
+  };
   reviewsGridEl.innerHTML = `<div class="reviews-track">${cards}<div class="reviews-dup" aria-hidden="true">${cards}</div></div>`;
+  // show "Read more" only on cards whose text is actually clamped
+  const fit = () => reviewsGridEl.querySelectorAll('.review-card').forEach((card) => {
+    const t = card.querySelector('.review-text'), b = card.querySelector('.review-more');
+    b.hidden = card.classList.contains('open') ? false : t.scrollHeight <= t.clientHeight + 1;
+  });
+  requestAnimationFrame(fit); addEventListener('resize', fit);
 }
 
 function updateSelectionUI() {
@@ -376,10 +388,8 @@ function toggleSelection(id) {
   const exists = state.selectedIds.includes(id);
   if (exists) {
     state.selectedIds = state.selectedIds.filter((item) => item !== id);
-    showToast('Removed from your WhatsApp list');
   } else {
     state.selectedIds = [...state.selectedIds, id];
-    showToast('Added to your WhatsApp list');
   }
   saveSelectedIds();
   renderServices();
@@ -410,11 +420,29 @@ function showToast(message) {
   }, 2100);
 }
 
+// Mobile filter button: toggles the category chips under the sticky search bar
+const filterBtnEl = document.getElementById('filter-btn');
+const filterDotEl = filterBtnEl.querySelector('.filter-dot');
+function setFilterOpen(open) {
+  filterBtnEl.closest('.menu-controls').classList.toggle('filters-open', open);
+  filterBtnEl.setAttribute('aria-expanded', String(open));
+}
+filterBtnEl.addEventListener('click', () => setFilterOpen(filterBtnEl.getAttribute('aria-expanded') !== 'true'));
+
+// Show a compact title inside the sticky bar once it sticks
+{
+  const bar = document.querySelector('.menu-controls'), sentinel = document.querySelector('.menu-sentinel');
+  const upd = () => bar.classList.toggle('is-stuck', sentinel.getBoundingClientRect().top < 62);
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
+
 // Category tabs click
 categoryTabsEl.addEventListener('click', (event) => {
   const btn = event.target.closest('.cat-tab');
   if (!btn) return;
   state.activeCategory = btn.dataset.category;
+  setFilterOpen(false);
+  filterDotEl.hidden = state.activeCategory === 'all';
   renderCategoryTabs();
   renderServices();
 });
