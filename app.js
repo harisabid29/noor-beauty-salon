@@ -747,3 +747,86 @@ renderServices();
 renderPackages();
 renderReviews();
 updateSelectionUI();
+
+/* ==========================================================================
+   Light / Dark Theme Toggle with Makeup Brush & Subtle Glitter Sweep
+   ========================================================================== */
+const THEME_STORAGE_KEY = 'noor_salon_theme_v1';
+const themeToggleBtn = document.getElementById('theme-toggle-btn');
+const themeToggleLabel = document.getElementById('theme-toggle-label');
+const brushOverlay = document.getElementById('brush-sweep-overlay');
+const sweepSparkles = document.getElementById('sweep-sparkles');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+function syncThemeUI(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const nextLabel = theme === 'dark' ? 'Light' : 'Dark';
+  if (themeToggleLabel) themeToggleLabel.textContent = nextLabel;
+  if (themeToggleBtn) {
+    themeToggleBtn.setAttribute('aria-label', `Switch to ${nextLabel} Mode`);
+  }
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', theme === 'dark' ? '#12100E' : '#FDFBF7');
+  }
+}
+
+function spawnGlitterParticles() {
+  if (!sweepSparkles) return;
+  sweepSparkles.innerHTML = '';
+  const count = 24;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'glitter-dot';
+    const size = 3 + Math.random() * 6;
+    const left = 5 + (i / count) * 88 + (Math.random() * 6 - 3);
+    const top = 26 + Math.random() * 44;
+    const delay = (i / count) * 0.42;
+    dot.style.width = `${size}px`;
+    dot.style.height = `${size}px`;
+    dot.style.left = `${left}%`;
+    dot.style.top = `${top}%`;
+    dot.style.animationDelay = `${delay.toFixed(2)}s`;
+    sweepSparkles.appendChild(dot);
+  }
+}
+
+let isSweeping = false;
+function toggleThemeWithBrushSweep() {
+  if (isSweeping) return;
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const nextTheme = current === 'dark' ? 'light' : 'dark';
+
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced || !brushOverlay) {
+    syncThemeUI(nextTheme);
+    try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch {}
+    return;
+  }
+
+  isSweeping = true;
+  spawnGlitterParticles();
+  brushOverlay.classList.remove('active');
+  void brushOverlay.offsetWidth; // trigger reflow for clean restart
+  brushOverlay.classList.add('active');
+
+  // Switch theme right as the brush glides across the center
+  setTimeout(() => {
+    syncThemeUI(nextTheme);
+    try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch {}
+  }, 260);
+
+  setTimeout(() => {
+    brushOverlay.classList.remove('active');
+    if (sweepSparkles) sweepSparkles.innerHTML = '';
+    isSweeping = false;
+  }, 760);
+}
+
+if (themeToggleBtn) {
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  syncThemeUI(initialTheme);
+  themeToggleBtn.addEventListener('click', toggleThemeWithBrushSweep);
+}
+
