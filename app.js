@@ -504,7 +504,7 @@ function renderPackages() {
 }
 
 function renderReviews() {
-  reviewsGridEl.innerHTML = REVIEWS.map(
+  const cards = REVIEWS.map(
     (review) => `
       <article class="review-card">
         <div>
@@ -518,6 +518,8 @@ function renderReviews() {
       </article>
     `
   ).join('');
+  // Second copy (aria-hidden) makes the marquee loop seamless.
+  reviewsGridEl.innerHTML = `<div class="reviews-track">${cards}<div class="reviews-dup" aria-hidden="true">${cards}</div></div>`;
 }
 
 function updateSelectionUI() {
