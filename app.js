@@ -271,6 +271,7 @@ function updateSelectionUI() {
 
   // Header counter
   headerBagCount.textContent = String(count);
+  headerBagBtn.hidden = !count; // appears once something is saved
 
   // Floating dock
   if (count > 0) {

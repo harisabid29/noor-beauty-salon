@@ -2508,3 +2508,7 @@ body.drawer-open .selection-dock {
 }
 @keyframes dev-blink { 50% { opacity: 0; } }
 @keyframes dev-lift { 40% { translate: 0 -4px; } }
+
+.header-bag-btn[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .header-bag-btn:not([hidden]) { animation: bag-in .3s var(--ease, ease-out); } }
+@keyframes bag-in { from { opacity: 0; transform: scale(.9); } }

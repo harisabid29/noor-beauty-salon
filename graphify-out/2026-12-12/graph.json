@@ -10,10 +10,10 @@
       "source_location": "L655",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_closedrawer",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "closedrawer()"
+      "norm_label": "closedrawer()",
+      "id": "app_closedrawer"
     },
     {
       "label": "loadSelectedIds()",
@@ -22,10 +22,10 @@
       "source_location": "L306",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_loadselectedids",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "loadselectedids()"
+      "norm_label": "loadselectedids()",
+      "id": "app_loadselectedids"
     },
     {
       "label": "renderCategoryTabs()",
@@ -34,10 +34,10 @@
       "source_location": "L392",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_rendercategorytabs",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "rendercategorytabs()"
+      "norm_label": "rendercategorytabs()",
+      "id": "app_rendercategorytabs"
     },
     {
       "label": "renderReviews()",
@@ -46,10 +46,10 @@
       "source_location": "L506",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_renderreviews",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "renderreviews()"
+      "norm_label": "renderreviews()",
+      "id": "app_renderreviews"
     },
     {
       "label": "buildWhatsAppMessage()",
@@ -58,10 +58,10 @@
       "source_location": "L579",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_buildwhatsappmessage",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "buildwhatsappmessage()"
+      "norm_label": "buildwhatsappmessage()",
+      "id": "app_buildwhatsappmessage"
     },
     {
       "label": "formatPKR()",
@@ -70,10 +70,10 @@
       "source_location": "L346",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_formatpkr",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "formatpkr()"
+      "norm_label": "formatpkr()",
+      "id": "app_formatpkr"
     },
     {
       "label": "formatRange()",
@@ -82,10 +82,10 @@
       "source_location": "L350",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_formatrange",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "formatrange()"
+      "norm_label": "formatrange()",
+      "id": "app_formatrange"
     },
     {
       "label": "getAllSelectableItems()",
@@ -94,10 +94,10 @@
       "source_location": "L325",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_getallselectableitems",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "getallselectableitems()"
+      "norm_label": "getallselectableitems()",
+      "id": "app_getallselectableitems"
     },
     {
       "label": "getSelectedItems()",
@@ -106,10 +106,10 @@
       "source_location": "L339",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_getselecteditems",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "getselecteditems()"
+      "norm_label": "getselecteditems()",
+      "id": "app_getselecteditems"
     },
     {
       "label": "openDrawer()",
@@ -118,10 +118,10 @@
       "source_location": "L648",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_opendrawer",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "opendrawer()"
+      "norm_label": "opendrawer()",
+      "id": "app_opendrawer"
     },
     {
       "label": "renderPackages()",
@@ -130,10 +130,10 @@
       "source_location": "L470",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_renderpackages",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "renderpackages()"
+      "norm_label": "renderpackages()",
+      "id": "app_renderpackages"
     },
     {
       "label": "renderServices()",
@@ -142,10 +142,10 @@
       "source_location": "L408",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_renderservices",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "renderservices()"
+      "norm_label": "renderservices()",
+      "id": "app_renderservices"
     },
     {
       "label": "saveSelectedIds()",
@@ -154,10 +154,10 @@
       "source_location": "L317",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_saveselectedids",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "saveselectedids()"
+      "norm_label": "saveselectedids()",
+      "id": "app_saveselectedids"
     },
     {
       "label": "showToast()",
@@ -166,10 +166,10 @@
       "source_location": "L662",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_showtoast",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "showtoast()"
+      "norm_label": "showtoast()",
+      "id": "app_showtoast"
     },
     {
       "label": "toggleSelection()",
@@ -178,10 +178,10 @@
       "source_location": "L633",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_toggleselection",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "toggleselection()"
+      "norm_label": "toggleselection()",
+      "id": "app_toggleselection"
     },
     {
       "label": "updateSelectionUI()",
@@ -190,10 +190,10 @@
       "source_location": "L525",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_updateselectionui",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "updateselectionui()"
+      "norm_label": "updateselectionui()",
+      "id": "app_updateselectionui"
     },
     {
       "label": "updateWhatsAppLink()",
@@ -202,10 +202,10 @@
       "source_location": "L623",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_updatewhatsapplink",
       "community": 2,
       "community_name": "formatRange",
-      "norm_label": "updatewhatsapplink()"
+      "norm_label": "updatewhatsapplink()",
+      "id": "app_updatewhatsapplink"
     },
     {
       "label": "spawnGlitterParticles()",
@@ -214,10 +214,10 @@
       "source_location": "L803",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_spawnglitterparticles",
       "community": 6,
       "community_name": "toggleThemeWithBrushSweep",
-      "norm_label": "spawnglitterparticles()"
+      "norm_label": "spawnglitterparticles()",
+      "id": "app_spawnglitterparticles"
     },
     {
       "label": "syncThemeUI()",
@@ -226,10 +226,10 @@
       "source_location": "L791",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_syncthemeui",
       "community": 6,
       "community_name": "toggleThemeWithBrushSweep",
-      "norm_label": "syncthemeui()"
+      "norm_label": "syncthemeui()",
+      "id": "app_syncthemeui"
     },
     {
       "label": "toggleThemeWithBrushSweep()",
@@ -238,10 +238,10 @@
       "source_location": "L830",
       "_callable": true,
       "_origin": "ast",
-      "id": "app_togglethemewithbrushsweep",
       "community": 6,
       "community_name": "toggleThemeWithBrushSweep",
-      "norm_label": "togglethemewithbrushsweep()"
+      "norm_label": "togglethemewithbrushsweep()",
+      "id": "app_togglethemewithbrushsweep"
     },
     {
       "label": "app.js",
@@ -249,10 +249,10 @@
       "source_file": "app.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "app.js"
+      "norm_label": "app.js",
+      "id": "app"
     },
     {
       "label": "bookingDrawer",
@@ -260,10 +260,10 @@
       "source_file": "app.js",
       "source_location": "L372",
       "_origin": "ast",
-      "id": "app_bookingdrawer",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "bookingdrawer"
+      "norm_label": "bookingdrawer",
+      "id": "app_bookingdrawer"
     },
     {
       "label": "brushOverlay",
@@ -271,10 +271,10 @@
       "source_file": "app.js",
       "source_location": "L787",
       "_origin": "ast",
-      "id": "app_brushoverlay",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "brushoverlay"
+      "norm_label": "brushoverlay",
+      "id": "app_brushoverlay"
     },
     {
       "label": "CATEGORIES",
@@ -282,10 +282,10 @@
       "source_file": "app.js",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "app_categories",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "categories"
+      "norm_label": "categories",
+      "id": "app_categories"
     },
     {
       "label": "categoryTabsEl",
@@ -293,10 +293,10 @@
       "source_file": "app.js",
       "source_location": "L358",
       "_origin": "ast",
-      "id": "app_categorytabsel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "categorytabsel"
+      "norm_label": "categorytabsel",
+      "id": "app_categorytabsel"
     },
     {
       "label": "clearAllBtn",
@@ -304,10 +304,10 @@
       "source_file": "app.js",
       "source_location": "L384",
       "_origin": "ast",
-      "id": "app_clearallbtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "clearallbtn"
+      "norm_label": "clearallbtn",
+      "id": "app_clearallbtn"
     },
     {
       "label": "clientDateInput",
@@ -315,10 +315,10 @@
       "source_file": "app.js",
       "source_location": "L379",
       "_origin": "ast",
-      "id": "app_clientdateinput",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "clientdateinput"
+      "norm_label": "clientdateinput",
+      "id": "app_clientdateinput"
     },
     {
       "label": "clientNameInput",
@@ -326,10 +326,10 @@
       "source_file": "app.js",
       "source_location": "L378",
       "_origin": "ast",
-      "id": "app_clientnameinput",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "clientnameinput"
+      "norm_label": "clientnameinput",
+      "id": "app_clientnameinput"
     },
     {
       "label": "clientNotesInput",
@@ -337,10 +337,10 @@
       "source_file": "app.js",
       "source_location": "L381",
       "_origin": "ast",
-      "id": "app_clientnotesinput",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "clientnotesinput"
+      "norm_label": "clientnotesinput",
+      "id": "app_clientnotesinput"
     },
     {
       "label": "clientTimeSelect",
@@ -348,10 +348,10 @@
       "source_file": "app.js",
       "source_location": "L380",
       "_origin": "ast",
-      "id": "app_clienttimeselect",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "clienttimeselect"
+      "norm_label": "clienttimeselect",
+      "id": "app_clienttimeselect"
     },
     {
       "label": "closeDrawerBtn",
@@ -359,10 +359,10 @@
       "source_file": "app.js",
       "source_location": "L373",
       "_origin": "ast",
-      "id": "app_closedrawerbtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "closedrawerbtn"
+      "norm_label": "closedrawerbtn",
+      "id": "app_closedrawerbtn"
     },
     {
       "label": "copySummaryBtn",
@@ -370,10 +370,10 @@
       "source_file": "app.js",
       "source_location": "L385",
       "_origin": "ast",
-      "id": "app_copysummarybtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "copysummarybtn"
+      "norm_label": "copysummarybtn",
+      "id": "app_copysummarybtn"
     },
     {
       "label": "dockCountEl",
@@ -381,10 +381,10 @@
       "source_file": "app.js",
       "source_location": "L368",
       "_origin": "ast",
-      "id": "app_dockcountel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "dockcountel"
+      "norm_label": "dockcountel",
+      "id": "app_dockcountel"
     },
     {
       "label": "dockRangeEl",
@@ -392,10 +392,10 @@
       "source_file": "app.js",
       "source_location": "L369",
       "_origin": "ast",
-      "id": "app_dockrangeel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "dockrangeel"
+      "norm_label": "dockrangeel",
+      "id": "app_dockrangeel"
     },
     {
       "label": "drawerEstimateBox",
@@ -403,10 +403,10 @@
       "source_file": "app.js",
       "source_location": "L375",
       "_origin": "ast",
-      "id": "app_drawerestimatebox",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "drawerestimatebox"
+      "norm_label": "drawerestimatebox",
+      "id": "app_drawerestimatebox"
     },
     {
       "label": "drawerSelectedList",
@@ -414,10 +414,10 @@
       "source_file": "app.js",
       "source_location": "L374",
       "_origin": "ast",
-      "id": "app_drawerselectedlist",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "drawerselectedlist"
+      "norm_label": "drawerselectedlist",
+      "id": "app_drawerselectedlist"
     },
     {
       "label": "drawerTotalRange",
@@ -425,10 +425,10 @@
       "source_file": "app.js",
       "source_location": "L376",
       "_origin": "ast",
-      "id": "app_drawertotalrange",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "drawertotalrange"
+      "norm_label": "drawertotalrange",
+      "id": "app_drawertotalrange"
     },
     {
       "label": "headerBagBtn",
@@ -436,10 +436,10 @@
       "source_file": "app.js",
       "source_location": "L364",
       "_origin": "ast",
-      "id": "app_headerbagbtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "headerbagbtn"
+      "norm_label": "headerbagbtn",
+      "id": "app_headerbagbtn"
     },
     {
       "label": "headerBagCount",
@@ -447,10 +447,10 @@
       "source_file": "app.js",
       "source_location": "L365",
       "_origin": "ast",
-      "id": "app_headerbagcount",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "headerbagcount"
+      "norm_label": "headerbagcount",
+      "id": "app_headerbagcount"
     },
     {
       "label": "headerEl",
@@ -458,10 +458,10 @@
       "source_file": "app.js",
       "source_location": "L357",
       "_origin": "ast",
-      "id": "app_headerel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "headerel"
+      "norm_label": "headerel",
+      "id": "app_headerel"
     },
     {
       "label": "mobileMenuBtn",
@@ -469,10 +469,10 @@
       "source_file": "app.js",
       "source_location": "L905",
       "_origin": "ast",
-      "id": "app_mobilemenubtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "mobilemenubtn"
+      "norm_label": "mobilemenubtn",
+      "id": "app_mobilemenubtn"
     },
     {
       "label": "mobileNavDrawer",
@@ -480,10 +480,10 @@
       "source_file": "app.js",
       "source_location": "L906",
       "_origin": "ast",
-      "id": "app_mobilenavdrawer",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "mobilenavdrawer"
+      "norm_label": "mobilenavdrawer",
+      "id": "app_mobilenavdrawer"
     },
     {
       "label": "openDrawerBtn",
@@ -491,10 +491,10 @@
       "source_file": "app.js",
       "source_location": "L370",
       "_origin": "ast",
-      "id": "app_opendrawerbtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "opendrawerbtn"
+      "norm_label": "opendrawerbtn",
+      "id": "app_opendrawerbtn"
     },
     {
       "label": "PACKAGES",
@@ -502,10 +502,10 @@
       "source_file": "app.js",
       "source_location": "L216",
       "_origin": "ast",
-      "id": "app_packages",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "packages"
+      "norm_label": "packages",
+      "id": "app_packages"
     },
     {
       "label": "packagesGridEl",
@@ -513,10 +513,10 @@
       "source_file": "app.js",
       "source_location": "L361",
       "_origin": "ast",
-      "id": "app_packagesgridel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "packagesgridel"
+      "norm_label": "packagesgridel",
+      "id": "app_packagesgridel"
     },
     {
       "label": "REVIEWS",
@@ -524,10 +524,10 @@
       "source_file": "app.js",
       "source_location": "L262",
       "_origin": "ast",
-      "id": "app_reviews",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "reviews"
+      "norm_label": "reviews",
+      "id": "app_reviews"
     },
     {
       "label": "reviewsGridEl",
@@ -535,10 +535,10 @@
       "source_file": "app.js",
       "source_location": "L362",
       "_origin": "ast",
-      "id": "app_reviewsgridel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "reviewsgridel"
+      "norm_label": "reviewsgridel",
+      "id": "app_reviewsgridel"
     },
     {
       "label": "SALON_CONFIG",
@@ -546,10 +546,10 @@
       "source_file": "app.js",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "app_salon_config",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "salon_config"
+      "norm_label": "salon_config",
+      "id": "app_salon_config"
     },
     {
       "label": "sanctuaryAngleLabel",
@@ -557,10 +557,10 @@
       "source_file": "app.js",
       "source_location": "L873",
       "_origin": "ast",
-      "id": "app_sanctuaryanglelabel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "sanctuaryanglelabel"
+      "norm_label": "sanctuaryanglelabel",
+      "id": "app_sanctuaryanglelabel"
     },
     {
       "label": "sanctuaryMainImg",
@@ -568,10 +568,10 @@
       "source_file": "app.js",
       "source_location": "L872",
       "_origin": "ast",
-      "id": "app_sanctuarymainimg",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "sanctuarymainimg"
+      "norm_label": "sanctuarymainimg",
+      "id": "app_sanctuarymainimg"
     },
     {
       "label": "searchInputEl",
@@ -579,10 +579,10 @@
       "source_file": "app.js",
       "source_location": "L359",
       "_origin": "ast",
-      "id": "app_searchinputel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "searchinputel"
+      "norm_label": "searchinputel",
+      "id": "app_searchinputel"
     },
     {
       "label": "selectionDock",
@@ -590,10 +590,10 @@
       "source_file": "app.js",
       "source_location": "L367",
       "_origin": "ast",
-      "id": "app_selectiondock",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "selectiondock"
+      "norm_label": "selectiondock",
+      "id": "app_selectiondock"
     },
     {
       "label": "sendWhatsappBtn",
@@ -601,10 +601,10 @@
       "source_file": "app.js",
       "source_location": "L386",
       "_origin": "ast",
-      "id": "app_sendwhatsappbtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "sendwhatsappbtn"
+      "norm_label": "sendwhatsappbtn",
+      "id": "app_sendwhatsappbtn"
     },
     {
       "label": "SERVICES",
@@ -612,10 +612,10 @@
       "source_file": "app.js",
       "source_location": "L24",
       "_origin": "ast",
-      "id": "app_services",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "services"
+      "norm_label": "services",
+      "id": "app_services"
     },
     {
       "label": "servicesGridEl",
@@ -623,10 +623,10 @@
       "source_file": "app.js",
       "source_location": "L360",
       "_origin": "ast",
-      "id": "app_servicesgridel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "servicesgridel"
+      "norm_label": "servicesgridel",
+      "id": "app_servicesgridel"
     },
     {
       "label": "state",
@@ -634,10 +634,10 @@
       "source_file": "app.js",
       "source_location": "L300",
       "_origin": "ast",
-      "id": "app_state",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "state"
+      "norm_label": "state",
+      "id": "app_state"
     },
     {
       "label": "studioAngleBtns",
@@ -645,10 +645,10 @@
       "source_file": "app.js",
       "source_location": "L874",
       "_origin": "ast",
-      "id": "app_studioanglebtns",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "studioanglebtns"
+      "norm_label": "studioanglebtns",
+      "id": "app_studioanglebtns"
     },
     {
       "label": "sweepSparkles",
@@ -656,10 +656,10 @@
       "source_file": "app.js",
       "source_location": "L788",
       "_origin": "ast",
-      "id": "app_sweepsparkles",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "sweepsparkles"
+      "norm_label": "sweepsparkles",
+      "id": "app_sweepsparkles"
     },
     {
       "label": "themeColorMeta",
@@ -667,10 +667,10 @@
       "source_file": "app.js",
       "source_location": "L789",
       "_origin": "ast",
-      "id": "app_themecolormeta",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "themecolormeta"
+      "norm_label": "themecolormeta",
+      "id": "app_themecolormeta"
     },
     {
       "label": "themeToggleBtn",
@@ -678,10 +678,10 @@
       "source_file": "app.js",
       "source_location": "L785",
       "_origin": "ast",
-      "id": "app_themetogglebtn",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "themetogglebtn"
+      "norm_label": "themetogglebtn",
+      "id": "app_themetogglebtn"
     },
     {
       "label": "themeToggleLabel",
@@ -689,10 +689,10 @@
       "source_file": "app.js",
       "source_location": "L786",
       "_origin": "ast",
-      "id": "app_themetogglelabel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "themetogglelabel"
+      "norm_label": "themetogglelabel",
+      "id": "app_themetogglelabel"
     },
     {
       "label": "toastEl",
@@ -700,10 +700,10 @@
       "source_file": "app.js",
       "source_location": "L387",
       "_origin": "ast",
-      "id": "app_toastel",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "toastel"
+      "norm_label": "toastel",
+      "id": "app_toastel"
     },
     {
       "label": "waPreviewText",
@@ -711,10 +711,10 @@
       "source_file": "app.js",
       "source_location": "L382",
       "_origin": "ast",
-      "id": "app_wapreviewtext",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "wapreviewtext"
+      "norm_label": "wapreviewtext",
+      "id": "app_wapreviewtext"
     },
     {
       "label": "NOTE: All prices are estimated PKR ranges only (no fixed prices),",
@@ -722,10 +722,10 @@
       "source_file": "app.js",
       "source_location": "L21",
       "_origin": "ast",
-      "id": "app_rationale_21",
       "community": 0,
       "community_name": "app.js",
-      "norm_label": "note: all prices are estimated pkr ranges only (no fixed prices),"
+      "norm_label": "note: all prices are estimated pkr ranges only (no fixed prices),",
+      "id": "app_rationale_21"
     },
     {
       "label": "AGENTS.md",
@@ -764,23 +764,11 @@
       "norm_label": "noor beauty salon (chishtian)"
     },
     {
-      "label": "Pages (added)",
-      "file_type": "document",
-      "node_kind": "heading",
-      "source_file": "AGENTS.md",
-      "source_location": "L22",
-      "_origin": "ast",
-      "id": "agents_pages_added",
-      "community": 1,
-      "community_name": "Noor Beauty Salon (Chishtian)",
-      "norm_label": "pages (added)"
-    },
-    {
       "label": "Rules",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "AGENTS.md",
-      "source_location": "L11",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "agents_rules",
       "community": 1,
@@ -792,7 +780,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "AGENTS.md",
-      "source_location": "L19",
+      "source_location": "L30",
       "_origin": "ast",
       "id": "agents_workflow",
       "community": 1,
@@ -877,10 +865,10 @@
       "source_file": "vercel.json",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "vercel",
       "community": 4,
       "community_name": "vercel.json",
-      "norm_label": "vercel.json"
+      "norm_label": "vercel.json",
+      "id": "vercel"
     },
     {
       "label": "cleanUrls",
@@ -888,10 +876,10 @@
       "source_file": "vercel.json",
       "source_location": "L2",
       "_origin": "ast",
-      "id": "vercel_cleanurls",
       "community": 4,
       "community_name": "vercel.json",
-      "norm_label": "cleanurls"
+      "norm_label": "cleanurls",
+      "id": "vercel_cleanurls"
     },
     {
       "label": "headers",
@@ -899,10 +887,10 @@
       "source_file": "vercel.json",
       "source_location": "L3",
       "_origin": "ast",
-      "id": "vercel_headers",
       "community": 4,
       "community_name": "vercel.json",
-      "norm_label": "headers"
+      "norm_label": "headers",
+      "id": "vercel_headers"
     },
     {
       "label": "README.md",
@@ -911,10 +899,10 @@
       "source_file": "README.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "readme",
       "community": 5,
       "community_name": "Noor Beauty Salon Chishtian",
-      "norm_label": "readme.md"
+      "norm_label": "readme.md",
+      "id": "readme"
     },
     {
       "label": "Easy Customization",
@@ -923,10 +911,10 @@
       "source_file": "README.md",
       "source_location": "L12",
       "_origin": "ast",
-      "id": "readme_easy_customization",
       "community": 5,
       "community_name": "Noor Beauty Salon Chishtian",
-      "norm_label": "easy customization"
+      "norm_label": "easy customization",
+      "id": "readme_easy_customization"
     },
     {
       "label": "Features",
@@ -935,10 +923,10 @@
       "source_file": "README.md",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "readme_features",
       "community": 5,
       "community_name": "Noor Beauty Salon Chishtian",
-      "norm_label": "features"
+      "norm_label": "features",
+      "id": "readme_features"
     },
     {
       "label": "Noor Beauty Salon Chishtian",
@@ -947,10 +935,10 @@
       "source_file": "README.md",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "readme_noor_beauty_salon_chishtian",
       "community": 5,
       "community_name": "Noor Beauty Salon Chishtian",
-      "norm_label": "noor beauty salon chishtian"
+      "norm_label": "noor beauty salon chishtian",
+      "id": "readme_noor_beauty_salon_chishtian"
     },
     {
       "label": "reveal.js",
@@ -958,10 +946,10 @@
       "source_file": "reveal.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "reveal",
       "community": 7,
       "community_name": "reveal.js",
-      "norm_label": "reveal.js"
+      "norm_label": "reveal.js",
+      "id": "reveal"
     },
     {
       "label": "subpage.js",
@@ -969,10 +957,10 @@
       "source_file": "subpage.js",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "subpage",
       "community": 8,
       "community_name": "subpage.js",
-      "norm_label": "subpage.js"
+      "norm_label": "subpage.js",
+      "id": "subpage"
     }
   ],
   "links": [
@@ -984,9 +972,9 @@
       "source_location": "L580",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_buildwhatsappmessage",
-      "target": "app_getselecteditems",
-      "confidence_score": 1.0
+      "target": "app_getselecteditems"
     },
     {
       "relation": "calls",
@@ -996,9 +984,9 @@
       "source_location": "L599",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_buildwhatsappmessage",
-      "target": "app_formatrange",
-      "confidence_score": 1.0
+      "target": "app_formatrange"
     },
     {
       "relation": "calls",
@@ -1008,9 +996,9 @@
       "source_location": "L351",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_formatrange",
-      "target": "app_formatpkr",
-      "confidence_score": 1.0
+      "target": "app_formatpkr"
     },
     {
       "relation": "calls",
@@ -1020,9 +1008,9 @@
       "source_location": "L340",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_getselecteditems",
-      "target": "app_getallselectableitems",
-      "confidence_score": 1.0
+      "target": "app_getallselectableitems"
     },
     {
       "relation": "calls",
@@ -1032,9 +1020,9 @@
       "source_location": "L652",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_opendrawer",
-      "target": "app_updateselectionui",
-      "confidence_score": 1.0
+      "target": "app_updateselectionui"
     },
     {
       "relation": "calls",
@@ -1044,9 +1032,9 @@
       "source_location": "L487",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_renderpackages",
-      "target": "app_formatrange",
-      "confidence_score": 1.0
+      "target": "app_formatrange"
     },
     {
       "relation": "calls",
@@ -1056,9 +1044,9 @@
       "source_location": "L457",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_renderservices",
-      "target": "app_formatrange",
-      "confidence_score": 1.0
+      "target": "app_formatrange"
     },
     {
       "relation": "calls",
@@ -1068,9 +1056,9 @@
       "source_location": "L637",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_toggleselection",
-      "target": "app_showtoast",
-      "confidence_score": 1.0
+      "target": "app_showtoast"
     },
     {
       "relation": "calls",
@@ -1080,9 +1068,9 @@
       "source_location": "L642",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_toggleselection",
-      "target": "app_saveselectedids",
-      "confidence_score": 1.0
+      "target": "app_saveselectedids"
     },
     {
       "relation": "calls",
@@ -1092,9 +1080,9 @@
       "source_location": "L643",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_toggleselection",
-      "target": "app_renderservices",
-      "confidence_score": 1.0
+      "target": "app_renderservices"
     },
     {
       "relation": "calls",
@@ -1104,9 +1092,9 @@
       "source_location": "L644",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_toggleselection",
-      "target": "app_renderpackages",
-      "confidence_score": 1.0
+      "target": "app_renderpackages"
     },
     {
       "relation": "calls",
@@ -1116,9 +1104,9 @@
       "source_location": "L645",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_toggleselection",
-      "target": "app_updateselectionui",
-      "confidence_score": 1.0
+      "target": "app_updateselectionui"
     },
     {
       "relation": "calls",
@@ -1128,9 +1116,9 @@
       "source_location": "L839",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_togglethemewithbrushsweep",
-      "target": "app_syncthemeui",
-      "confidence_score": 1.0
+      "target": "app_syncthemeui"
     },
     {
       "relation": "calls",
@@ -1140,9 +1128,9 @@
       "source_location": "L845",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_togglethemewithbrushsweep",
-      "target": "app_spawnglitterparticles",
-      "confidence_score": 1.0
+      "target": "app_spawnglitterparticles"
     },
     {
       "relation": "calls",
@@ -1152,9 +1140,9 @@
       "source_location": "L526",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_updateselectionui",
-      "target": "app_getselecteditems",
-      "confidence_score": 1.0
+      "target": "app_getselecteditems"
     },
     {
       "relation": "calls",
@@ -1164,9 +1152,9 @@
       "source_location": "L538",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_updateselectionui",
-      "target": "app_formatrange",
-      "confidence_score": 1.0
+      "target": "app_formatrange"
     },
     {
       "relation": "calls",
@@ -1176,9 +1164,9 @@
       "source_location": "L576",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_updateselectionui",
-      "target": "app_updatewhatsapplink",
-      "confidence_score": 1.0
+      "target": "app_updatewhatsapplink"
     },
     {
       "relation": "calls",
@@ -1188,9 +1176,9 @@
       "source_location": "L624",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_updatewhatsapplink",
-      "target": "app_buildwhatsappmessage",
-      "confidence_score": 1.0
+      "target": "app_buildwhatsappmessage"
     },
     {
       "relation": "contains",
@@ -1207,7 +1195,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L11",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_noor_beauty_salon_chishtian",
@@ -1218,22 +1206,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L19",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
       "source": "agents_noor_beauty_salon_chishtian",
       "target": "agents_workflow",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "agents_noor_beauty_salon_chishtian",
-      "target": "agents_pages_added",
       "confidence_score": 1.0
     },
     {
@@ -1254,9 +1231,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_categories",
-      "confidence_score": 1.0
+      "target": "app_categories"
     },
     {
       "relation": "contains",
@@ -1265,9 +1242,9 @@
       "source_location": "L216",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_packages",
-      "confidence_score": 1.0
+      "target": "app_packages"
     },
     {
       "relation": "contains",
@@ -1276,9 +1253,9 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_services",
-      "confidence_score": 1.0
+      "target": "app_services"
     },
     {
       "relation": "contains",
@@ -1287,9 +1264,9 @@
       "source_location": "L262",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_reviews",
-      "confidence_score": 1.0
+      "target": "app_reviews"
     },
     {
       "relation": "contains",
@@ -1298,9 +1275,9 @@
       "source_location": "L300",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_state",
-      "confidence_score": 1.0
+      "target": "app_state"
     },
     {
       "relation": "contains",
@@ -1309,9 +1286,9 @@
       "source_location": "L306",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_loadselectedids",
-      "confidence_score": 1.0
+      "target": "app_loadselectedids"
     },
     {
       "relation": "contains",
@@ -1320,9 +1297,9 @@
       "source_location": "L317",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_saveselectedids",
-      "confidence_score": 1.0
+      "target": "app_saveselectedids"
     },
     {
       "relation": "contains",
@@ -1331,9 +1308,9 @@
       "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_getallselectableitems",
-      "confidence_score": 1.0
+      "target": "app_getallselectableitems"
     },
     {
       "relation": "contains",
@@ -1342,9 +1319,9 @@
       "source_location": "L339",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_getselecteditems",
-      "confidence_score": 1.0
+      "target": "app_getselecteditems"
     },
     {
       "relation": "contains",
@@ -1353,9 +1330,9 @@
       "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_formatpkr",
-      "confidence_score": 1.0
+      "target": "app_formatpkr"
     },
     {
       "relation": "contains",
@@ -1364,9 +1341,9 @@
       "source_location": "L350",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_formatrange",
-      "confidence_score": 1.0
+      "target": "app_formatrange"
     },
     {
       "relation": "contains",
@@ -1375,9 +1352,9 @@
       "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_headerel",
-      "confidence_score": 1.0
+      "target": "app_headerel"
     },
     {
       "relation": "contains",
@@ -1386,9 +1363,9 @@
       "source_location": "L358",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_categorytabsel",
-      "confidence_score": 1.0
+      "target": "app_categorytabsel"
     },
     {
       "relation": "contains",
@@ -1397,9 +1374,9 @@
       "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_searchinputel",
-      "confidence_score": 1.0
+      "target": "app_searchinputel"
     },
     {
       "relation": "contains",
@@ -1408,9 +1385,9 @@
       "source_location": "L360",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_servicesgridel",
-      "confidence_score": 1.0
+      "target": "app_servicesgridel"
     },
     {
       "relation": "contains",
@@ -1419,9 +1396,9 @@
       "source_location": "L361",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_packagesgridel",
-      "confidence_score": 1.0
+      "target": "app_packagesgridel"
     },
     {
       "relation": "contains",
@@ -1430,9 +1407,9 @@
       "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_reviewsgridel",
-      "confidence_score": 1.0
+      "target": "app_reviewsgridel"
     },
     {
       "relation": "contains",
@@ -1441,9 +1418,9 @@
       "source_location": "L364",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_headerbagbtn",
-      "confidence_score": 1.0
+      "target": "app_headerbagbtn"
     },
     {
       "relation": "contains",
@@ -1452,9 +1429,9 @@
       "source_location": "L365",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_headerbagcount",
-      "confidence_score": 1.0
+      "target": "app_headerbagcount"
     },
     {
       "relation": "contains",
@@ -1463,9 +1440,9 @@
       "source_location": "L367",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_selectiondock",
-      "confidence_score": 1.0
+      "target": "app_selectiondock"
     },
     {
       "relation": "contains",
@@ -1474,9 +1451,9 @@
       "source_location": "L368",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_dockcountel",
-      "confidence_score": 1.0
+      "target": "app_dockcountel"
     },
     {
       "relation": "contains",
@@ -1485,9 +1462,9 @@
       "source_location": "L369",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_dockrangeel",
-      "confidence_score": 1.0
+      "target": "app_dockrangeel"
     },
     {
       "relation": "contains",
@@ -1496,9 +1473,9 @@
       "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_opendrawerbtn",
-      "confidence_score": 1.0
+      "target": "app_opendrawerbtn"
     },
     {
       "relation": "contains",
@@ -1507,9 +1484,9 @@
       "source_location": "L372",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_bookingdrawer",
-      "confidence_score": 1.0
+      "target": "app_bookingdrawer"
     },
     {
       "relation": "contains",
@@ -1518,9 +1495,9 @@
       "source_location": "L373",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_closedrawerbtn",
-      "confidence_score": 1.0
+      "target": "app_closedrawerbtn"
     },
     {
       "relation": "contains",
@@ -1529,9 +1506,9 @@
       "source_location": "L374",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_drawerselectedlist",
-      "confidence_score": 1.0
+      "target": "app_drawerselectedlist"
     },
     {
       "relation": "contains",
@@ -1540,9 +1517,9 @@
       "source_location": "L375",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_drawerestimatebox",
-      "confidence_score": 1.0
+      "target": "app_drawerestimatebox"
     },
     {
       "relation": "contains",
@@ -1551,9 +1528,9 @@
       "source_location": "L376",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_drawertotalrange",
-      "confidence_score": 1.0
+      "target": "app_drawertotalrange"
     },
     {
       "relation": "contains",
@@ -1562,9 +1539,9 @@
       "source_location": "L378",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_clientnameinput",
-      "confidence_score": 1.0
+      "target": "app_clientnameinput"
     },
     {
       "relation": "contains",
@@ -1573,9 +1550,9 @@
       "source_location": "L379",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_clientdateinput",
-      "confidence_score": 1.0
+      "target": "app_clientdateinput"
     },
     {
       "relation": "contains",
@@ -1584,9 +1561,9 @@
       "source_location": "L380",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_clienttimeselect",
-      "confidence_score": 1.0
+      "target": "app_clienttimeselect"
     },
     {
       "relation": "contains",
@@ -1595,9 +1572,9 @@
       "source_location": "L381",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_clientnotesinput",
-      "confidence_score": 1.0
+      "target": "app_clientnotesinput"
     },
     {
       "relation": "contains",
@@ -1606,9 +1583,9 @@
       "source_location": "L382",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_wapreviewtext",
-      "confidence_score": 1.0
+      "target": "app_wapreviewtext"
     },
     {
       "relation": "contains",
@@ -1617,9 +1594,9 @@
       "source_location": "L384",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_clearallbtn",
-      "confidence_score": 1.0
+      "target": "app_clearallbtn"
     },
     {
       "relation": "contains",
@@ -1628,9 +1605,9 @@
       "source_location": "L385",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_copysummarybtn",
-      "confidence_score": 1.0
+      "target": "app_copysummarybtn"
     },
     {
       "relation": "contains",
@@ -1639,9 +1616,9 @@
       "source_location": "L386",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_sendwhatsappbtn",
-      "confidence_score": 1.0
+      "target": "app_sendwhatsappbtn"
     },
     {
       "relation": "contains",
@@ -1650,9 +1627,9 @@
       "source_location": "L387",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_toastel",
-      "confidence_score": 1.0
+      "target": "app_toastel"
     },
     {
       "relation": "contains",
@@ -1661,9 +1638,9 @@
       "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_rendercategorytabs",
-      "confidence_score": 1.0
+      "target": "app_rendercategorytabs"
     },
     {
       "relation": "contains",
@@ -1672,9 +1649,9 @@
       "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_renderservices",
-      "confidence_score": 1.0
+      "target": "app_renderservices"
     },
     {
       "relation": "contains",
@@ -1683,9 +1660,9 @@
       "source_location": "L470",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_renderpackages",
-      "confidence_score": 1.0
+      "target": "app_renderpackages"
     },
     {
       "relation": "contains",
@@ -1694,9 +1671,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_salon_config",
-      "confidence_score": 1.0
+      "target": "app_salon_config"
     },
     {
       "relation": "contains",
@@ -1705,9 +1682,9 @@
       "source_location": "L506",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_renderreviews",
-      "confidence_score": 1.0
+      "target": "app_renderreviews"
     },
     {
       "relation": "contains",
@@ -1716,9 +1693,9 @@
       "source_location": "L525",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_updateselectionui",
-      "confidence_score": 1.0
+      "target": "app_updateselectionui"
     },
     {
       "relation": "contains",
@@ -1727,9 +1704,9 @@
       "source_location": "L579",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_buildwhatsappmessage",
-      "confidence_score": 1.0
+      "target": "app_buildwhatsappmessage"
     },
     {
       "relation": "contains",
@@ -1738,9 +1715,9 @@
       "source_location": "L623",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_updatewhatsapplink",
-      "confidence_score": 1.0
+      "target": "app_updatewhatsapplink"
     },
     {
       "relation": "contains",
@@ -1749,9 +1726,9 @@
       "source_location": "L633",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_toggleselection",
-      "confidence_score": 1.0
+      "target": "app_toggleselection"
     },
     {
       "relation": "contains",
@@ -1760,9 +1737,9 @@
       "source_location": "L662",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_showtoast",
-      "confidence_score": 1.0
+      "target": "app_showtoast"
     },
     {
       "relation": "contains",
@@ -1771,9 +1748,9 @@
       "source_location": "L785",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_themetogglebtn",
-      "confidence_score": 1.0
+      "target": "app_themetogglebtn"
     },
     {
       "relation": "contains",
@@ -1782,9 +1759,9 @@
       "source_location": "L786",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_themetogglelabel",
-      "confidence_score": 1.0
+      "target": "app_themetogglelabel"
     },
     {
       "relation": "contains",
@@ -1793,9 +1770,9 @@
       "source_location": "L787",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_brushoverlay",
-      "confidence_score": 1.0
+      "target": "app_brushoverlay"
     },
     {
       "relation": "contains",
@@ -1804,9 +1781,9 @@
       "source_location": "L788",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_sweepsparkles",
-      "confidence_score": 1.0
+      "target": "app_sweepsparkles"
     },
     {
       "relation": "contains",
@@ -1815,9 +1792,9 @@
       "source_location": "L789",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_themecolormeta",
-      "confidence_score": 1.0
+      "target": "app_themecolormeta"
     },
     {
       "relation": "contains",
@@ -1826,9 +1803,9 @@
       "source_location": "L791",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_syncthemeui",
-      "confidence_score": 1.0
+      "target": "app_syncthemeui"
     },
     {
       "relation": "contains",
@@ -1837,9 +1814,9 @@
       "source_location": "L803",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_spawnglitterparticles",
-      "confidence_score": 1.0
+      "target": "app_spawnglitterparticles"
     },
     {
       "relation": "contains",
@@ -1848,9 +1825,9 @@
       "source_location": "L872",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_sanctuarymainimg",
-      "confidence_score": 1.0
+      "target": "app_sanctuarymainimg"
     },
     {
       "relation": "contains",
@@ -1859,9 +1836,9 @@
       "source_location": "L873",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_sanctuaryanglelabel",
-      "confidence_score": 1.0
+      "target": "app_sanctuaryanglelabel"
     },
     {
       "relation": "contains",
@@ -1870,9 +1847,9 @@
       "source_location": "L874",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_studioanglebtns",
-      "confidence_score": 1.0
+      "target": "app_studioanglebtns"
     },
     {
       "relation": "contains",
@@ -1881,9 +1858,9 @@
       "source_location": "L905",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_mobilemenubtn",
-      "confidence_score": 1.0
+      "target": "app_mobilemenubtn"
     },
     {
       "relation": "contains",
@@ -1892,9 +1869,9 @@
       "source_location": "L906",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app",
-      "target": "app_mobilenavdrawer",
-      "confidence_score": 1.0
+      "target": "app_mobilenavdrawer"
     },
     {
       "relation": "contains",
@@ -1958,9 +1935,9 @@
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_noor_beauty_salon_chishtian",
-      "confidence_score": 1.0
+      "target": "readme_noor_beauty_salon_chishtian"
     },
     {
       "relation": "contains",
@@ -1969,9 +1946,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "readme_noor_beauty_salon_chishtian",
-      "target": "readme_easy_customization",
-      "confidence_score": 1.0
+      "target": "readme_easy_customization"
     },
     {
       "relation": "contains",
@@ -1980,9 +1957,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "readme_noor_beauty_salon_chishtian",
-      "target": "readme_features",
-      "confidence_score": 1.0
+      "target": "readme_features"
     },
     {
       "relation": "contains",
@@ -1991,9 +1968,9 @@
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "vercel",
-      "target": "vercel_cleanurls",
-      "confidence_score": 1.0
+      "target": "vercel_cleanurls"
     },
     {
       "relation": "contains",
@@ -2002,9 +1979,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "vercel",
-      "target": "vercel_headers",
-      "confidence_score": 1.0
+      "target": "vercel_headers"
     },
     {
       "relation": "rationale_for",
@@ -2013,9 +1990,9 @@
       "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_rationale_21",
-      "target": "app",
-      "confidence_score": 1.0
+      "target": "app"
     },
     {
       "relation": "indirect_call",
@@ -2025,9 +2002,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
+      "confidence_score": 0.5,
       "source": "app",
-      "target": "app_opendrawer",
-      "confidence_score": 0.5
+      "target": "app_opendrawer"
     },
     {
       "relation": "indirect_call",
@@ -2037,9 +2014,9 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
+      "confidence_score": 0.5,
       "source": "app",
-      "target": "app_closedrawer",
-      "confidence_score": 0.5
+      "target": "app_closedrawer"
     },
     {
       "relation": "indirect_call",
@@ -2049,11 +2026,11 @@
       "weight": 1.0,
       "_origin": "ast",
       "context": "argument",
+      "confidence_score": 0.5,
       "source": "app",
-      "target": "app_togglethemewithbrushsweep",
-      "confidence_score": 0.5
+      "target": "app_togglethemewithbrushsweep"
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "33eaf4444ff43756083973f664e9a7888541f1cf"
+  "built_at_commit": "cc1003012d99009dd117337155533cb8e39ead0d"
 }
