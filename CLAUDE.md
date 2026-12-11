@@ -20,4 +20,4 @@ Static, no-build landing site. Live: https://noor-beauty-salon-chishtian.vercel.
 Caveman terse replies, ponytail laziest working change, graphify (`graphify-out/`) before cross-file questions.
 
 ## Pages
-See AGENTS.md "Pages (added)": about, mehndi-designs, makeup-looks, hair-work (static, share subpages.css/subpage.js/reveal.js). Gallery images in assets/gallery/* are unlicensed demo; owner getting permission. Hours 8AM-10PM, 4.9★/123 Google reviews.
+Sub-pages, gallery rules and imagery policy: see AGENTS.md.
