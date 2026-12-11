@@ -512,19 +512,21 @@ h1, h2, h3 {
    Interactive Services Menu
    ========================================================================== */
 .services-section {
-  padding: 72px 0 64px;
+  padding: 76px 0 72px;
+  background: #F4EFE6;
+  border-bottom: 1px solid var(--gold-soft);
 }
 
 .menu-controls {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 26px;
+  gap: 18px;
+  margin-bottom: 32px;
 }
 
 .category-tabs {
   display: flex;
-  gap: 8px;
+  gap: 9px;
   overflow-x: auto;
   padding-bottom: 4px;
   scrollbar-width: none;
@@ -536,9 +538,9 @@ h1, h2, h3 {
 
 .cat-tab {
   flex: 0 0 auto;
-  padding: 9px 17px;
+  padding: 10px 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid rgba(182, 141, 64, 0.28);
   background: var(--bg-pure);
   font-size: 13px;
   font-weight: 500;
@@ -576,7 +578,7 @@ h1, h2, h3 {
   width: 100%;
   padding: 11px 16px 11px 40px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid rgba(182, 141, 64, 0.28);
   background: var(--bg-pure);
   font-size: 13.5px;
   outline: none;
@@ -591,7 +593,7 @@ h1, h2, h3 {
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 20px;
 }
 
 .service-card {
@@ -599,34 +601,34 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 14px;
-  padding: 20px;
-  border-radius: var(--radius-md);
+  gap: 18px;
+  padding: 26px 24px;
+  border-radius: 18px;
   background: var(--bg-pure);
-  border: 1px solid var(--gold-soft);
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(182, 141, 64, 0.22);
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.04), 0 10px 26px rgba(28, 25, 23, 0.05);
   cursor: pointer;
-  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), background 0.22s var(--ease), box-shadow 0.22s var(--ease);
+  transition: border-color 0.24s var(--ease), transform 0.24s var(--ease), background 0.24s var(--ease), box-shadow 0.24s var(--ease);
   user-select: none;
 }
 
 .service-card:hover {
   border-color: var(--gold-main);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(28, 25, 23, 0.05), 0 16px 34px rgba(182, 141, 64, 0.14);
 }
 
 .service-card.selected {
-  background: var(--bg-champagne-soft);
-  border-color: var(--gold-main);
-  box-shadow: 0 8px 24px rgba(182, 141, 64, 0.14);
+  background: #FFFDF8;
+  border: 1.5px solid var(--gold-main);
+  box-shadow: 0 0 0 3px rgba(182, 141, 64, 0.14), 0 12px 28px rgba(182, 141, 64, 0.14);
 }
 
 .service-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
 }
 
 .service-cat-label {
@@ -635,23 +637,23 @@ h1, h2, h3 {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-main);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   display: block;
 }
 
 .service-name {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.52rem;
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.18;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .service-desc {
-  font-size: 13.5px;
+  font-size: 13.75px;
   color: var(--ink-secondary);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .service-toggle-btn {
@@ -659,9 +661,9 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 7px 13px;
+  padding: 8px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--gold-soft);
+  border: 1px solid rgba(182, 141, 64, 0.32);
   background: var(--bg-canvas);
   font-size: 12px;
   font-weight: 600;
@@ -679,9 +681,9 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(233, 222, 201, 0.65);
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(233, 222, 201, 0.78);
 }
 
 .service-range {
@@ -1584,7 +1586,11 @@ body.drawer-open .selection-dock {
 
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    gap: 24px;
+  }
+
+  .service-card {
+    padding: 28px 26px;
   }
 
   .packages-grid {
@@ -1645,6 +1651,7 @@ body.drawer-open .selection-dock {
 
   .services-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
   }
 
   .sanctuary-split {
