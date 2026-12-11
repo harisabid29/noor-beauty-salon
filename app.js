@@ -766,27 +766,33 @@ function syncThemeUI(theme) {
     themeToggleBtn.setAttribute('aria-label', `Switch to ${nextLabel} Mode`);
   }
   if (themeColorMeta) {
-    themeColorMeta.setAttribute('content', theme === 'dark' ? '#12100E' : '#FDFBF7');
+    themeColorMeta.setAttribute('content', theme === 'dark' ? '#140F12' : '#FDFBF7');
   }
 }
 
 function spawnGlitterParticles() {
   if (!sweepSparkles) return;
   sweepSparkles.innerHTML = '';
-  const count = 24;
+  const count = 26;
   for (let i = 0; i < count; i++) {
-    const dot = document.createElement('span');
-    dot.className = 'glitter-dot';
-    const size = 3 + Math.random() * 6;
-    const left = 5 + (i / count) * 88 + (Math.random() * 6 - 3);
-    const top = 26 + Math.random() * 44;
-    const delay = (i / count) * 0.42;
-    dot.style.width = `${size}px`;
-    dot.style.height = `${size}px`;
-    dot.style.left = `${left}%`;
-    dot.style.top = `${top}%`;
-    dot.style.animationDelay = `${delay.toFixed(2)}s`;
-    sweepSparkles.appendChild(dot);
+    const isStar = i % 3 === 0;
+    const el = document.createElement('span');
+    el.className = isStar ? 'glitter-star' : 'glitter-dot';
+    const left = 4 + (i / count) * 90 + (Math.random() * 5 - 2.5);
+    const top = 24 + Math.random() * 48;
+    const delay = (i / count) * 0.46;
+    if (isStar) {
+      el.textContent = '✦';
+      el.style.fontSize = `${10 + Math.random() * 8}px`;
+    } else {
+      const size = 3 + Math.random() * 6;
+      el.style.width = `${size}px`;
+      el.style.height = `${size}px`;
+    }
+    el.style.left = `${left}%`;
+    el.style.top = `${top}%`;
+    el.style.animationDelay = `${delay.toFixed(2)}s`;
+    sweepSparkles.appendChild(el);
   }
 }
 
