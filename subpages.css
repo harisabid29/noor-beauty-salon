@@ -73,3 +73,37 @@
 .idea-body { position: absolute; inset: auto 0 0 0; display: grid; gap: 2px; padding: 40px 18px 16px; color: #fff; background: linear-gradient(to top, rgba(20,16,12,.82), transparent); font-size: 13px; }
 .idea-body strong { font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em; }
 @media (min-width: 760px) { .ideas-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } .idea-card { aspect-ratio: 4 / 5; } }
+
+/* ---- Motion + wayfinding (reveal.js) ---- */
+.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 400; background: linear-gradient(90deg, var(--gold-main), var(--gold-bright)); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.to-top { position: fixed; right: 16px; bottom: 20px; z-index: 96; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--card-bg); color: var(--gold-deep); border: 1px solid var(--gold-card-border); box-shadow: var(--card-shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--gold-main); color: #fff; }
+body:not(.subpage) .to-top { bottom: 92px; }
+.section-rail { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 60; display: none; flex-direction: column; gap: 4px; }
+@media (min-width: 1200px) { .section-rail { display: flex; } }
+.rail-dot { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+.rail-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold-soft); border: 1px solid var(--gold-main); transition: transform .3s, background-color .3s; }
+.rail-dot.on::before { background: var(--gold-main); transform: scale(1.6); }
+.rail-dot span { position: absolute; right: 30px; white-space: nowrap; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: var(--radius-pill); background: var(--ink-primary); color: var(--card-bg); opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity .2s, transform .2s; }
+.rail-dot:hover span, .rail-dot:focus-visible span { opacity: 1; transform: none; }
+.rail-dot:focus-visible { outline: 2px solid var(--gold-main); border-radius: 50%; }
+.quick-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+.quick-find-label { width: 100%; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.quick-find a { padding: 8px 14px; border-radius: var(--radius-pill); border: 1px solid var(--gold-card-border); font-size: 13px; font-weight: 500; color: var(--ink-secondary); background: var(--card-bg); transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.quick-find a:hover { border-color: var(--gold-main); color: var(--ink-primary); transform: translateY(-2px); }
+.explore-more { padding: 56px 0 24px; }
+.explore-more h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin-bottom: 20px; }
+.explore-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.explore-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; background: var(--bg-champagne); box-shadow: var(--card-shadow); }
+.explore-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.explore-card:hover img { transform: scale(1.06); }
+.explore-body { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; display: flex; flex-direction: column; gap: 2px; color: #fff; background: linear-gradient(to top, rgba(20,14,6,.78), transparent); }
+.explore-body strong { font-family: var(--font-display, inherit); font-size: 1.05rem; }
+.explore-body span { font-size: 12.5px; opacity: .88; }
+.wd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
+.wd > span { display: inline-block; transform: translateY(112%); transition: transform .9s var(--ease) calc(var(--i) * 55ms); }
+.wds-in .wd > span { transform: none; }
+.unveil { clip-path: inset(10% 6% 10% 6% round 18px); transform: scale(1.16); transition: clip-path 1.1s cubic-bezier(.22,1,.36,1), transform 1.6s cubic-bezier(.22,1,.36,1); }
+.unveil.unveil-in { clip-path: inset(0 round 0); transform: none; }
+@media (prefers-reduced-motion: reduce) { .scroll-progress, .to-top { transition: none; } }
