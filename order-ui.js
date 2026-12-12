@@ -284,6 +284,10 @@
 
         <div class="drawer-body">
           <div class="drawer-selected-list" id="drawer-selected-list"></div>
+          <a href="/#services" class="drawer-add-more" id="drawer-add-more">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span id="drawer-add-more-txt">Add more services</span>
+          </a>
 
           <div class="drawer-estimate-box" id="drawer-estimate-box">
             <div class="estimate-row">
@@ -461,6 +465,18 @@
     if (e.key === 'Escape' && !bookingDrawer.hidden) closeModal();
   });
 
+  const drawerAddMore = document.getElementById('drawer-add-more');
+  const drawerAddMoreTxt = document.getElementById('drawer-add-more-txt');
+
+  drawerAddMore?.addEventListener('click', (e) => {
+    const servicesSec = document.getElementById('services');
+    if (servicesSec) {
+      e.preventDefault();
+      closeModal();
+      servicesSec.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
   drawerList.addEventListener('click', (e) => {
     const btn = e.target.closest('.chip-remove-btn');
     if (!btn) return;
@@ -543,6 +559,7 @@
 
     // 4. Modal list & estimates
     if (clearAllBtn) clearAllBtn.hidden = count === 0;
+    if (drawerAddMoreTxt) drawerAddMoreTxt.textContent = count === 0 ? 'Browse services' : 'Add more services';
     if (count === 0) {
       drawerList.innerHTML = '<div class="drawer-empty">You haven\'t selected any services yet. Tap any service on Home, browse look ideas, or send a general WhatsApp inquiry below.</div>';
       drawerEstBox.hidden = true;

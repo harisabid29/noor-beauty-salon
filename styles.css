@@ -2045,6 +2045,29 @@ body:has(.drawer-backdrop:not([hidden])) .tb-edge {
   gap: 8px;
 }
 
+.drawer-add-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--gold-card-border);
+  background: transparent;
+  color: var(--gold-deep);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.drawer-add-more:hover {
+  border-style: solid;
+  border-color: var(--gold-main);
+  background: var(--gold-tint);
+}
+
 .selected-chip {
   display: flex;
   align-items: center;

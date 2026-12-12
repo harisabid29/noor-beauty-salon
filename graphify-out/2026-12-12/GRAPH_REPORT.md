@@ -1,16 +1,17 @@
-# Graph Report - noor-beauty-salon  (2026-12-12)
+# Graph Report - noor-beauty-salon  (2026-12-11)
 
 ## Corpus Check
-- 14 files · ~589,826 words
+- 23 files · ~49,915 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
 
 ## Summary
-- 104 nodes · 109 edges · 16 communities (14 shown, 2 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.5)
+- 89 nodes · 90 edges · 19 communities (9 shown, 10 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cf6bd6eb`
+- Built from commit: `24b08df9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,18 +26,20 @@
 - home.js
 - data.js
 - gallery-data.js
+- scrolltop.js
+- order-ui.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `formatRange()` - 6 edges
-2. `updateSelectionUI()` - 6 edges
-3. `toggleSelection()` - 5 edges
-4. `Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules` - 5 edges
-5. `getSelectedItems()` - 4 edges
-6. `buildWhatsAppMessage()` - 4 edges
-7. `Noor Beauty Salon (Chishtian)` - 4 edges
-8. `renderServices()` - 3 edges
-9. `renderPackages()` - 3 edges
-10. `updateWhatsAppLink()` - 3 edges
+1. `formatRange()` - 4 edges
+2. `renderServices()` - 4 edges
+3. `renderPackages()` - 4 edges
+4. `syncFromStorage()` - 4 edges
+5. `Noor Beauty Salon (Chishtian)` - 4 edges
+6. `launch()` - 4 edges
+7. `toggleSelection()` - 3 edges
+8. `toggleThemeWithBrushSweep()` - 3 edges
+9. `hop()` - 3 edges
+10. `show()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -44,23 +47,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 2 thin omitted)
+## Communities (19 total, 10 thin omitted)
 
 ### Community 0 - "app.js"
-Cohesion: 0.04
-Nodes (40): bookingDrawer, brushOverlay, categoryTabsEl, clearAllBtn, clientDateInput, clientNameInput, clientNotesInput, clientTimeSelect (+32 more)
+Cohesion: 0.08
+Nodes (20): brushOverlay, categoryTabsEl, filterBtnEl, filterDotEl, headerEl, mobileMenuBtn, mobileNavDrawer, packagesGridEl (+12 more)
 
 ### Community 1 - "Noor Beauty Salon (Chishtian)"
 Cohesion: 0.40
 Nodes (4): Files, Noor Beauty Salon (Chishtian), Rules, Workflow
 
 ### Community 2 - "formatRange"
-Cohesion: 0.23
-Nodes (12): buildWhatsAppMessage(), formatPKR(), formatRange(), getAllSelectableItems(), getSelectedItems(), openDrawer(), renderPackages(), renderServices() (+4 more)
+Cohesion: 0.38
+Nodes (7): formatPKR(), formatRange(), loadSelectedIds(), renderPackages(), renderServices(), syncFromStorage(), toggleSelection()
 
 ### Community 3 - "Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules"
-Cohesion: 0.33
-Nodes (5): Files, Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules, Pages, Rules, Workflow
+Cohesion: 0.50
+Nodes (3): Files, Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules, Rules & Workflow
 
 ### Community 5 - "Noor Beauty Salon Chishtian"
 Cohesion: 0.50
@@ -75,20 +78,18 @@ Cohesion: 0.38
 Nodes (3): activeTab(), measure(), place()
 
 ### Community 10 - "data.js"
-Cohesion: 0.33
-Nodes (5): CATEGORIES, PACKAGES, NOTE: All prices are estimated PKR ranges only (no fixed prices),, SALON_CONFIG, SERVICES
+Cohesion: 0.29
+Nodes (5): CATEGORIES, CATEGORY_IMAGES, PACKAGES, SALON_CONFIG, SERVICES
+
+### Community 16 - "scrolltop.js"
+Cohesion: 0.52
+Nodes (5): hop(), launch(), show(), sim(), sparks()
 
 ## Knowledge Gaps
-- **56 isolated node(s):** `REVIEWS`, `state`, `headerEl`, `categoryTabsEl`, `searchInputEl` (+51 more)
-  These have ≤1 connection - possible missing edges or undocumented components.
-- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `formatRange()` connect `formatRange` to `app.js`?**
-  _High betweenness centrality (0.001) - this node is a cross-community bridge._
-- **What connects `REVIEWS`, `state`, `headerEl` to the rest of the system?**
-  _56 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.0425531914893617 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
