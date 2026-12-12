@@ -51,7 +51,7 @@
     const p = galleryPhoto(cur), d = get(); dlg.textContent = '';
     const g = p.group.g, compat = d.items.filter((i) => fits(i.code, g));
     const head = h('header', 'att-head'), im = h('img'); im.src = p.src; im.alt = ''; head.append(im);
-    const t = h('div'); const title = h('h2', '', compat.length ? 'Attach this look to your order' : 'What is this look for?'); title.id = 'att-title';
+    const t = h('div'); const title = h('h2', '', compat.length ? 'Attach this look to your booking' : 'What is this look for?'); title.id = 'att-title';
     t.append(title, h('p', '', `${p.label} · ${p.display}`)); head.append(t);
     const x = h('button', 'att-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => dlg.close(); head.append(x);
     dlg.append(head);
@@ -76,7 +76,7 @@
       dlg.append(row);
     }
     const foot = h('footer', 'att-foot');
-    const go = h('a', 'btn-primary', d.items.length ? 'Review my order →' : 'Open order page →'); go.href = '/order';
+    const go = h('a', 'btn-primary', d.items.length ? 'Review my booking →' : 'Open booking page →'); go.href = '/order';
     const more = h('button', 'btn-outline-gold', 'Keep browsing'); more.type = 'button'; more.onclick = () => dlg.close();
     foot.append(more, go); dlg.append(foot);
   };
@@ -94,7 +94,7 @@
   const label = (btn, pid) => {
     const mine = holders(get(), pid), on = mine.length > 0;
     btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on);
-    btn.textContent = on ? `✓ In your order${mine.length === 1 ? ' · ' + mine[0].code : ''}` : '+ Add to order';
+    btn.textContent = on ? `✓ In your booking${mine.length === 1 ? ' · ' + mine[0].code : ''}` : '+ Add to booking';
   };
   const cards = [...document.querySelectorAll('.g-item')].map((f) => ({ f, pid: galleryIdFromAnchor(f.id) })).filter((c) => c.pid);
   cards.forEach(({ f, pid }) => { const b = h('button', 'g-order'); b.type = 'button'; b.dataset.pid = pid; b.onclick = () => handle(pid); f.append(b); });
@@ -106,7 +106,7 @@
   }
   function refresh() {
     document.querySelectorAll('.g-order').forEach((b) => label(b, b.dataset.pid));
-    if (lbo && lbPid()) { const mine = holders(get(), lbPid()); lbo.textContent = mine.length ? '✓ In your order' : '+ Add to my order'; }
+    if (lbo && lbPid()) { const mine = holders(get(), lbPid()); lbo.textContent = mine.length ? '✓ In your booking' : '+ Add to my booking'; }
     if (dlg.open) renderSheet();
   }
   addEventListener('noor:order-change', () => { if (!putting) refresh(); });

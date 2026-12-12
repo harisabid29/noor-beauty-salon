@@ -2068,6 +2068,76 @@ body:has(.drawer-backdrop:not([hidden])) .tb-edge {
   background: var(--gold-tint);
 }
 
+.drawer-overlap-box,
+.o-overlap-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(196, 128, 30, 0.38);
+  background: rgba(217, 152, 48, 0.1);
+  color: var(--ink-primary);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.drawer-overlap-box[hidden],
+.o-overlap-box[hidden] {
+  display: none;
+}
+
+.overlap-warn-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.overlap-warn-text b {
+  font-size: 13px;
+  color: var(--gold-deep);
+}
+
+.overlap-warn-text span {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.overlap-fix-btn {
+  flex: none;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-main);
+  background: var(--gold-main);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .overlap-fix-btn {
+  color: #14110E;
+}
+
+.selected-chip.is-overlap {
+  border-color: rgba(196, 128, 30, 0.45);
+}
+
+.chip-overlap-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(217, 152, 48, 0.16);
+  color: var(--gold-deep);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .selected-chip {
   display: flex;
   align-items: center;
@@ -2312,6 +2382,14 @@ body:has(.drawer-backdrop:not([hidden])) .tb-edge {
 
 .drawer-photos-cta[hidden] {
   display: none;
+}
+
+.drawer-checkout-btn {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+  min-height: 44px;
+  padding: 11px 18px;
 }
 
 .drawer-footer-actions {

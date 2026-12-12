@@ -42,7 +42,7 @@
   const refText = (r) => { const p = galleryPhoto(r); return p.group.g === 'b' ? `${p.label} [${p.display}]` : p.display; };
 
   const message = (o) => {
-    const L = [`*New order ${o.id}*`, 'Noor Beauty Salon · online order', ''];
+    const L = [`*New booking ${o.id}*`, 'Noor Beauty Salon · online booking', ''];
     L.push(`*Customer:* ${o.name}${o.phone ? ` (${o.phone})` : ''}`);
     const when = [dateLabel(o.date), timeLabel(o.time)].filter(Boolean).join(' · ');
     if (when) L.push(`*When:* ${when}`);
@@ -58,7 +58,7 @@
     const t = totals(o);
     L.push('', `*Estimate total:* ${range(t.min, t.max)} (to be confirmed)`);
     if (o.notes) L.push('', `*Notes:* ${o.notes}`);
-    L.push('', 'Order link (all details and photos):', linkOf(o));
+    L.push('', 'Booking link (all details and photos):', linkOf(o));
     return L.join('\n');
   };
 
@@ -117,7 +117,7 @@
     scrollTo({ top: Math.max(0, form.getBoundingClientRect().top + scrollY - 90), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   const fail = (msg) => { const e = $('.o-err'); e.textContent = msg; e.hidden = false; };
-  const side = h('aside', 'o-side'); side.setAttribute('aria-label', 'Your order so far'); document.body.append(side);
+  const side = h('aside', 'o-side'); side.setAttribute('aria-label', 'Your booking so far'); document.body.append(side);
   const renderSide = () => { // wide screens only (CSS): running summary next to the form
     side.textContent = '';
     if (!st.items.length) { side.hidden = true; return; }
@@ -131,7 +131,7 @@
       li.append(h('span', '', it.name), h('small', '', sub));
       ul.append(li);
     });
-    side.append(h('h3', '', 'Your order'), ul, h('p', 'o-side-total', `Est. ${range(t.min, t.max)}`), h('small', '', 'Final price confirmed on WhatsApp'));
+    side.append(h('h3', '', 'Your booking'), ul, h('p', 'o-side-total', `Est. ${range(t.min, t.max)}`), h('small', '', 'Final price confirmed on WhatsApp'));
   };
   const totalBar = () => {
     renderSide();
@@ -184,8 +184,29 @@
     renderCats(); $(`.o-tile[data-cat="${id}"]`).focus(); $('.o-err').hidden = true; write(UI, { s: 1, c: [...catSel] }); totalBar();
     if (catSel.has(id)) nudge($(`.o-tile[data-cat="${id}"]`), $('#o-cats'));
   });
+  const makeOverlapBox = () => {
+    const ovs = window.NoorOrder?.findOverlaps ? window.NoorOrder.findOverlaps(st.items) : [];
+    if (!ovs.length) return null;
+    const dupMin = ovs.reduce((s, o) => s + o.min, 0);
+    const dupMax = ovs.reduce((s, o) => s + o.max, 0);
+    const box = h('div', 'o-overlap-box');
+    const txt = h('div', 'overlap-warn-text');
+    const summary = ovs.map((o) => `<strong>${o.code}</strong> is already in <strong>${o.byCode}</strong>`).join(' · ');
+    txt.append(h('b', '', 'Overlapping services detected'));
+    const sp = h('span');
+    sp.innerHTML = `${summary}. Removing ${ovs.length === 1 ? 'it' : 'them'} lowers your estimate by ${range(dupMin, dupMax)}.`;
+    txt.append(sp);
+    const btn = h('button', 'overlap-fix-btn', `Remove duplicate${ovs.length === 1 ? '' : 's'}`);
+    btn.type = 'button';
+    btn.onclick = () => window.NoorOrder?.removeOverlaps?.();
+    box.append(txt, btn);
+    return box;
+  };
+
   const renderList = () => {
     const ul = $('#o-list'); ul.textContent = '';
+    const ovBox = makeOverlapBox();
+    if (ovBox) { const wrap = h('li', 'o-group'); wrap.append(ovBox); ul.append(wrap); }
 
     catList.filter(([id]) => catSel.has(id)).forEach(([id, label]) => {
       const g = h('li', 'o-group'), hd = h('h3', '', label), sub = h('small', '', `${picked(id)} of ${inCat(id).length} selected`); sub.dataset.for = id; hd.append(sub);
@@ -204,13 +225,19 @@
   $('#o-list').addEventListener('click', (e) => {
     const b = e.target.closest('.o-row'); if (!b) return;
     const code = b.dataset.code, ix = st.items.findIndex((i) => i.code === code), c = byCode[code].cat;
-    if (ix < 0 && st.items.length >= MAX_ITEMS) return toast(`Up to ${MAX_ITEMS} services per order. Send this one, then start another.`);
+    if (ix < 0 && st.items.length >= MAX_ITEMS) return toast(`Up to ${MAX_ITEMS} services per booking. Send this one, then start another.`);
     if (ix >= 0) st.items.splice(ix, 1); else st.items.push({ code, refs: [], note: '' });
     const on = ix < 0; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); // update in place: keeps focus
     const sm = $(`small[data-for="${c}"]`); if (sm) sm.textContent = `${picked(c)} of ${inCat(c).length} selected`;
     const t = $(`.o-tile[data-cat="${c}"] .o-badge`); if (t) { t.textContent = picked(c) || '✓'; t.hidden = false; }
-    save(); syncStepper(); totalBar(); $('.o-err').hidden = true;
-    if (on) nudge(b, $('#o-list'));
+    save(); renderList(); syncStepper(); totalBar(); $('.o-err').hidden = true;
+    if (on) {
+      const ovs = window.NoorOrder?.findOverlaps ? window.NoorOrder.findOverlaps(st.items) : [];
+      const hit = ovs.find((o) => o.code === code || o.byCode === code);
+      if (hit) toast(`${hit.code} is already included in ${hit.byCode}`);
+      const btnNow = $(`#o-list .o-row[data-code="${code}"]`);
+      if (btnNow) { btnNow.focus(); nudge(btnNow, $('#o-list')); }
+    }
   });
 
   /* step 3: reference photos per item (visual services only; non-visual items get note input only) */
@@ -304,8 +331,10 @@
   const renderReview = () => {
     if (!st.id) st.id = newId(); save();
     const box = $('#o-review'); box.textContent = '';
+    const ovBox = makeOverlapBox();
+    if (ovBox) box.append(ovBox);
     const meta = h('div', 'o-card');
-    [['Order', st.id], ['Name', st.name], ['When', [dateLabel(st.date), timeLabel(st.time)].filter(Boolean).join(' · ')], ['Notes', st.notes]].filter((r) => r[1]).forEach(([k, v]) => { const r = h('div', 'o-kv'); r.append(h('span', '', k), h('b', '', v)); meta.append(r); });
+    [['Booking', st.id], ['Name', st.name], ['When', [dateLabel(st.date), timeLabel(st.time)].filter(Boolean).join(' · ')], ['Notes', st.notes]].filter((r) => r[1]).forEach(([k, v]) => { const r = h('div', 'o-kv'); r.append(h('span', '', k), h('b', '', v)); meta.append(r); });
     box.append(meta);
     st.items.forEach((i, n) => { const it = byCode[i.code], c = h('div', 'o-card'); const top = h('div', 'o-kv'); top.append(h('b', '', `${n + 1}. ${it.name}`), h('span', 'o-code', it.code)); c.append(top, h('p', 'o-est', `Est. ${range(it.min, it.max)}`)); if (i.refs.length) c.append(thumbRow(i.refs)); if (i.note) c.append(h('p', 'o-note', `Note: ${i.note}`)); box.append(c); });
     const msg = message(st);
@@ -313,8 +342,8 @@
     $('#o-wa').href = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   };
   const copy = async (text, ok) => { try { await navigator.clipboard.writeText(text); toast(ok); } catch { toast('Could not copy. Long-press the text to copy.'); } };
-  $('#o-copy-link').onclick = () => { record(st); copy(linkOf(st), 'Order link copied'); };
-  $('#o-wa').addEventListener('click', () => { record(st); toast('Saved to your previous orders.'); });
+  $('#o-copy-link').onclick = () => { record(st); copy(linkOf(st), 'Booking link copied'); };
+  $('#o-wa').addEventListener('click', () => { record(st); toast('Saved to your previous bookings.'); });
   $('#o-copy-msg').onclick = () => copy(message(st), 'Message copied');
 
 
@@ -336,24 +365,24 @@
       const names = e.names.slice(0, 2).join(', ') + (e.names.length > 2 ? ` +${e.names.length - 2} more` : '');
       const acts = h('div', 'o-h-acts');
       const open = h('a', 'btn-outline-gold', 'Open'); open.href = `/order?o=${e.o}`;
-      const again = h('button', 'btn-outline-gold', 'Order again'); again.type = 'button';
+      const again = h('button', 'btn-outline-gold', 'Book again'); again.type = 'button';
       again.onclick = () => { st = { ...fromPayload(dec(e.o)), id: '', phone: '', area: '' }; save(); syncCats(); renderCats(); renderList(); totalBar(); $('#o-history').open = false; goto(1); toast('Loaded. Change anything, then send.'); };
       const del = h('button', 'o-h-del', 'Remove'); del.type = 'button'; del.onclick = () => { write(HIST, orders().filter((x) => x.id !== e.id)); renderHistory(); };
       acts.append(open, again, del);
       li.append(top, h('p', 'o-note', `${names} · ${e.photos} photo${e.photos === 1 ? '' : 's'}`), acts); ul.append(li);
     });
   };
-  $('#o-hist-clear').onclick = () => { if (confirm('Remove all previous orders from this device?')) { write(HIST, []); renderHistory(); } };
-  $('#o-new').onclick = () => { st = { id: '', name: st.name, phone: '', date: '', time: '', area: '', notes: '', items: [] }; save(); ['date', 'time', 'notes'].forEach((k) => { $(`[name=${k}]`).value = ''; }); syncCats(); renderCats(); renderList(); totalBar(); goto(1); toast('Started a new order.'); };
+  $('#o-hist-clear').onclick = () => { if (confirm('Remove all previous bookings from this device?')) { write(HIST, []); renderHistory(); } };
+  $('#o-new').onclick = () => { st = { id: '', name: st.name, phone: '', date: '', time: '', area: '', notes: '', items: [] }; save(); ['date', 'time', 'notes'].forEach((k) => { $(`[name=${k}]`).value = ''; }); syncCats(); renderCats(); renderList(); totalBar(); goto(1); toast('Started a new booking.'); };
 
   /* ---------- order-link viewer (what we open from WhatsApp) ---------- */
   const view = $('#order-view');
   const renderView = (o) => {
     document.body.classList.add('order-view-mode');
     side.hidden = true;
-    document.title = `Order ${o.id} | Noor Beauty Salon`;
+    document.title = `Booking ${o.id} | Noor Beauty Salon`;
     view.textContent = '';
-    const head = h('header', 'order-head'); head.append(h('p', 'eyebrow', `Order ${o.id}`), h('h1', '', o.name || 'Order'));
+    const head = h('header', 'order-head'); head.append(h('p', 'eyebrow', `Booking ${o.id}`), h('h1', '', o.name || 'Booking summary'));
     const when = [dateLabel(o.date), timeLabel(o.time)].filter(Boolean).join(' · ');
     head.append(h('p', 'section-lead', when || 'No date chosen yet'));
     const meta = h('div', 'o-card');
@@ -370,13 +399,13 @@
       view.append(c);
     });
     const t = totals(o), tot = h('div', 'o-card o-sum'); tot.append(h('span', '', 'Estimate total (to be confirmed)'), h('b', '', range(t.min, t.max))); view.append(tot);
-    view.append(h('p', 'o-fine', 'Read-only order summary. Final quote and slot are confirmed on WhatsApp.'));
+    view.append(h('p', 'o-fine', 'Read-only booking summary. Final quote and slot are confirmed on WhatsApp.'));
     const act = h('div', 'o-actions');
     if (o.phone) {
       const wa = h('a', 'btn-primary', `Reply to ${o.name || 'customer'} on WhatsApp`); wa.target = '_blank'; wa.rel = 'noopener noreferrer';
       wa.href = `https://wa.me/${waNumber(o.phone)}?text=${encodeURIComponent(`Assalam o Alaikum ${o.name}, this is Noor Beauty Salon. Thank you for your order ${o.id}. `)}`; act.append(wa);
     }
-    const fresh = h('a', o.phone ? 'btn-outline-gold' : 'btn-primary', 'Start a new order'); fresh.href = '/order'; fresh.onclick = () => { try { localStorage.removeItem(DRAFT); localStorage.removeItem(UI); localStorage.removeItem(BAG); } catch {} };
+    const fresh = h('a', o.phone ? 'btn-outline-gold' : 'btn-primary', 'Start a new booking'); fresh.href = '/order'; fresh.onclick = () => { try { localStorage.removeItem(DRAFT); localStorage.removeItem(UI); localStorage.removeItem(BAG); } catch {} };
     act.append(fresh); view.append(act);
     $('#order-form-view').hidden = true; view.hidden = false;
   };
@@ -386,7 +415,7 @@
   const incoming = q.get('o') ? fromPayload(dec(q.get('o'))) : null;
   if (q.get('ref')) { pushSaved(q.get('ref')); toast('Look saved. Add it to a service in step 3.'); }
   if (q.has('ref') || (q.has('o') && !incoming)) history.replaceState(null, '', '/order');
-  if (q.has('o') && !incoming) toast('That order link could not be read.');
+  if (q.has('o') && !incoming) toast('That booking link could not be read.');
   if (incoming) renderView(incoming);
   else {
     const syncWizard = () => {

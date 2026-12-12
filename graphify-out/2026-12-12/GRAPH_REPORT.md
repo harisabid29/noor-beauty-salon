@@ -1,7 +1,7 @@
-# Graph Report - noor-beauty-salon  (2026-12-11)
+# Graph Report - noor-beauty-salon  (2026-12-12)
 
 ## Corpus Check
-- 23 files · ~49,915 words
+- 23 files · ~50,063 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `24b08df9`
+- Built from commit: `7a922318`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,16 +30,16 @@
 - order-ui.js
 
 ## God Nodes (most connected - your core abstractions)
-1. `formatRange()` - 4 edges
-2. `renderServices()` - 4 edges
+1. `launch()` - 4 edges
+2. `formatRange()` - 4 edges
 3. `renderPackages()` - 4 edges
-4. `syncFromStorage()` - 4 edges
-5. `Noor Beauty Salon (Chishtian)` - 4 edges
-6. `launch()` - 4 edges
-7. `toggleSelection()` - 3 edges
-8. `toggleThemeWithBrushSweep()` - 3 edges
-9. `hop()` - 3 edges
-10. `show()` - 3 edges
+4. `renderServices()` - 4 edges
+5. `syncFromStorage()` - 4 edges
+6. `Noor Beauty Salon (Chishtian)` - 4 edges
+7. `hop()` - 3 edges
+8. `show()` - 3 edges
+9. `sim()` - 3 edges
+10. `toggleSelection()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.

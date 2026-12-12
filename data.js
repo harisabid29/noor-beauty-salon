@@ -507,3 +507,16 @@ const PACKAGES = [
     ],
   },
 ];
+
+// Packages & combo services that already include individual services (for duplicate/overlap warnings)
+const SERVICE_INCLUDES = {
+  P1: ['S1', 'S3', 'G1', 'W1', 'W2', 'W3', 'W4', 'M3', 'N1', 'N2', 'G3'],
+  P2: ['B1', 'H4', 'S3', 'S5'],
+  P3: ['B3', 'B4', 'H4', 'S3'],
+  M3: ['N1', 'N2'],
+  G1: ['W1', 'W2', 'W3', 'W4'],
+  G2: ['T1', 'T2', 'T3', 'T4'],
+  T4: ['T1', 'T2', 'T3', 'G2'],
+  B1: ['H4'],
+  B3: ['H4'],
+};

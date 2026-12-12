@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Order Online | Noor Beauty Salon Chishtian</title>
-  <meta name="description" content="Plan your order: pick services, attach reference photos from our gallery and send it to Noor Beauty Salon on WhatsApp." />
+  <title>Book Appointment | Noor Beauty Salon Chishtian</title>
+  <meta name="description" content="Plan your booking: pick services, attach reference photos from our gallery and send it to Noor Beauty Salon on WhatsApp." />
   <meta name="theme-color" content="#FDFBF7" />
   <link rel="canonical" href="https://noor-beauty-salon-chishtian.vercel.app/order" />
   <meta name="robots" content="noindex, follow" />
@@ -32,27 +32,27 @@
         <a href="/">Home</a><a href="/mehndi-designs">Mehndi</a><a href="/makeup-looks">Makeup</a><a href="/hair-work">Hair</a><a href="/about">About</a></nav>
       <div class="header-actions">
         <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch to Dark Mode"><svg class="theme-brush-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 3.5c-1.8 1.8-5.6 5.6-7.4 7.4" /><path d="M11 10.2 13.8 13" /><path d="M11.6 12.4c-2.6.4-4.7 2.2-5.4 4.8-.3 1.1-1.1 2-2.2 2.4 2.4 1 5.6.4 7.6-1.6 1.5-1.5 2-3.5 1.8-5.2" /></svg><span class="theme-toggle-label" id="theme-toggle-label">Dark</span></button>
-        <a href="/order" class="btn-gold-sm header-order-btn" id="header-order-btn" aria-label="Order online"><svg class="ho-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="ho-short">Order</span><span class="ho-full">Order now</span><span class="ho-badge" id="header-order-count" hidden>0</span></a>
+        <a href="/order" class="btn-gold-sm header-order-btn" id="header-order-btn" aria-label="Book online"><svg class="ho-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="ho-short">Book</span><span class="ho-full">Book now</span><span class="ho-badge" id="header-order-count" hidden>0</span></a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer"><span class="menu-line"></span><span class="menu-line"></span></button>
       </div>
     </div>
     <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
       <nav class="mobile-nav-links" aria-label="Mobile Navigation">
         <a href="/" class="mobile-nav-link"><span>Home</span><span aria-hidden="true">→</span></a><a href="/mehndi-designs" class="mobile-nav-link"><span>Mehndi Designs</span><span aria-hidden="true">→</span></a><a href="/makeup-looks" class="mobile-nav-link"><span>Makeup Looks</span><span aria-hidden="true">→</span></a><a href="/hair-work" class="mobile-nav-link"><span>Hair Work</span><span aria-hidden="true">→</span></a><a href="/about" class="mobile-nav-link"><span>About Noor</span><span aria-hidden="true">→</span></a>
-        <a href="/order" class="mobile-nav-link"><span>Order online</span><span aria-hidden="true">→</span></a></nav>
+        <a href="/order" class="mobile-nav-link"><span>Book online</span><span aria-hidden="true">→</span></a></nav>
       <div class="mobile-nav-footer"><a href="https://wa.me/923334009561?text=Assalam%20o%20Alaikum%20Noor%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn-primary mobile-nav-wa">Book on WhatsApp · +92 333 4009561</a></div>
     </div>
   </header>
   <main id="top" class="order-main">
     <div class="container order-shell">
-      <section id="order-form-view" aria-label="Order form">
+      <section id="order-form-view" aria-label="Booking form">
         <header class="order-head">
-          <p class="eyebrow">Order online</p>
-          <h1>Plan your order</h1>
+          <p class="eyebrow">Book online</p>
+          <h1>Plan your booking</h1>
           <p class="section-lead">Pick services, attach reference photos from our gallery, and send it to us on WhatsApp. We reply with the artist, slot and a confirmed price.</p>
         </header>
         <details class="o-history" id="o-history" hidden data-clarity-mask="true">
-          <summary>Your previous orders <span class="o-count"></span></summary>
+          <summary>Your previous bookings <span class="o-count"></span></summary>
           <ul class="o-hlist"></ul>
           <p class="o-fine">Saved only on this device. <button type="button" id="o-hist-clear" class="o-link">Clear list</button></p>
         </details>
@@ -65,7 +65,7 @@
 
           <section class="o-step" data-step="1" aria-labelledby="os1">
             <h2 id="os1" tabindex="-1">What are you looking for?</h2>
-            <p class="o-hint">Tap one or more categories, then choose services inside them. Prices are estimated ranges, confirmed on WhatsApp. <button type="button" class="o-link" id="o-new">Start a new order</button></p>
+            <p class="o-hint">Tap one or more categories, then choose services inside them. Prices are estimated ranges, confirmed on WhatsApp. <button type="button" class="o-link" id="o-new">Start a new booking</button></p>
             <div class="o-tiles" id="o-cats" role="group" aria-label="Service categories"></div>
             </section>
 
@@ -98,10 +98,10 @@
             <div class="o-send">
               <a id="o-wa" class="btn-primary" target="_blank" rel="noopener noreferrer" href="#">Send on WhatsApp</a>
               <div class="o-send-sub">
-                <button type="button" class="btn-outline-gold" id="o-copy-link">Copy order link</button>
+                <button type="button" class="btn-outline-gold" id="o-copy-link">Copy booking link</button>
                 <button type="button" class="btn-outline-gold" id="o-copy-msg">Copy message</button>
               </div>
-              <p class="o-fine">Your order is not stored anywhere. The link holds every detail and photo reference, so keep it if you want to share or reopen it.</p>
+              <p class="o-fine">Your booking is not stored anywhere. The link holds every detail and photo reference, so keep it if you want to share or reopen it.</p>
             </div>
           </section>
 
@@ -113,7 +113,7 @@
         </form>
       </section>
 
-      <section id="order-view" hidden aria-label="Order details" data-clarity-mask="true"></section>
+      <section id="order-view" hidden aria-label="Booking details" data-clarity-mask="true"></section>
     </div>
 
     <dialog class="o-picker" id="o-picker" aria-labelledby="pp-title">

@@ -123,6 +123,44 @@
 
   const getSelectedIds = () => readDraft().items.map((i) => byCode[i.code]?.id).filter(Boolean);
 
+  const INCLUDES = typeof SERVICE_INCLUDES !== 'undefined' ? SERVICE_INCLUDES : {};
+
+  const findOverlaps = (items) => {
+    const list = items || readDraft().items;
+    const codes = new Set(list.map((i) => i.code));
+    const indexOf = {};
+    list.forEach((i, idx) => { indexOf[i.code] = idx; });
+    const coveredBy = {};
+    list.forEach((i) => {
+      const inc = INCLUDES[i.code];
+      if (!inc) return;
+      inc.forEach((child) => {
+        if (!codes.has(child) || child === i.code) return;
+        const mutual = Array.isArray(INCLUDES[child]) && INCLUDES[child].includes(i.code);
+        if (mutual && indexOf[child] < indexOf[i.code]) return;
+        if (!coveredBy[child]) coveredBy[child] = i.code;
+      });
+    });
+    return Object.keys(coveredBy).map((code) => ({
+      code,
+      name: byCode[code]?.name || code,
+      byCode: coveredBy[code],
+      byName: byCode[coveredBy[code]]?.name || coveredBy[code],
+      min: byCode[code]?.min || 0,
+      max: byCode[code]?.max || 0,
+    }));
+  };
+
+  const removeOverlaps = () => {
+    const draft = readDraft();
+    const dupCodes = new Set(findOverlaps(draft.items).map((o) => o.code));
+    if (!dupCodes.size) return 0;
+    draft.items = draft.items.filter((i) => !dupCodes.has(i.code));
+    writeDraft(draft);
+    toast(`Removed ${dupCodes.size} overlapping service${dupCodes.size === 1 ? '' : 's'}`);
+    return dupCodes.size;
+  };
+
   const toggleById = (id) => {
     const item = byId[id];
     if (!item) return false;
@@ -132,12 +170,17 @@
       draft.items.splice(idx, 1);
     } else {
       if (draft.items.length >= MAX_ITEMS) {
-        toast(`Up to ${MAX_ITEMS} services can be queued in one order.`);
+        toast(`Up to ${MAX_ITEMS} services can be queued in one booking.`);
         return false;
       }
       draft.items.push({ code: item.code, refs: [], note: '' });
     }
     writeDraft(draft);
+    if (idx < 0) {
+      const ovs = findOverlaps(draft.items);
+      const hit = ovs.find((o) => o.code === item.code || o.byCode === item.code);
+      if (hit) toast(`${hit.code} is already included in ${hit.byCode} — check My Booking to remove duplicate`);
+    }
     return idx < 0;
   };
 
@@ -154,103 +197,7 @@
     draft.id = '';
     draft.items = [];
     writeDraft(draft);
-    toast('Order list cleared');
-  };
-
-  /* ---------- link & WhatsApp formatting (compatible with order.js) ---------- */
-  const newOrderId = () =>
-    'NR-' + Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-
-  const encPayload = (o) =>
-    btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([
-      1,
-      o.id,
-      o.name,
-      '',
-      o.date,
-      o.time,
-      '',
-      o.notes,
-      o.items.map((i) => [i.code, i.refs.join('.'), i.note || '']),
-    ]))))
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=+$/, '');
-
-  const dateLabel = (d) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(d || '')
-      ? new Date(d + 'T00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
-      : '';
-
-  const timeLabel = (t) => {
-    if (!/^\d{2}:\d{2}$/.test(t || '')) return '';
-    const [H, M] = t.split(':').map(Number);
-    return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`;
-  };
-
-  const refText = (r) => {
-    if (!HAS_GALLERY) return r.toUpperCase();
-    const p = galleryPhoto(r);
-    if (!p) return r.toUpperCase();
-    return p.group.g === 'b' ? `${p.label} [${p.display}]` : p.display;
-  };
-
-  const buildWhatsAppMessage = (draft, ensureIdForPhotos = false) => {
-    const items = draft.items;
-    const totalMin = items.reduce((sum, i) => sum + byCode[i.code].min, 0);
-    const totalMax = items.reduce((sum, i) => sum + byCode[i.code].max, 0);
-    const photos = items.reduce((sum, i) => sum + i.refs.length, 0);
-    const name = draft.name.trim();
-    const when = [dateLabel(draft.date), timeLabel(draft.time)].filter(Boolean).join(' · ');
-    const notes = draft.notes.trim();
-
-    if (!items.length) {
-      const lines = [
-        `Assalam o Alaikum ${SALON_CONFIG.name} ✨`,
-        '',
-        'I would like to inquire & book an appointment with the following details:',
-        '',
-        '*Inquiry:* General Appointment / Consultation',
-      ];
-      if (name || when || notes) {
-        lines.push('', '*Booking Details:*');
-        if (name) lines.push(`• Name: ${name}`);
-        if (when) lines.push(`• Preferred Time: ${when}`);
-        if (notes) lines.push(`• Notes: ${notes}`);
-      }
-      lines.push('', 'Please share your exact quote and available slot. Thank you!');
-      return lines.join('\n');
-    }
-
-    if (photos > 0 && ensureIdForPhotos && !draft.id) {
-      draft.id = newOrderId();
-      writeDraft(draft, { notify: false });
-    }
-
-    const lines = [
-      draft.id ? `*New order ${draft.id}*` : `Assalam o Alaikum ${SALON_CONFIG.name} ✨`,
-      draft.id ? 'Noor Beauty Salon · booking inquiry' : 'I would like to book the following services:',
-    ];
-    if (name) lines.push('', `*Customer:* ${name}`);
-    if (when) lines.push(`*When:* ${when}`);
-
-    items.forEach((i, idx) => {
-      const it = byCode[i.code];
-      lines.push('', `*${idx + 1}. ${it.name}* [${it.code}]`, `Est. ${formatRange(it.min, it.max)}`);
-      if (i.refs.length) lines.push(`Reference photos: ${i.refs.map(refText).join(', ')}`);
-      if (i.note) lines.push(`Note: ${i.note}`);
-    });
-
-    lines.push('', `*Estimated Range:* ${formatRange(totalMin, totalMax)} (to be confirmed on WhatsApp)`);
-    if (notes) lines.push('', `*Notes:* ${notes}`);
-
-    if (photos > 0) {
-      const linkObj = draft.id ? draft : { ...draft, id: newOrderId() };
-      lines.push('', 'Order link (with selected reference photos):', `${location.origin}/order?o=${encPayload(linkObj)}`);
-    } else {
-      lines.push('', 'Please share your final quote and available slot. Thank you!');
-    }
-    return lines.join('\n');
+    toast('Booking list cleared');
   };
 
   /* ---------- inject shared Modal & Toast ---------- */
@@ -274,10 +221,10 @@
       <div class="drawer-sheet">
         <div class="drawer-header">
           <div>
-            <p class="eyebrow">Your Order</p>
-            <h2 id="drawer-title">My Order</h2>
+            <p class="eyebrow">Your Booking</p>
+            <h2 id="drawer-title">My Booking</h2>
           </div>
-          <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Close order modal">
+          <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Close booking modal">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
@@ -289,56 +236,24 @@
             <span id="drawer-add-more-txt">Add more services</span>
           </a>
 
+          <div class="drawer-overlap-box" id="drawer-overlap-box" hidden></div>
+
           <div class="drawer-estimate-box" id="drawer-estimate-box">
             <div class="estimate-row">
               <span>Combined Estimated Range</span>
               <strong id="drawer-total-range">Est. PKR 0</strong>
             </div>
             <p class="estimate-disclaimer">
-              Final quote &amp; slot will be confirmed by Noor Beauty Salon on WhatsApp.
+              Add reference photos, pick your date &amp; send on WhatsApp in the next step.
             </p>
           </div>
-
-          <form class="drawer-form" id="booking-form" novalidate data-clarity-mask="true">
-            <div class="form-row">
-              <label for="client-name">Your Name</label>
-              <input type="text" id="client-name" placeholder="e.g. Ayesha Khan" autocomplete="name" />
-            </div>
-
-            <div class="form-two-col">
-              <div class="form-row">
-                <label for="client-date">Preferred Date <span>(Optional)</span></label>
-                <input type="date" id="client-date" />
-              </div>
-              <div class="form-row">
-                <label for="client-time">Preferred Time <span>(Optional)</span></label>
-                <select id="client-time"></select>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label for="client-notes">Occasion / Notes <span>(Optional)</span></label>
-              <textarea id="client-notes" rows="2" placeholder="e.g. Barat bride, outfit colour, sensitive skin..."></textarea>
-            </div>
-          </form>
-
-          <details class="wa-preview-details">
-            <summary>Preview WhatsApp Message</summary>
-            <pre class="wa-preview-text" id="wa-preview-text" data-clarity-mask="true"></pre>
-          </details>
         </div>
 
         <div class="drawer-footer">
-          <a href="/order" class="drawer-photos-cta" id="drawer-order-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/></svg>
-            <span id="drawer-order-link-txt">Add reference photos &amp; customize →</span>
-          </a>
           <div class="drawer-footer-actions">
             <button type="button" class="btn-clear-all" id="clear-all-btn">Clear</button>
-            <button type="button" class="btn-copy-summary" id="copy-summary-btn"><span class="copy-short">Copy</span><span class="copy-full">Copy Text</span></button>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-send" id="send-whatsapp-btn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.48-8.41ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
-              <span>Send on WhatsApp</span>
+            <a href="/order" class="btn-primary drawer-checkout-btn" id="drawer-order-link">
+              <span id="drawer-order-link-txt">Continue to Booking →</span>
             </a>
           </div>
         </div>
@@ -378,7 +293,7 @@
           <span class="order-dock-title" id="order-dock-title"></span>
           <span class="order-dock-range" id="order-dock-range"></span>
         </div>
-        <button type="button" class="order-dock-btn" id="order-dock-btn">My Order →</button>
+        <button type="button" class="order-dock-btn" id="order-dock-btn">My Booking →</button>
       </div>`;
     document.body.appendChild(orderDock);
     dockTitleEl = document.getElementById('order-dock-title');
@@ -400,33 +315,6 @@
   const drawerOrderLink = document.getElementById('drawer-order-link');
   const drawerOrderLinkTxt = document.getElementById('drawer-order-link-txt');
   const clearAllBtn = document.getElementById('clear-all-btn');
-  const copySummaryBtn = document.getElementById('copy-summary-btn');
-  const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
-
-  const nameInput = document.getElementById('client-name');
-  const dateInput = document.getElementById('client-date');
-  const timeSelect = document.getElementById('client-time');
-  const notesInput = document.getElementById('client-notes');
-  const waPreviewText = document.getElementById('wa-preview-text');
-
-  // Populate hours 8 AM - 9 PM + Any time (matching order.js exact values)
-  if (timeSelect && !timeSelect.options.length) {
-    timeSelect.append(new Option('Any time', ''));
-    for (let H = 8; H <= 21; H++) {
-      const val = `${String(H).padStart(2, '0')}:00`;
-      timeSelect.append(new Option(timeLabel(val), val));
-    }
-  }
-  if (dateInput) {
-    const now = new Date();
-    dateInput.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  }
-
-  const updateWhatsAppPreview = (draft) => {
-    const msg = buildWhatsAppMessage(draft, false);
-    waPreviewText.textContent = msg;
-    sendWhatsappBtn.href = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-  };
 
   function openModal() {
     sync();
@@ -485,40 +373,17 @@
 
   clearAllBtn?.addEventListener('click', clearAll);
 
-  copySummaryBtn?.addEventListener('click', async () => {
-    const text = buildWhatsAppMessage(readDraft(), true);
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('Order summary copied!');
-    } catch {
-      toast('Could not copy — tap Send on WhatsApp');
+  drawerOrderLink?.addEventListener('click', (e) => {
+    if (IS_ORDER_PAGE && !IS_ORDER_VIEW) {
+      e.preventDefault();
+      closeModal();
     }
   });
 
-  sendWhatsappBtn?.addEventListener('click', () => {
-    const draft = readDraft();
-    const msg = buildWhatsAppMessage(draft, true);
-    sendWhatsappBtn.href = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  const drawerOverlapBox = document.getElementById('drawer-overlap-box');
+  drawerOverlapBox?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-remove-overlaps]')) removeOverlaps();
   });
-
-  // Two-way form bindings without disturbing active focus/cursor
-  const bindField = (node, key) => {
-    if (!node) return;
-    const onChange = () => {
-      const draft = readDraft();
-      draft[key] = node.value;
-      writeJSON(DRAFT_KEY, normalizeDraft(draft));
-      writing = true;
-      try { window.dispatchEvent(new Event('noor:order-change')); } finally { writing = false; }
-      updateWhatsAppPreview(readDraft());
-    };
-    node.addEventListener('input', onChange);
-    node.addEventListener('change', onChange);
-  };
-  bindField(nameInput, 'name');
-  bindField(dateInput, 'date');
-  bindField(timeSelect, 'time');
-  bindField(notesInput, 'notes');
 
   function sync() {
     const draft = readDraft();
@@ -527,7 +392,9 @@
     const photos = items.reduce((n, i) => n + i.refs.length, 0);
     const totalMin = items.reduce((s, i) => s + byCode[i.code].min, 0);
     const totalMax = items.reduce((s, i) => s + byCode[i.code].max, 0);
-    const hasVisual = items.some((i) => Array.isArray(byCode[i.code]?.refs) && byCode[i.code].refs.length > 0);
+    const overlaps = findOverlaps(items);
+    const overlapByCode = {};
+    overlaps.forEach((o) => { overlapByCode[o.code] = o; });
 
     // 1. Unified dynamic Header CTA
     if (headerOrderBtn) {
@@ -536,9 +403,9 @@
         headerCountEl.hidden = !count;
         headerCountEl.textContent = String(count);
       }
-      if (headerShortEl) headerShortEl.textContent = 'Order';
-      if (headerFullEl) headerFullEl.textContent = count > 0 ? 'My Order' : 'Order now';
-      headerOrderBtn.setAttribute('aria-label', count > 0 ? `My Order (${count} selected)` : 'Order online');
+      if (headerShortEl) headerShortEl.textContent = 'Book';
+      if (headerFullEl) headerFullEl.textContent = count > 0 ? 'My Booking' : 'Book now';
+      headerOrderBtn.setAttribute('aria-label', count > 0 ? `My Booking (${count} selected)` : 'Book online');
     }
 
     // 2. Unified floating dock
@@ -551,17 +418,11 @@
       }
     }
 
-    // 3. Form values (skip active field so typing stays smooth)
-    if (nameInput && document.activeElement !== nameInput) nameInput.value = draft.name;
-    if (dateInput && document.activeElement !== dateInput) dateInput.value = draft.date;
-    if (timeSelect && document.activeElement !== timeSelect) timeSelect.value = draft.time;
-    if (notesInput && document.activeElement !== notesInput) notesInput.value = draft.notes;
-
-    // 4. Modal list & estimates
+    // 3. Modal list, overlap alert & estimates
     if (clearAllBtn) clearAllBtn.hidden = count === 0;
     if (drawerAddMoreTxt) drawerAddMoreTxt.textContent = count === 0 ? 'Browse services' : 'Add more services';
     if (count === 0) {
-      drawerList.innerHTML = '<div class="drawer-empty">You haven\'t selected any services yet. Tap any service on Home, browse look ideas, or send a general WhatsApp inquiry below.</div>';
+      drawerList.innerHTML = '<div class="drawer-empty">You haven\'t selected any services yet. Tap any service on Home or browse look ideas to build your booking.</div>';
       drawerEstBox.hidden = true;
     } else {
       drawerEstBox.hidden = false;
@@ -569,6 +430,7 @@
       drawerList.innerHTML = items
         .map((i) => {
           const it = byCode[i.code];
+          const ov = overlapByCode[i.code];
           const thumbs = i.refs.length && HAS_GALLERY
             ? `<div class="chip-refs">${i.refs.map((r) => {
                 const p = galleryPhoto(r);
@@ -576,11 +438,12 @@
               }).join('')}<span>${i.refs.length} ref photo${i.refs.length === 1 ? '' : 's'}</span></div>`
             : '';
           return `
-            <div class="selected-chip">
+            <div class="selected-chip${ov ? ' is-overlap' : ''}">
               <div class="selected-chip-main">
                 <div class="selected-chip-head">
                   <span class="selected-chip-title">${it.name}</span>
                   <span class="chip-code">${it.code}</span>
+                  ${ov ? `<span class="chip-overlap-badge">Included in ${ov.byCode}</span>` : ''}
                 </div>
                 <div class="selected-chip-range">Est. ${formatRange(it.min, it.max)}</div>
                 ${thumbs}
@@ -591,17 +454,27 @@
         .join('');
     }
 
-    // 5. Sticky modal reference photos / customize CTA
-    if (drawerOrderLink) {
-      drawerOrderLink.hidden = IS_ORDER_PAGE && !IS_ORDER_VIEW;
-      if (drawerOrderLinkTxt) {
-        if (photos > 0) drawerOrderLinkTxt.textContent = `Edit reference photos (${photos}) & order →`;
-        else if (hasVisual) drawerOrderLinkTxt.textContent = 'Add reference photos & customize →';
-        else drawerOrderLinkTxt.textContent = 'Open full order form →';
+    if (drawerOverlapBox) {
+      drawerOverlapBox.hidden = !overlaps.length;
+      if (overlaps.length) {
+        const dupMin = overlaps.reduce((s, o) => s + o.min, 0);
+        const dupMax = overlaps.reduce((s, o) => s + o.max, 0);
+        const summary = overlaps.map((o) => `<strong>${o.code}</strong> is already in <strong>${o.byCode}</strong>`).join(' · ');
+        drawerOverlapBox.innerHTML = `
+          <div class="overlap-warn-text">
+            <b>Overlapping services detected</b>
+            <span>${summary}. Removing ${overlaps.length === 1 ? 'it' : 'them'} lowers your estimate by ${formatRange(dupMin, dupMax)}.</span>
+          </div>
+          <button type="button" class="overlap-fix-btn" data-remove-overlaps>Remove duplicate${overlaps.length === 1 ? '' : 's'}</button>`;
+      } else {
+        drawerOverlapBox.innerHTML = '';
       }
     }
 
-    updateWhatsAppPreview(draft);
+    // 4. Checkout CTA (/order)
+    if (drawerOrderLinkTxt) {
+      drawerOrderLinkTxt.textContent = count > 0 ? 'Continue to Booking →' : 'Open Booking Page →';
+    }
   }
 
   window.addEventListener('noor:order-change', () => {
@@ -617,6 +490,8 @@
     toggleById,
     removeByCode,
     clearAll,
+    findOverlaps,
+    removeOverlaps,
     openModal,
     closeModal,
     toast,

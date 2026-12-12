@@ -50,7 +50,7 @@
     let b = slot.querySelector('b');
     if (c > 0) { if (!b) { b = document.createElement('b'); slot.append(b); } b.textContent = String(c); }
     else if (b) b.remove();
-    if (ordLabel) ordLabel.textContent = c > 0 ? 'My Order' : 'Order';
+    if (ordLabel) ordLabel.textContent = c > 0 ? 'My Booking' : 'Book';
   };
   document.body.classList.add('has-tabbar');
   document.body.append(nav, edge);

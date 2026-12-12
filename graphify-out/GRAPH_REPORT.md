@@ -1,17 +1,17 @@
 # Graph Report - noor-beauty-salon  (2026-12-12)
 
 ## Corpus Check
-- 23 files · ~50,063 words
+- 23 files · ~49,869 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: (none) 2, .xml 1)
 
 ## Summary
-- 89 nodes · 90 edges · 19 communities (9 shown, 10 thin omitted)
+- 90 nodes · 91 edges · 19 communities (9 shown, 10 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a922318`
+- Built from commit: `8d27d4b5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -78,8 +78,8 @@ Cohesion: 0.38
 Nodes (3): activeTab(), measure(), place()
 
 ### Community 10 - "data.js"
-Cohesion: 0.29
-Nodes (5): CATEGORIES, CATEGORY_IMAGES, PACKAGES, SALON_CONFIG, SERVICES
+Cohesion: 0.25
+Nodes (6): CATEGORIES, CATEGORY_IMAGES, PACKAGES, SALON_CONFIG, SERVICE_INCLUDES, SERVICES
 
 ### Community 16 - "scrolltop.js"
 Cohesion: 0.52
