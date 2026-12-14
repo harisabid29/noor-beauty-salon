@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /logo-preview
 
-Sitemap: https://noor-beauty-salon-chishtian.vercel.app/sitemap.xml
+Sitemap: https://noorbeautysalonchishtian.vercel.app/sitemap.xml

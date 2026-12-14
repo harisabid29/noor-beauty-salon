@@ -1,6 +1,6 @@
 # Noor Beauty Salon (Chishtian)
 
-Static, no-build site. Live: https://noor-beauty-salon-chishtian.vercel.app/ (Vercel, `cleanUrls`, immutable cache on `/assets`). Deployed automatically via GitHub pushes to `harisabid29/noor-beauty-salon`.
+Static, no-build site. Live: https://noorbeautysalonchishtian.vercel.app/ (Vercel, `cleanUrls`, immutable cache on `/assets`). Deployed automatically via GitHub pushes to `harisabid29/noor-beauty-salon`.
 
 ## Files
 - `index.html`: homepage. Sections: hero, how-it-works, services, packages, gallery, ideas (4 cards), sanctuary (studio tour), reviews, visit.

@@ -1,6 +1,6 @@
 # Noor Beauty Salon (Chishtian) — see AGENTS.md for shared rules
 
-Static, no-build site. Live: https://noor-beauty-salon-chishtian.vercel.app/ (Vercel, `cleanUrls`, immutable cache on `/assets`, auto-deployed via GitHub pushes).
+Static, no-build site. Live: https://noorbeautysalonchishtian.vercel.app/ (Vercel, `cleanUrls`, immutable cache on `/assets`, auto-deployed via GitHub pushes).
 
 ## Files
 - `index.html`: markup, meta, Clarity (`zrm4antkik`) + PII mask. Sections: hero, how-it-works, services, packages, gallery, ideas (Mehndi, Makeup, Hair, Brow shapes), sanctuary, reviews, visit.
