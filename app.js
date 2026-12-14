@@ -57,7 +57,7 @@ function formatPKR(amount) {
 }
 
 function formatRange(min, max) {
-  return `${formatPKR(min)} – ${formatPKR(max)}`;
+  return min === max ? formatPKR(min) : `${formatPKR(min)} – ${formatPKR(max)}`;
 }
 
 /* ==========================================================================
@@ -170,9 +170,7 @@ function renderPackages() {
             <h3>${pkg.name}</h3>
             <p class="package-range"><span>Est.</span>${formatRange(pkg.min, pkg.max)}</p>
           </div>
-          <ul class="package-pills" aria-label="Package includes">
-            ${pkg.includes.map((pill) => `<li class="package-pill">${pill}</li>`).join('')}
-          </ul>
+          ${pkg.includes && pkg.includes.length ? `<ul class="package-pills" aria-label="Package includes">${pkg.includes.map((pill) => `<li class="package-pill">${pill}</li>`).join('')}</ul>` : ''}
           <button
             type="button"
             class="btn-package-select"

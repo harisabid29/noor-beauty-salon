@@ -15,7 +15,7 @@
   const hasVisual = () => st.items.some((i) => canRef(byCode[i.code]));
   const activeSteps = () => (hasVisual() ? [1, 2, 3, 4, 5] : [1, 2, 4, 5]);
   const pkr = (n) => n.toLocaleString('en-PK');
-  const range = (a, b) => `PKR ${pkr(a)} – ${pkr(b)}`;
+  const range = (a, b) => (a === b ? `PKR ${pkr(a)}` : `PKR ${pkr(a)} – ${pkr(b)}`);
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const toast = (msg) => { const t = $('#o-toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2400); };

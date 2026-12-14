@@ -55,7 +55,7 @@
 
   const pkr = (n) => Number(n).toLocaleString('en-PK');
   const formatPKR = (n) => 'PKR ' + pkr(n);
-  const formatRange = (a, b) => `${formatPKR(a)} – ${formatPKR(b)}`;
+  const formatRange = (a, b) => (a === b ? formatPKR(a) : `${formatPKR(a)} – ${formatPKR(b)}`);
   const validRefs = (arr) => {
     const uniq = [...new Set(Array.isArray(arr) ? arr : [])];
     const filtered = HAS_GALLERY ? uniq.filter((r) => galleryPhoto(r)) : uniq.filter(Boolean);
