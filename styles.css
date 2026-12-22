@@ -2874,7 +2874,7 @@ body:has(.drawer-backdrop:not([hidden])) .tb-edge {
 .dev-btn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .dev-btn:hover { text-decoration-color: currentColor; }
 @media (pointer: coarse) { .dev-btn { padding-block: 12px; margin-block: -12px; } }
-.dev-card { width: min(340px, calc(100vw - 32px)); padding: 20px; color: var(--ink-primary); background: var(--bg-pure); border: 1px solid var(--gold-card-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-dock); opacity: 0; transition: opacity .18s, display .18s allow-discrete, overlay .18s allow-discrete; }
+.dev-card { margin: auto; width: min(340px, calc(100vw - 32px)); padding: 20px; color: var(--ink-primary); background: var(--bg-pure); border: 1px solid var(--gold-card-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-dock); opacity: 0; transition: opacity .18s, display .18s allow-discrete, overlay .18s allow-discrete; }
 .dev-card:popover-open { opacity: 1; }
 @starting-style { .dev-card:popover-open { opacity: 0; } }
 .dev-card h2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }

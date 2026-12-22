@@ -1,4 +1,4 @@
-// Footer developer credit: swaps the LinkedIn link for a button opening a contact card (native popover).
+// Footer developer credit: swaps the portfolio link for a button opening a contact card (native popover).
 (function () {
   var a = document.querySelector('.dev-credit');
   if (!a || !HTMLElement.prototype.showPopover) return;
@@ -17,7 +17,7 @@
     '<ul class="dev-links">' +
     '<li><a href="https://wa.me/923056752929" target="_blank" rel="noopener"><span class="dev-ic">' + ic('<path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/>') + '</span>WhatsApp +92 305 675 2929' + ext + '</a></li>' +
     '<li><a href="mailto:ismi29ch@gmail.com" data-copy="ismi29ch@gmail.com"><span class="dev-ic">' + ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>') + '</span>ismi29ch@gmail.com<span class="dev-copied" role="status"></span>' + cp + '</a></li>' +
-    '<li><a href="https://www.linkedin.com/in/mrismich/" target="_blank" rel="noopener"><span class="dev-ic">' + ic('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>') + '</span>LinkedIn' + ext + '</a></li>' +
+    '<li><a href="https://ismi29ch.github.io/" target="_blank" rel="noopener"><span class="dev-ic">' + ic('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/>') + '</span>See my portfolio' + ext + '</a></li>' +
     '</ul>';
   document.body.appendChild(card);
 
